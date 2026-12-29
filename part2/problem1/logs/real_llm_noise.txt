@@ -1,0 +1,35 @@
+[started] data fa02e4f0682b, 2500 rows
+[testing] One-day momentum (yesterday's direction continues)
+[verdict] One-day momentum (yesterday's direction continues): REJECTED - no clear effect even in the training data (luck chance 3.2%)
+[testing] Short-term reversal after multi-day moves
+[verdict] Short-term reversal after multi-day moves: REJECTED - no clear effect even in the training data (luck chance 14.8%)
+[testing] Turn-of-month buying pressure (first 3 trading days of each month)
+[verdict] Turn-of-month buying pressure (first 3 trading days of each month): REJECTED - no clear effect even in the training data (luck chance 73.2%)
+[testing] Volatility-scaled mean reversion after down days
+[verdict] Volatility-scaled mean reversion after down days: REJECTED - no clear effect even in the training data (luck chance 53.1%)
+[testing] Multi-week trend following (60-day momentum, vol-normalized)
+[verdict] Multi-week trend following (60-day momentum, vol-normalized): REJECTED - no clear effect even in the training data (luck chance 9.9%)
+[testing] Monday weakness (weekend effect)
+[verdict] Monday weakness (weekend effect): REJECTED - no clear effect even in the training data (luck chance 80.0%)
+[testing] 52-week-high anchoring momentum
+[verdict] 52-week-high anchoring momentum: REJECTED - no clear effect even in the training data (luck chance 48.7%)
+[testing] Two-day lagged momentum
+[verdict] Two-day lagged momentum: REJECTED - no clear effect even in the training data (luck chance 60.0%)
+[testing] Autocorrelation regime switch: follow vs fade yesterday's move
+[verdict] Autocorrelation regime switch: follow vs fade yesterday's move: REJECTED - no clear effect even in the training data (luck chance 75.0%)
+[testing] Persistent negative drift: constant short, zero turnover
+[verdict] Persistent negative drift: constant short, zero turnover: REJECTED - no clear effect even in the training data (luck chance 100.0%)
+[stopped] experiment budget used up
+
+VERDICTS (noise)
+  REJECTED      One-day momentum (yesterday's direction continues): no clear effect even in the training data (luck chance 3.2%)
+  REJECTED      Short-term reversal after multi-day moves: no clear effect even in the training data (luck chance 14.8%)
+  REJECTED      Turn-of-month buying pressure (first 3 trading days of each month): no clear effect even in the training data (luck chance 73.2%)
+  REJECTED      Volatility-scaled mean reversion after down days: no clear effect even in the training data (luck chance 53.1%)
+  REJECTED      Multi-week trend following (60-day momentum, vol-normalized): no clear effect even in the training data (luck chance 9.9%)
+  REJECTED      Monday weakness (weekend effect): no clear effect even in the training data (luck chance 80.0%)
+  REJECTED      52-week-high anchoring momentum: no clear effect even in the training data (luck chance 48.7%)
+  REJECTED      Two-day lagged momentum: no clear effect even in the training data (luck chance 60.0%)
+  REJECTED      Autocorrelation regime switch: follow vs fade yesterday's move: no clear effect even in the training data (luck chance 75.0%)
+  REJECTED      Persistent negative drift: constant short, zero turnover: no clear effect even in the training data (luck chance 100.0%)
+  spent: {'llm_calls': 10, 'tokens': 39105, 'seconds': 279.7}

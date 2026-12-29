@@ -1,0 +1,28 @@
+
+GOOD FILE
+  prices : [100, 102, 101, 104, 106, 110]
+  returns: [nan, 2.0, -1.0, 3.0, 1.9, 3.8] (%)
+  sharpe : 17.09
+  beats best score of 0? True
+
+ONE WRONG PRICE (0)
+  prices : [100, 102, 0, 104, 106, 110]
+  returns: [nan, 2.0, -100.0, inf, 1.9, 3.8] (%)
+  sharpe : nan
+  beats best score of 0? False
+
+NEWEST DAY FIRST
+  prices : [110, 106, 104, 101, 102, 100]
+  returns: [nan, -3.6, -1.9, -2.9, 1.0, -2.0] (%)
+  sharpe : -16.95
+  beats best score of 0? False
+
+MISSING DAYS (3rd to 5th)
+  prices : [100, 102, 110]
+  returns: [nan, 2.0, 7.8] (%)
+  sharpe : 18.91
+  beats best score of 0? True
+
+RESTART TEST
+  memory.json on disk has 1 old idea
+  agent.memory after restart: []

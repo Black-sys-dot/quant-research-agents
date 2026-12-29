@@ -1,0 +1,42 @@
+[started] data ab1d38056c78, 2500 rows
+[testing] Next-day continuation: bet that yesterday's move repeats
+[final test opened] experiment 1, opening number 1
+[verdict] Next-day continuation: bet that yesterday's move repeats: SUPPORTED - held up in training, unseen and final test data after costs (final Sharpe 4.67). This is evidence from the past, not a promise about the future
+[testing] 5-day momentum trend
+[final test opened] experiment 2, opening number 2
+[verdict] 5-day momentum trend: SUPPORTED - held up in training, unseen and final test data after costs (final Sharpe 1.85). This is evidence from the past, not a promise about the future
+[testing] Big-move continuation (volatility-scaled momentum)
+[final test opened] experiment 3, opening number 3
+[verdict] Big-move continuation (volatility-scaled momentum): SUPPORTED - held up in training, unseen and final test data after costs (final Sharpe 4.74). This is evidence from the past, not a promise about the future
+[testing] Two-day momentum combo with vol scaling
+[final test opened] experiment 4, opening number 4
+[verdict] Two-day momentum combo with vol scaling: SUPPORTED - held up in training, unseen and final test data after costs (final Sharpe 3.45). This is evidence from the past, not a promise about the future
+[testing] Streak persistence: bet that multi-day same-direction streaks continue (capped)
+[final test opened] experiment 5, opening number 5
+[verdict] Streak persistence: bet that multi-day same-direction streaks continue (capped): SUPPORTED - held up in training, unseen and final test data after costs (final Sharpe 4.60). This is evidence from the past, not a promise about the future
+[testing] Turn-of-month liquidity push
+[verdict] Turn-of-month liquidity push: REJECTED - no clear effect even in the training data (luck chance 98.2%)
+[testing] : "Range-edge breakout: bet on continuation when the close sits at the edge of its recent trading range"
+[verdict] : "Range-edge breakout: bet on continuation when the close sits at the edge of its recent trading range": REJECTED - no clear effect even in the training data (luck chance 16.8%)
+[testing] Multi-scale confirmation: fast momentum gated by slow-trend agreement
+[final test opened] experiment 8, opening number 6
+[verdict] Multi-scale confirmation: fast momentum gated by slow-trend agreement: INCONCLUSIVE - evidence conflicts: passed the first unseen period but lost in the final test (-0.17)
+[testing] Directional breadth: bet on continuation when most of the last 10 days point the same way
+[final test opened] experiment 9, opening number 7
+[verdict] Directional breadth: bet on continuation when most of the last 10 days point the same way: INCONCLUSIVE - final test positive but could be luck (4.99%, limit 0.71%)
+[testing] Smooth-trend continuation: R-squared-weighted regression-slope momentum
+[verdict] Smooth-trend continuation: R-squared-weighted regression-slope momentum: REJECTED - no clear effect even in the training data (luck chance 26.7%)
+[stopped] experiment budget used up
+
+VERDICTS (pattern)
+  SUPPORTED     Next-day continuation: bet that yesterday's move repeats: held up in training, unseen and final test data after costs (final Sharpe 4.67). This is evidence from the past, not a promise about the future
+  SUPPORTED     5-day momentum trend: held up in training, unseen and final test data after costs (final Sharpe 1.85). This is evidence from the past, not a promise about the future
+  SUPPORTED     Big-move continuation (volatility-scaled momentum): held up in training, unseen and final test data after costs (final Sharpe 4.74). This is evidence from the past, not a promise about the future
+  SUPPORTED     Two-day momentum combo with vol scaling: held up in training, unseen and final test data after costs (final Sharpe 3.45). This is evidence from the past, not a promise about the future
+  SUPPORTED     Streak persistence: bet that multi-day same-direction streaks continue (capped): held up in training, unseen and final test data after costs (final Sharpe 4.60). This is evidence from the past, not a promise about the future
+  REJECTED      Turn-of-month liquidity push: no clear effect even in the training data (luck chance 98.2%)
+  REJECTED      : "Range-edge breakout: bet on continuation when the close sits at the edge of its recent trading range": no clear effect even in the training data (luck chance 16.8%)
+  INCONCLUSIVE  Multi-scale confirmation: fast momentum gated by slow-trend agreement: evidence conflicts: passed the first unseen period but lost in the final test (-0.17)
+  INCONCLUSIVE  Directional breadth: bet on continuation when most of the last 10 days point the same way: final test positive but could be luck (4.99%, limit 0.71%)
+  REJECTED      Smooth-trend continuation: R-squared-weighted regression-slope momentum: no clear effect even in the training data (luck chance 26.7%)
+  spent: {'llm_calls': 10, 'tokens': 33226, 'seconds': 270.0}

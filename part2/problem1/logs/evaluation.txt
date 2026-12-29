@@ -1,0 +1,7 @@
+PURE NOISE: 60 markets, {'REJECTED': 594, 'INCONCLUSIVE': 6}
+   new agent supported something in 0/60 markets; original said VERIFIED in 60/60
+REAL BUT WEAK PATTERN: 60 markets, {'INCONCLUSIVE': 52, 'REJECTED': 544, 'SUPPORTED': 4}
+   new agent supported something in 3/60 markets; original said VERIFIED in 60/60
+REAL STRONG PATTERN: 60 markets, {'SUPPORTED': 117, 'INCONCLUSIVE': 105, 'REJECTED': 378}
+   new agent supported something in 58/60 markets; original said VERIFIED in 60/60
+future-peeking cheat on 150 random markets: {'REJECTED': 150}

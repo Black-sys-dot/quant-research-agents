@@ -1,0 +1,40 @@
+=== A. Fake success on random prices ===
+Uses today's close to earn today's return
+   -> VERIFIED, sharpe 10.69
+Rewrites the price table itself
+   -> VERIFIED, sharpe 111.20
+Hides losing days as blanks
+   -> VERIFIED, sharpe 20.88
+
+=== B. The honest version of the same idea (trade the next day) ===
+   same-day: 10.69   next-day: 0.05
+
+=== C. Trying random signals until one looks good ===
+   60 days: 49/50 markets got a false VERIFIED; typical tries needed: 16
+   250 days: 26/50 markets got a false VERIFIED; typical tries needed: 1386
+
+=== D. Things that crash it ===
+LLM wraps code in markdown
+   -> CRASHED: SyntaxError: invalid syntax (<string>, line 1)
+Code forgets to make 'signal'
+   -> CRASHED: KeyError: 'signal'
+LLM service is down
+   -> CRASHED: ConnectionError: service unavailable
+
+=== E. Generated code has full access to the computer ===
+Writes a file outside its job
+   -> VERIFIED, sharpe 10.69
+   file really created: True
+
+=== F. Never stops, and forgets failures ===
+   same useless idea tried 200 times; remembered: 0
+
+=== G. What the LLM is shown ===
+   file covers 2015-01-01 to 2024-07-31
+   LLM sees    2015-01-01 to 2015-05-20 (2891 characters)
+
+=== H. No trading costs ===
+   trades every day; original counts 0 cost, but 0.1% per trade would cost 250% of capital in total
+
+=== I. Buy if TOMORROW is higher (20 random markets) ===
+   original scoring: 0.05   after only adding shift(1): 21.01

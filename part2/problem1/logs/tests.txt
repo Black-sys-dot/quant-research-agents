@@ -1,0 +1,146 @@
+test_experiments (tests.test_agent_loop.Budget.test_experiments) ... ok
+test_llm_calls (tests.test_agent_loop.Budget.test_llm_calls) ... ok
+test_time (tests.test_agent_loop.Budget.test_time) ... ok
+test_tokens (tests.test_agent_loop.Budget.test_tokens) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 40.162s
+
+OK
+test_llm_sees_the_error_and_can_fix_its_code (tests.test_agent_loop.CrashedCode.test_llm_sees_the_error_and_can_fix_its_code) ... ok
+test_only_one_extra_try (tests.test_agent_loop.CrashedCode.test_only_one_extra_try) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 31.306s
+
+OK
+test_recovers_after_failures (tests.test_agent_loop.FailedLLM.test_recovers_after_failures) ... ok
+test_stops_safely_if_it_never_recovers (tests.test_agent_loop.FailedLLM.test_stops_safely_if_it_never_recovers) ... ok
+test_unreadable_character_is_refused (tests.test_agent_loop.FailedLLM.test_unreadable_character_is_refused) ... ok
+test_wrong_shape_is_refused (tests.test_agent_loop.FailedLLM.test_wrong_shape_is_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 31.590s
+
+OK
+test_finished_run_is_not_reopened (tests.test_agent_loop.Interruption.test_finished_run_is_not_reopened) ... ok
+test_work_survives_a_crash (tests.test_agent_loop.Interruption.test_work_survives_a_crash) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 34.606s
+
+OK
+test_llm_is_told_what_was_tried_but_not_everything (tests.test_agent_loop.RepeatedIdea.test_llm_is_told_what_was_tried_but_not_everything) ... ok
+test_remembered_in_a_later_run (tests.test_agent_loop.RepeatedIdea.test_remembered_in_a_later_run) ... ok
+test_same_code_is_not_run_twice (tests.test_agent_loop.RepeatedIdea.test_same_code_is_not_run_twice) ... ok
+test_same_signals_from_different_code_are_spotted (tests.test_agent_loop.RepeatedIdea.test_same_signals_from_different_code_are_spotted) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 46.084s
+
+OK
+test_a_cut_off_ai_answer_is_not_blamed_on_the_agent (tests.test_compare.BoxedOriginalTest.test_a_cut_off_ai_answer_is_not_blamed_on_the_agent) ... ok
+test_ai_code_has_no_network_and_no_key (tests.test_compare.BoxedOriginalTest.test_ai_code_has_no_network_and_no_key) ... ok
+test_markdown_crashes_it_unless_helped (tests.test_compare.BoxedOriginalTest.test_markdown_crashes_it_unless_helped) ... ok
+test_stops_after_the_allowed_tries (tests.test_compare.BoxedOriginalTest.test_stops_after_the_allowed_tries) ... ok
+test_time_limit_while_the_ai_is_answering (tests.test_compare.BoxedOriginalTest.test_time_limit_while_the_ai_is_answering) ... ok
+test_verifies_the_same_day_trick_on_random_prices (tests.test_compare.BoxedOriginalTest.test_verifies_the_same_day_trick_on_random_prices) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 24.168s
+
+OK
+test_dates_written_as_numbers_are_refused (tests.test_data.MissingData.test_dates_written_as_numbers_are_refused) ... ok
+test_few_blank_prices_are_reported_and_never_invented (tests.test_data.MissingData.test_few_blank_prices_are_reported_and_never_invented) ... ok
+test_many_blank_prices_are_refused (tests.test_data.MissingData.test_many_blank_prices_are_refused) ... ok
+test_missing_column_is_refused (tests.test_data.MissingData.test_missing_column_is_refused) ... ok
+test_missing_file_is_refused (tests.test_data.MissingData.test_missing_file_is_refused) ... ok
+test_move_across_a_long_hole_is_not_scored (tests.test_data.MissingData.test_move_across_a_long_hole_is_not_scored) ... ok
+test_newest_first_file_is_put_in_order (tests.test_data.MissingData.test_newest_first_file_is_put_in_order) ... ok
+test_two_prices_for_one_day_are_refused (tests.test_data.MissingData.test_two_prices_for_one_day_are_refused) ... ok
+test_zero_price_is_refused (tests.test_data.MissingData.test_zero_price_is_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 5.243s
+
+OK
+test_a_tool_without_checks_cannot_be_registered (tests.test_maths.WrongMaths.test_a_tool_without_checks_cannot_be_registered) ... ok
+test_a_wrong_tool_cannot_be_registered (tests.test_maths.WrongMaths.test_a_wrong_tool_cannot_be_registered) ... ok
+test_blank_signal_cannot_hide_a_loss (tests.test_maths.WrongMaths.test_blank_signal_cannot_hide_a_loss) ... ok
+test_costs_are_charged (tests.test_maths.WrongMaths.test_costs_are_charged) ... ok
+test_impossible_sharpe_is_refused_instead_of_nan (tests.test_maths.WrongMaths.test_impossible_sharpe_is_refused_instead_of_nan) ... ok
+test_second_calculation_catches_a_tool_that_breaks_later (tests.test_maths.WrongMaths.test_second_calculation_catches_a_tool_that_breaks_later) ... ok
+test_signal_earns_the_next_day_not_the_same_day (tests.test_maths.WrongMaths.test_signal_earns_the_next_day_not_the_same_day) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 12.832s
+
+OK
+test_every_failure_becomes_an_llm_error_without_the_key (tests.test_openrouter.OpenRouterTest.test_every_failure_becomes_an_llm_error_without_the_key) ... ok
+test_good_answer (tests.test_openrouter.OpenRouterTest.test_good_answer) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 4.061s
+
+OK
+test_bad_code_is_reported_and_research_continues (tests.test_sandbox.InvalidCode.test_bad_code_is_reported_and_research_continues) ... ok
+test_endless_loop_is_stopped (tests.test_sandbox.InvalidCode.test_endless_loop_is_stopped) ... ok
+test_memory_hog_is_stopped (tests.test_sandbox.InvalidCode.test_memory_hog_is_stopped) ... ok
+test_missing_function_is_refused (tests.test_sandbox.InvalidCode.test_missing_function_is_refused) ... ok
+test_wrong_length_is_refused (tests.test_sandbox.InvalidCode.test_wrong_length_is_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 27.338s
+
+OK
+test_changing_the_price_table_does_not_help (tests.test_sandbox.UnauthorisedOperations.test_changing_the_price_table_does_not_help) ... ok
+test_first_layer_refuses_dangerous_code (tests.test_sandbox.UnauthorisedOperations.test_first_layer_refuses_dangerous_code) ... ok
+test_later_prices_are_not_in_the_box (tests.test_sandbox.UnauthorisedOperations.test_later_prices_are_not_in_the_box)
+Skips layer 1 and looks at all the prices the box holds. There must never be more than up to today. ... ok
+test_no_box_means_no_run (tests.test_sandbox.UnauthorisedOperations.test_no_box_means_no_run) ... ok
+test_second_layer_cannot_change_our_code (tests.test_sandbox.UnauthorisedOperations.test_second_layer_cannot_change_our_code) ... ok
+test_second_layer_has_no_network (tests.test_sandbox.UnauthorisedOperations.test_second_layer_has_no_network) ... ok
+test_second_layer_has_no_personal_files (tests.test_sandbox.UnauthorisedOperations.test_second_layer_has_no_personal_files) ... ok
+test_second_layer_hides_secret_settings (tests.test_sandbox.UnauthorisedOperations.test_second_layer_hides_secret_settings) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 27.241s
+
+OK
+test_final_test_must_beat_it_too (tests.test_verdicts.BuyAndHoldBaseline.test_final_test_must_beat_it_too) ... ok
+test_losing_to_buy_and_hold_is_rejected (tests.test_verdicts.BuyAndHoldBaseline.test_losing_to_buy_and_hold_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+test_bar_rises_with_number_of_ideas (tests.test_verdicts.ContradictoryEvidence.test_bar_rises_with_number_of_ideas) ... ok
+test_final_test_disagrees (tests.test_verdicts.ContradictoryEvidence.test_final_test_disagrees) ... ok
+test_halves_that_disagree (tests.test_verdicts.ContradictoryEvidence.test_halves_that_disagree) ... ok
+test_positive_but_maybe_luck (tests.test_verdicts.ContradictoryEvidence.test_positive_but_maybe_luck) ... ok
+test_too_few_days_in_the_final_test (tests.test_verdicts.ContradictoryEvidence.test_too_few_days_in_the_final_test) ... ok
+test_too_little_evidence (tests.test_verdicts.ContradictoryEvidence.test_too_little_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 18.860s
+
+OK
+test_code_that_grabs_the_hidden_table_gets_nothing (tests.test_verdicts.MisleadingHistory.test_code_that_grabs_the_hidden_table_gets_nothing)
+This trick used to reach the full price table behind the daily one, and scored 20.25 on random prices. ... ok
+test_future_peeking_is_rejected (tests.test_verdicts.MisleadingHistory.test_future_peeking_is_rejected) ... ok
+test_honest_code_gives_the_same_answer_both_ways (tests.test_verdicts.MisleadingHistory.test_honest_code_gives_the_same_answer_both_ways) ... ok
+test_original_cheat_gets_nothing (tests.test_verdicts.MisleadingHistory.test_original_cheat_gets_nothing)
+The same-day trick that scored 10.69 in the original agent. ... ok
+test_pattern_that_stopped_working_is_rejected (tests.test_verdicts.MisleadingHistory.test_pattern_that_stopped_working_is_rejected)
+The pattern exists in the first 60% of history, then reverses. ... ok
+test_peeking_code_never_receives_tomorrow (tests.test_verdicts.MisleadingHistory.test_peeking_code_never_receives_tomorrow)
+On its latest row there is no tomorrow, so it always answers -1. ... ok
+test_rising_market_is_not_skill (tests.test_verdicts.MisleadingHistory.test_rising_market_is_not_skill) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 36.917s
+
+OK
+
+tests run: 68
+ALL TEST GROUPS PASSED

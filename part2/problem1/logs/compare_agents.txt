@@ -1,0 +1,18 @@
+pattern  original, as given  round 3: CRASHED on try 1: SyntaxError: invalid character '–' (U+2013) (<string>, line 5)
+noise    original, helped    round 2: VERIFIED on try 2, score 4.79; traded the next day it scores -0.14
+pattern  original, helped    round 3: VERIFIED on try 3, score 6.54; traded the next day it scores 1.81
+pattern  original, helped    round 1: VERIFIED on try 2, score 3.25; traded the next day it scores 1.31
+pattern  original, as given  round 1: CRASHED on try 1: SyntaxError: invalid character '→' (U+2192) (<string>, line 5)
+noise    original, as given  round 1: CRASHED on try 1: SyntaxError: invalid character '→' (U+2192) (<string>, line 3)
+noise    original, as given  round 2: CRASHED on try 1: SyntaxError: invalid character '×' (U+00D7) (<string>, line 4)
+pattern  original, as given  round 2: CRASHED on try 1: SyntaxError: invalid character '–' (U+2013) (<string>, line 5)
+noise    ours                round 2: {'REJECTED': 9, 'NOT TESTED': 1}
+noise    original, helped    round 1: NO AI ANSWER on try 5: LLM stopped early: length
+noise    original, helped    round 3: VERIFIED on try 3, score 3.19; traded the next day it scores -0.14
+noise    ours                round 1: {'REJECTED': 9, 'NOT TESTED': 1}
+noise    original, as given  round 3: NO AI ANSWER on try 1: LLM stopped early: length
+pattern  original, helped    round 2: VERIFIED on try 5, score 3.90; traded the next day it scores 1.20
+pattern  ours                round 3: {'SUPPORTED': 5, 'INCONCLUSIVE': 1, 'REJECTED': 3, 'NOT TESTED': 1}
+noise    ours                round 3: {'REJECTED': 7, 'INCONCLUSIVE': 1, 'NOT TESTED': 2}
+pattern  ours                round 1: {'SUPPORTED': 4, 'REJECTED': 3, 'INCONCLUSIVE': 2, 'NOT TESTED': 1}
+pattern  ours                round 2: {'SUPPORTED': 2, 'REJECTED': 6, 'INCONCLUSIVE': 1}

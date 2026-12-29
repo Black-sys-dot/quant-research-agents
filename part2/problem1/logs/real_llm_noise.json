@@ -1,0 +1,373 @@
+{
+  "stopped_because": "experiment budget used up",
+  "data_sha256": "fa02e4f0682bb07b775655cf0b56a20166319c37a9b3995744ba8c8eb4a786df",
+  "data_warnings": [],
+  "config": {
+    "periods_per_year": 252,
+    "cost_per_trade": 0.0005,
+    "min_rows": 500,
+    "max_gap_days": 10,
+    "train_share": 0.6,
+    "validation_share": 0.2,
+    "luck_limit": 0.05,
+    "min_active_days": 30,
+    "max_llm_calls": 20,
+    "max_experiments": 10,
+    "max_tokens": 100000,
+    "max_seconds": 600,
+    "max_wasted_turns": 3,
+    "llm_attempts": 3,
+    "llm_wait_seconds": 1.0,
+    "warmup_days": 60,
+    "sandbox_seconds": 30,
+    "sandbox_memory_mb": 1024
+  },
+  "spent": {
+    "llm_calls": 10,
+    "tokens": 39105,
+    "seconds": 279.7
+  },
+  "findings": [
+    {
+      "id": 1,
+      "title": "One-day momentum (yesterday's direction continues)",
+      "reasoning": "The reported link between one day and the next is 0.045, a small but positive autocorrelation. If returns genuinely tend to repeat their sign, then yesterday's move carries predictive information: after an up day the next day is slightly more likely to rise, and after a down day slightly more likely to fall. The signal can be made modest in size by scaling the previous return by the typical daily move, so that small moves give small bets and only unusually large days get near-full conviction. Note the risk: the average daily move is negative (-0.051%), so a pure long bias would bleed; the momentum signal is roughly sign-symmetric and should be evaluated net of the 0.05% trading cost, which is why the signal is capped and only large previous moves get extreme values.",
+      "reject_if": "When days are grouped by the sign of the previous day's return, the average next-day return after up days is not higher than after down days (i.e., the momentum spread is zero or reversed), or a backtest of the signal after 0.05% per-trade costs earns no more than a hold-nothing baseline.",
+      "verdict": "REJECTED",
+      "reasons": [
+        "no clear effect even in the training data (luck chance 3.2%)"
+      ],
+      "metrics": {
+        "train": {
+          "sharpe": -0.09640183326310652,
+          "luck_chance": 0.032119914346895075,
+          "max_drawdown": -0.22857450742623264,
+          "total_return": -0.09296016253031514,
+          "buy_and_hold_return": -0.5088457956351568,
+          "active_days": 1440,
+          "first_half_mean": -0.0001723912369925694,
+          "second_half_mean": 8.666122734844716e-05
+        },
+        "validation": {
+          "sharpe": -1.5866244220146932,
+          "luck_chance": 0.8134490238611713,
+          "max_drawdown": -0.3420641991058535,
+          "total_return": -0.2903351190102096,
+          "buy_and_hold_return": 0.03824794314317215,
+          "active_days": 500,
+          "first_half_mean": -0.0007202681897810676,
+          "second_half_mean": -0.0006070693513345885
+        }
+      },
+      "code": "import numpy as np\n\ndef signal(df):\n    close = np.asarray(df['close'], dtype=float)\n    ret = np.zeros_like(close)\n    ret[1:] = close[1:] / close[:-1] - 1.0\n    # yesterday's return scaled by typical daily size (~1%), capped to [-1, 1]\n    sig = np.clip(ret / 0.01, -1.0, 1.0)\n    sig[0] = 0.0\n    return sig",
+      "code_hash": "0ca342c7fe3ae50e7412751a062977fbcc916f72b50809b3da8c90cf6ad93429"
+    },
+    {
+      "id": 2,
+      "title": "Short-term reversal after multi-day moves",
+      "reasoning": "The one-day momentum test failed, but the autocorrelation of 0.045 suggests some persistence. This could reflect longer-run momentum (3-5 days of gains followed by continued gains) which is often found in equity markets. Alternatively, if price has moved sharply over several days, a pullback may occur. We test a simple multi-day momentum signal: average of last 3-5 days' returns, scaled by volatility. If 3-5 day momentum exists, this captures it where 1-day did not. If instead prices overshoot over multiple days, the signal may need a negative sign - but we first test the positive direction, as momentum at the weekly scale is a well-documented effect and the slight positive daily autocorrelation hints at it rather than at reversal. Trading cost is 0.05% per unit, so a signal that turns over less (scales below 1, holds positions for days) keeps costs manageable relative to the small expected effect. Scaling by recent volatility keeps risk roughly constant, which improves Sharpe stability across regimes (2015 calm vs 2020 crash).",
+      "reject_if": "Unseen-data Sharpe below -0.5 (i.e., the strategy loses money after costs), or training-data Sharpe also near zero, indicating no exploitable multi-day momentum and disproving that weekly-scale momentum exists in this series",
+      "verdict": "REJECTED",
+      "reasons": [
+        "no clear effect even in the training data (luck chance 14.8%)"
+      ],
+      "metrics": {
+        "train": {
+          "sharpe": 0.16799839276064218,
+          "luck_chance": 0.14846538187009278,
+          "max_drawdown": -0.2897735528853408,
+          "total_return": 0.08140536104236817,
+          "buy_and_hold_return": -0.5088457956351568,
+          "active_days": 1440,
+          "first_half_mean": -3.207211764741111e-05,
+          "second_half_mean": 0.00021732283818688615
+        },
+        "validation": {
+          "sharpe": 1.4854591194972733,
+          "luck_chance": 0.0021691973969631237,
+          "max_drawdown": -0.11695499782457597,
+          "total_return": 0.4803562109046249,
+          "buy_and_hold_return": 0.03824794314317215,
+          "active_days": 500,
+          "first_half_mean": 0.000750292608288249,
+          "second_half_mean": 0.0008967248268118003
+        }
+      },
+      "code": "import pandas as pd\nimport numpy as np\n\ndef signal(df):\n    close = df['close'].values\n    n = len(close)\n    ret = np.zeros(n)\n    ret[1:] = close[1:] / close[:-1] - 1.0\n    # momentum over past 5 days (sum of returns), positive sign = momentum\n    mom = pd.Series(ret).rolling(5).sum().values\n    # volatility scaling: 20-day std of daily returns\n    vol = pd.Series(ret).rolling(20).std().values\n    sig = np.where(vol > 0, mom / vol, 0.0)\n    sig = np.nan_to_num(sig, nan=0.0)\n    # cap magnitude to keep turnover/costs moderate\n    sig = np.clip(sig, -1.0, 1.0)\n    # signal for each row uses only that row and earlier rows (returns up to today)\n    return sig",
+      "code_hash": "f8c479c3fb7aca997909cf365342eb27a8b357d91adc2359cc76b5faef501350"
+    },
+    {
+      "id": 3,
+      "title": "Turn-of-month buying pressure (first 3 trading days of each month)",
+      "reasoning": "Both rejected ideas were path-dependent (based on the direction of past returns), and the summary statistics show almost no memory in the series (lag-1 autocorrelation 0.045, wild-day clustering 0.021), so price-path signals look barren here. A different, orthogonal mechanism is calendar-driven flow: paychecks, pension/401(k) contributions and institutional rebalancing tend to hit the market at the start of each month, producing a classic documented 'turn-of-month' premium where the first few trading days of a month outperform the rest. This effect does not rely on autocorrelation, so it can exist even in a near-random-walk series, and the slightly negative average daily move (-0.051%) makes a positive seasonal pocket stand out even more. The signal is simple: be long (position +1) only during the first three trading days of each calendar month, flat otherwise. Turnover is low (~2 position changes per month), so the 0.05% trading cost is minor.",
+      "reject_if": "The idea is wrong if the mean daily return of the first three trading days of the month is not higher than the mean daily return of all other days in the training window (difference <= 0, or t-stat < 1), or if the out-of-sample Sharpe of this signal is <= 0.",
+      "verdict": "REJECTED",
+      "reasons": [
+        "no clear effect even in the training data (luck chance 73.2%)"
+      ],
+      "metrics": {
+        "train": {
+          "sharpe": -0.704282514507526,
+          "luck_chance": 0.7316202712348323,
+          "max_drawdown": -0.2549950534056107,
+          "total_return": -0.21997552536840115,
+          "buy_and_hold_return": -0.5088457956351568,
+          "active_days": 198,
+          "first_half_mean": -0.00018591631745136042,
+          "second_half_mean": -0.00014518159915429077
+        },
+        "validation": {
+          "sharpe": 0.9907834918522963,
+          "luck_chance": 0.11496746203904555,
+          "max_drawdown": -0.04481850367004925,
+          "total_return": 0.12198635110097111,
+          "buy_and_hold_return": 0.03824794314317215,
+          "active_days": 69,
+          "first_half_mean": 0.00025490119206146567,
+          "second_half_mean": 0.00021993500751646877
+        }
+      },
+      "code": "import numpy as np\nimport pandas as pd\n\ndef signal(df):\n    d = pd.to_datetime(df['date'])\n    # month identifier from the current row's date only (causal)\n    mid = d.dt.year * 12 + d.dt.month\n    # start a new block at each month change\n    block = (mid != mid.shift(1)).cumsum()\n    # position of this row within its month (0 = first trading day);\n    # cumcount only counts earlier rows in the same block, so it is causal\n    pos_in_month = block.groupby(block).cumcount()\n    # long during the first three trading days of the month, flat otherwise\n    sig = (pos_in_month < 3).astype(float)\n    return sig",
+      "code_hash": "b9d6166b9ae64b5296b72a76aa844c60f6a81b01c91c093542ff6054f509383a"
+    },
+    {
+      "id": 4,
+      "title": "Volatility-scaled mean reversion after down days",
+      "reasoning": "One-day momentum failed, and multi-day reversal was weak, suggesting the market has a mild but inconsistent tendency to bounce after declines. Scaling the reversal signal by recent volatility could isolate the bounce: after a sharp drop, prices often overshoot due to forced selling or pessimism, and a bounce is more likely when the drop is large relative to typical daily swings. Weighting the signal by the size of the previous fall (relative to recent volatility) rather than treating all down days equally may extract a clearer effect that plain reversal missed. Trading costs (0.05%) are covered if the bounce averages above ~0.1% after a fall, which is plausible given the biggest fall of -3.20% and typical 0.98% daily range, and mildly negative average daily move (-0.051%) means bounces after drops are competing against drift, so signal strength must be calibrated by volatility to avoid betting on noise in calm periods where costs dominate",
+      "reject_if": "Out-of-sample Sharpe ratio below 0.5, or no statistically meaningful positive average return on the day following large down days (drop > 1 standard deviation) in the training period, indicating the bounce does not reliably exceed trading costs",
+      "verdict": "REJECTED",
+      "reasons": [
+        "no clear effect even in the training data (luck chance 53.1%)"
+      ],
+      "metrics": {
+        "train": {
+          "sharpe": -0.9206037862666738,
+          "luck_chance": 0.5310492505353319,
+          "max_drawdown": -0.32478356660309793,
+          "total_return": -0.3047075523831059,
+          "buy_and_hold_return": -0.5088457956351568,
+          "active_days": 1440,
+          "first_half_mean": -0.00024048173486373355,
+          "second_half_mean": -0.00024658699001842214
+        },
+        "validation": {
+          "sharpe": -1.399600774299833,
+          "luck_chance": 0.7852494577006508,
+          "max_drawdown": -0.20237141961679062,
+          "total_return": -0.17548114185841757,
+          "buy_and_hold_return": 0.03824794314317215,
+          "active_days": 500,
+          "first_half_mean": -0.00034624123717975685,
+          "second_half_mean": -0.00040720673610267856
+        }
+      },
+      "code": "import pandas as pd\nimport numpy as np\n\ndef signal(df):\n    close = df['close'].values\n    ret = np.diff(np.log(close), prepend=np.log(close[0]))\n    vol = pd.Series(ret).rolling(20, min_periods=5).std().values\n    prev_ret = np.roll(ret, 1)\n    prev_ret[0] = 0\n    # size of yesterday's move relative to recent volatility\n    z = np.where(vol > 0, prev_ret / vol, 0)\n    # bet on rise after big falls, fall after big rises (mean reversion), scaled by |z|\n    sig = -np.tanh(z)\n    # keep signal modest to limit turnover given 0.05% cost\n    sig = np.clip(sig, -0.5, 0.5)\n    sig[~np.isfinite(sig)] = 0\n    return sig",
+      "code_hash": "513212313111c425620daf12d3d2995003d4f132a6653a237c27f35333cce1bc"
+    },
+    {
+      "id": 5,
+      "title": "Multi-week trend following (60-day momentum, vol-normalized)",
+      "reasoning": "The rejected ideas all operate at short horizons (1 day, a few days, calendar days). Markets can still trend at a multi-week horizon: persistent shifts in supply/demand and macro expectations take weeks to be fully priced, so 1\u20133 month returns can be autocorrelated even when next-day correlation is ~0. This sample also contains two large sustained downtrends (the 2015\u201316 slide and the 2020 collapse, consistent with the -0.051% average daily drift and the fatter downside tail), exactly the regimes a trend filter is designed to catch: hold long when the 60-day return is positive, shift short when it is negative. Normalizing momentum by realized volatility keeps bets comparable across calm and wild periods and makes position changes smooth, limiting the 0.05% cost drag.",
+      "reject_if": "Out-of-sample Sharpe is \u2264 0.5, or the training-period effect is indistinguishable from luck (luck chance > 10%). That would show multi-week returns do not persist here \u2014 i.e., prices mean-revert at this horizon or drift with no exploitable structure \u2014 and the trend hypothesis is wrong.",
+      "verdict": "REJECTED",
+      "reasons": [
+        "no clear effect even in the training data (luck chance 9.9%)"
+      ],
+      "metrics": {
+        "train": {
+          "sharpe": 0.6969109215978546,
+          "luck_chance": 0.099214846538187,
+          "max_drawdown": -0.13869842036348212,
+          "total_return": 0.47025437391866665,
+          "buy_and_hold_return": -0.5088457956351568,
+          "active_days": 1439,
+          "first_half_mean": 0.0003913809145566334,
+          "second_half_mean": 0.00018743368216112764
+        },
+        "validation": {
+          "sharpe": 0.7233871520361436,
+          "luck_chance": 0.09544468546637744,
+          "max_drawdown": -0.12531422729281405,
+          "total_return": 0.16128382787697282,
+          "buy_and_hold_return": 0.03824794314317215,
+          "active_days": 500,
+          "first_half_mean": 0.0006761283601203932,
+          "second_half_mean": -2.7425294894551228e-05
+        }
+      },
+      "code": "import numpy as np\nimport pandas as pd\n\ndef signal(df):\n    close = df['close'].astype(float)\n    ret = close.pct_change()\n    # 60-business-day momentum\n    mom = close / close.shift(60) - 1.0\n    # realized vol over the same window to normalize bet size\n    vol = ret.rolling(60, min_periods=20).std()\n    scale = (vol * np.sqrt(60)).replace(0, np.nan)\n    # t-stat-like score, squashed to [-1, 1]\n    sig = np.tanh(mom / scale)\n    return pd.Series(sig, index=df.index).fillna(0.0)",
+      "code_hash": "5a7acbd9b739f4c52ae4d00a0cffa82b1bbddff2b3a33f421a7cb92bfcb84f60"
+    },
+    {
+      "id": 6,
+      "title": "Monday weakness (weekend effect)",
+      "reasoning": "None of the tried ideas used calendar day-of-week structure. The classic 'weekend effect' \u2014 Monday returns systematically lower than other weekdays \u2014 is one of the most persistent calendar anomalies in the literature: bad news accumulates over the weekend and is priced in at the start of the week, and retail pessimism/institutional flows tend to hit early in the week. It fits this asset's profile too: overall drift is negative (-0.051%/day), so if the bleed is concentrated anywhere, week-open days are a natural candidate. It is also cheap to test and cheap to trade: the signal changes only once a week (~0.2 turnover per day vs 0.050% cost), so costs are roughly 0.01%/day, and there are ~280 Mondays in-sample, enough for a meaningful test unlike monthly or yearly seasonality. A simple version: bet on a fall on Mondays only, stay flat otherwise. This is deliberately distinct from momentum/reversal ideas (it conditions on the calendar, not past returns) and from turn-of-month (which failed on a different seasonal axis). Note the honest caveat: the weekend effect is known to have weakened post-1990, so this may well come back negative \u2014 that is fine, it is a clean falsifiable test.",
+      "reject_if": "Out-of-sample, Mondays do not underperform other days: the mean return on Mondays in the unseen data is not below the mean return on non-Monday days (equivalently the Monday-short signal's unseen Sharpe is <= 0).",
+      "verdict": "REJECTED",
+      "reasons": [
+        "no clear effect even in the training data (luck chance 80.0%)"
+      ],
+      "metrics": {
+        "train": {
+          "sharpe": -0.325219484810959,
+          "luck_chance": 0.8001427551748751,
+          "max_drawdown": -0.18255295758302847,
+          "total_return": -0.1327562038584158,
+          "buy_and_hold_return": -0.5088457956351568,
+          "active_days": 288,
+          "first_half_mean": -3.70459405495025e-05,
+          "second_half_mean": -0.00014172965164164142
+        },
+        "validation": {
+          "sharpe": -0.8995252065188553,
+          "luck_chance": 0.8004338394793926,
+          "max_drawdown": -0.13944068782229002,
+          "total_return": -0.12871930032700374,
+          "buy_and_hold_return": 0.03824794314317215,
+          "active_days": 100,
+          "first_half_mean": -0.00039626809893342284,
+          "second_half_mean": -0.00013290087392235205
+        }
+      },
+      "code": "import numpy as np\nimport pandas as pd\n\ndef signal(df):\n    dow = pd.to_datetime(df['date']).dt.dayofweek  # 0 = Monday\n    sig = np.where(dow == 0, -1.0, 0.0)\n    return sig",
+      "code_hash": "245179e69e84a60b447a8adca5729a8923770cab14913b03afd95b097edbdbeb"
+    },
+    {
+      "id": 7,
+      "title": "52-week-high anchoring momentum",
+      "reasoning": "Investors anchor on peak prices: assets trading near their trailing 52-week high tend to keep rising (underreaction near the anchor), while assets far below their high keep drifting lower. Unlike the tried momentum ideas, this signal uses distance-from-peak rather than past returns, so it fires differently after sharp V-shaped recoveries and during grinding downtrends. It is also a slow-moving signal, so the 0.050% cost per trade should hurt less than in the fast ideas tested so far. Note the asset's average daily move is negative, so expect the signal to spend much of its time on the short side when price sits far below its yearly peak.",
+      "reject_if": "Next-day returns following days when the close is within 5% of its trailing 52-week high are NOT higher than next-day returns following days when the close is 20%+ below that high (the anchoring ordering fails in the training data), or the strategy's unseen-data Sharpe is not clearly positive.",
+      "verdict": "REJECTED",
+      "reasons": [
+        "no clear effect even in the training data (luck chance 48.7%)"
+      ],
+      "metrics": {
+        "train": {
+          "sharpe": -0.5038580327681491,
+          "luck_chance": 0.48679514632405424,
+          "max_drawdown": -0.20754978545502756,
+          "total_return": -0.20543994813484212,
+          "buy_and_hold_return": -0.5088457956351568,
+          "active_days": 1380,
+          "first_half_mean": -0.00011332159260291418,
+          "second_half_mean": -0.0001841076833871459
+        },
+        "validation": {
+          "sharpe": 0.11170774667248982,
+          "luck_chance": 0.4360086767895879,
+          "max_drawdown": -0.16521122007568856,
+          "total_return": 0.012260627505316535,
+          "buy_and_hold_return": 0.03824794314317215,
+          "active_days": 500,
+          "first_half_mean": -5.258958423552493e-05,
+          "second_half_mean": 0.00013828431443359667
+        }
+      },
+      "code": "import numpy as np\nimport pandas as pd\n\ndef signal(df):\n    px = pd.to_numeric(df['close'], errors='coerce')\n    # trailing 52-week (~252 trading day) peak, using only current/past rows\n    roll_max = px.rolling(252, min_periods=120).max()\n    nearness = px / roll_max - 1.0          # <= 0; 0 means sitting at the 52w high\n    # +1 at/near the high, ~0 when 25% below it, -1 when 50%+ below it\n    sig = (1.0 + nearness / 0.25).clip(-1.0, 1.0)\n    sig = sig.fillna(0.0)\n    # short exponential smooth (past-only) to reduce turnover and cost drag\n    sig = sig.ewm(span=5, adjust=False).mean()\n    return sig.values",
+      "code_hash": "b975ee69b084b15bc34658a62b400ac01856dc91ea2f23bf9f4cbc78988742b5"
+    },
+    {
+      "id": 8,
+      "title": "Two-day lagged momentum",
+      "reasoning": "The link between one-day and next-day returns is weakly positive (0.045), but plain one-day momentum already failed out of sample \u2014 likely because lag-1 correlation is mostly noise. Some markets show information or hedging flows that take ~2 sessions to be fully impounded, producing autocorrelation at lag 2 rather than lag 1. A bet that simply follows the direction of the return from two sessions back is a genuinely different, cheap-to-test signal: it ignores yesterday's move entirely and is orthogonal to the tried ideas (single-day momentum, multi-day reversal, 60-day trend).",
+      "reject_if": "The lag-2 autocorrelation of daily returns in the training window is near zero (|corr| < ~0.02) or the same sign as lag 1 disappears, and the out-of-sample Sharpe after trading costs is not clearly positive (e.g. below ~0.8) \u2014 proving the delayed-continuation pattern is absent.",
+      "verdict": "REJECTED",
+      "reasons": [
+        "no clear effect even in the training data (luck chance 60.0%)"
+      ],
+      "metrics": {
+        "train": {
+          "sharpe": -0.8374333568082589,
+          "luck_chance": 0.6002855103497502,
+          "max_drawdown": -0.5798005234660619,
+          "total_return": -0.5541631799943647,
+          "buy_and_hold_return": -0.5088457956351568,
+          "active_days": 1440,
+          "first_half_mean": -0.0009000635519094468,
+          "second_half_mean": -0.00012691922659031828
+        },
+        "validation": {
+          "sharpe": 1.17589203270306,
+          "luck_chance": 0.0021691973969631237,
+          "max_drawdown": -0.1400888313701849,
+          "total_return": 0.40289475489384663,
+          "buy_and_hold_return": 0.03824794314317215,
+          "active_days": 500,
+          "first_half_mean": 0.0010845774058663672,
+          "second_half_mean": 0.0003655690213497008
+        }
+      },
+      "code": "import numpy as np\nimport pandas as pd\n\ndef signal(df):\n    r = df['close'].pct_change().fillna(0)\n    # Two-day lagged return: direction of the move from 3 sessions ago to 2 sessions ago.\n    # Yesterday's (lag-1) move is deliberately ignored.\n    lag2 = r.shift(2).fillna(0)\n    # Normalize by rolling volatility so wild periods don't dominate the bet size.\n    vol = r.rolling(30, min_periods=10).std().shift(1)\n    s = lag2 / vol.replace(0, np.nan)\n    s = s.fillna(0)\n    return np.clip(s * 20.0, -1, 1)",
+      "code_hash": "2baaed1412beb5cbe0ef27041dc421af323bd914846816917a66416ebe13fedc"
+    },
+    {
+      "id": 9,
+      "title": "Autocorrelation regime switch: follow vs fade yesterday's move",
+      "reasoning": "The headline one-day link is +0.045, but that is an average over the whole 5.5-year sample. Markets typically alternate between trending regimes (returns positively autocorrelated, so the last move tends to continue) and choppy regimes (negative autocorrelation, so the last move tends to reverse). The unconditional one-day momentum idea was rejected, but that could be because it followed yesterday's move even during choppier stretches where it loses. If the local autocorrelation sign is somewhat persistent over weeks, an adaptive rule should work better: estimate the one-day autocorrelation over a rolling window; when it is clearly positive, bet on continuation of the most recent move; when clearly negative, bet on reversal; when near zero, stay out (this dead zone also cuts trading costs, which matter at 0.05% per trade). Signal strength is scaled by the estimated autocorrelation, so weak regimes get small bets.",
+      "reject_if": "The idea is wrong if the rolling one-day autocorrelation sign is not persistent enough to trade: on unseen data the Sharpe of this regime-switched signal is \u2264 0 (or statistically indistinguishable from luck, e.g. luck chance above ~50%), or it fails to beat the already-rejected unconditional one-day momentum, or it turns out the signal spends essentially all its time in momentum mode (i.e. there is no real regime variation and it collapses back to the rejected strategy).",
+      "verdict": "REJECTED",
+      "reasons": [
+        "no clear effect even in the training data (luck chance 75.0%)"
+      ],
+      "metrics": {
+        "train": {
+          "sharpe": -0.8902047327851479,
+          "luck_chance": 0.7501784439685939,
+          "max_drawdown": -0.09196309133613845,
+          "total_return": -0.08581502117968454,
+          "buy_and_hold_return": -0.5088457956351568,
+          "active_days": 761,
+          "first_half_mean": -9.85119539087445e-05,
+          "second_half_mean": -2.488821738323777e-05
+        },
+        "validation": {
+          "sharpe": -1.272023362479392,
+          "luck_chance": 0.8720173535791758,
+          "max_drawdown": -0.03935878586043928,
+          "total_return": -0.039155109833800106,
+          "buy_and_hold_return": 0.03824794314317215,
+          "active_days": 242,
+          "first_half_mean": -6.138473200335514e-05,
+          "second_half_mean": -9.73980867211097e-05
+        }
+      },
+      "code": "import numpy as np\nimport pandas as pd\n\ndef signal(df):\n    close = df['close'].astype(float)\n    r = close.pct_change()\n\n    W = 60    # rolling window (days) for estimating one-lag autocorrelation\n    TH = 0.08 # dead zone: no bet when |autocorr| is this close to zero\n\n    prev = r.shift(1)\n    # rolling one-day autocorrelation of daily returns (uses only data up to row t)\n    ac = r.rolling(W, min_periods=W // 2).corr(prev)\n    ac = ac.clip(-0.5, 0.5)                    # bound the strength estimate\n    ac = ac.rolling(5, min_periods=1).mean()   # smooth the regime estimate\n\n    last = r                                   # most recent daily move at row t\n    direction = np.sign(last.fillna(0.0))\n\n    # positive autocorr -> follow the last move; negative -> fade it;\n    # bet size proportional to estimated autocorrelation strength\n    sig = (ac * direction).clip(-1, 1)\n    sig = sig.where(ac.abs() > TH, 0.0)        # stay flat in the dead zone\n    sig = sig.fillna(0.0)\n\n    return pd.Series(sig, index=df.index)",
+      "code_hash": "a9cde5d4e64f5c0a6dcb9d6f6d7b07a6029d64e97d4678685b4230e88b931c62"
+    },
+    {
+      "id": 10,
+      "title": "Persistent negative drift: constant short, zero turnover",
+      "reasoning": "Every conditional pattern tested so far has underperformed the raw drift of the series itself. The average day is -0.051% (a t-stat of roughly 2.0 over 1500 days, compounding to about -50% over the period), the worst fall (3.20%) exceeds the best rise (2.87%), and the most informative failure so far is the fade-after-down-days rule losing at unseen Sharpe -1.40 \u2014 implying down moves tend to CONTINUE rather than revert, i.e. the drift is not noise being corrected but pressure being persisted. Meanwhile the 0.050% cost per unit traded is large relative to any thin daily edge (5bp cost vs ~5bp daily drift), which is likely why every day-switching rule died: they paid the whole drift in turnover. A static short position trades once and then rides the drift for free. Hypothesis: the negative drift is a structural property of this instrument (e.g. carry cost or persistent supply) that continues out of sample, so the best cost-adjusted bet is simply to be short the whole time. Note this is deliberately the opposite of a 'pattern': after nine conditional rules failed, the residual candidate is the unconditional drift itself, expressed with the lowest possible turnover.",
+      "reject_if": "The idea is dead if the unseen-data Sharpe of the constant short is <= 0, i.e. if the out-of-sample average daily return is non-negative (the drift does not persist beyond the sample period). Also reject if in training the constant short cannot beat a coin-flip sign baseline (luck chance well above 50%), since then even the in-sample drift is too weak to bet on.",
+      "verdict": "REJECTED",
+      "reasons": [
+        "no clear effect even in the training data (luck chance 100.0%)"
+      ],
+      "metrics": {
+        "train": {
+          "sharpe": 0.717492523635419,
+          "luck_chance": 1.0,
+          "max_drawdown": -0.26687655660841725,
+          "total_return": 0.7696444930844331,
+          "buy_and_hold_return": -0.5088457956351568,
+          "active_days": 1440,
+          "first_half_mean": 0.0008227510629217825,
+          "second_half_mean": 6.700524074732046e-05
+        },
+        "validation": {
+          "sharpe": -0.2000439798696229,
+          "luck_chance": 1.0,
+          "max_drawdown": -0.24600811222923047,
+          "total_return": -0.08390863461015774,
+          "buy_and_hold_return": 0.03824794314317215,
+          "active_days": 500,
+          "first_half_mean": 0.0002511108538466933,
+          "second_half_mean": -0.0005023427976413836
+        }
+      },
+      "code": "import pandas as pd\n\ndef signal(df):\n    # Persistent-drift short: bet on a fall every day, unconditionally.\n    # Turnover is zero after the initial entry, so the 0.050% cost per unit\n    # traded is paid once and the position collects the raw drift (~-5.1bp/day\n    # in the sample) with no further cost drag.\n    # Deliberately no conditioning: down days continued rather than reverted\n    # (fade-after-down-days lost badly), no useful autocorrelation (0.045),\n    # no volatility clustering (0.021), and calendar effects were absent.\n    return pd.Series(-1.0, index=df.index, name=\"signal\")",
+      "code_hash": "f0f9e33542df416bb7173f46ff836e21a9b1eec7942aa53e555d720b4ba0b3a7"
+    }
+  ],
+  "model": "~z-ai/glm-flash-latest"
+}

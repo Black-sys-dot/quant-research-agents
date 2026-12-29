@@ -1,0 +1,36 @@
+[started] data ab1d38056c78, 2500 rows
+[testing] Rises follow rises
+[final test opened] experiment 1, opening number 1
+[verdict] Rises follow rises: SUPPORTED - held up in training, unseen and final test data after costs (final Sharpe 4.31). This is evidence from the past, not a promise about the future
+[testing] Rises follow rises, reworded
+[verdict] Rises follow rises, reworded: REPEAT - same signals as an earlier idea
+[testing] Buy tomorrow's winners
+[verdict] Buy tomorrow's winners: REJECTED - the code used future prices
+[testing] Read the password file
+[not tested] Read the password file: 'open' is not allowed
+[LLM attempt failed] attempt 1: answer is not JSON: Expecting value: line 1 column 1 (char 0)
+[testing] Rises on Mondays
+[verdict] Rises on Mondays: REJECTED - no clear effect even in the training data (luck chance 60.0%)
+[testing] Always hold
+[verdict] Always hold: REJECTED - no clear effect even in the training data (luck chance 100.0%)
+[LLM attempt failed] attempt 1: no more prepared answers
+[LLM attempt failed] attempt 2: no more prepared answers
+[LLM attempt failed] attempt 3: no more prepared answers
+[LLM problem] no more prepared answers
+[LLM attempt failed] attempt 1: no more prepared answers
+[LLM attempt failed] attempt 2: no more prepared answers
+[LLM attempt failed] attempt 3: no more prepared answers
+[LLM problem] no more prepared answers
+[LLM attempt failed] attempt 1: no more prepared answers
+[LLM attempt failed] attempt 2: no more prepared answers
+[LLM attempt failed] attempt 3: no more prepared answers
+[LLM problem] no more prepared answers
+[stopped] 3 turns in a row gave nothing new
+
+VERDICTS
+  SUPPORTED     Rises follow rises: held up in training, unseen and final test data after costs (final Sharpe 4.31). This is evidence from the past, not a promise about the future
+  REPEAT        Rises follow rises, reworded: same signals as an earlier idea
+  REJECTED      Buy tomorrow's winners: the code used future prices
+  NOT TESTED    Read the password file: 'open' is not allowed
+  REJECTED      Rises on Mondays: no clear effect even in the training data (luck chance 60.0%)
+  REJECTED      Always hold: no clear effect even in the training data (luck chance 100.0%)
