@@ -1,0 +1,70 @@
+{
+  "report": "QR-017",
+  "verdict": "NOT TRUSTWORTHY",
+  "reason": "The reported Sharpe of 4.72 is below the 7.4 you'd expect from pure luck across 5057 tried versions, and on 250 fresh days the strategy collapses to a 0.22 Sharpe and coin-flip win rate.",
+  "weights": [
+    {
+      "test": "read_trial_log",
+      "weight": 9,
+      "why": "Reported backtest Sharpe sits inside the pure-luck range for 5057 tries on only 63 test days, so the headline numbers carry no evidence of skill"
+    },
+    {
+      "test": "test_fresh_data",
+      "weight": 10,
+      "why": "True out-of-sample with costs shows the edge is gone: Sharpe 0.22 vs 4.72, win rate 0.508 vs 0.872, drawdown -16.7% vs -1.8%"
+    }
+  ],
+  "cause": "Massive overfitting by selection: thousands of variants were tried against a tiny 63-day test window until one looked spectacular, and it has no real predictive power",
+  "other": "A market-regime change could also explain the fresh-data collapse, but only the overfitting cause also explains why the reported Sharpe is below the luck-alone benchmark of 7.4; the trial log rules out luck-free skill",
+  "proof": [
+    "read_trial_log",
+    "test_fresh_data"
+  ],
+  "calls_used": 2,
+  "audit_trail": [
+    {
+      "why": "The report claims exceptional results, so I first need to know how many strategy versions were tried before trusting any single number.",
+      "weights": [],
+      "cause": "nothing found",
+      "other": "The results could be luck from many trials; read_trial_log will show how many were tried.",
+      "action": "read_trial_log",
+      "question": "How many strategy versions were tried, over how many test days, and what best Sharpe would you expect from that many versions by pure luck?",
+      "answer": {
+        "status": "ok",
+        "numbers": {
+          "versions_tried": 5057,
+          "test_days": 63,
+          "best_sharpe_expected_from_luck_alone": 7.4
+        },
+        "reply": "Over 63 test days, 5057 strategy versions were tried, and by pure luck alone you would expect a best Sharpe of 7.4 from that many versions."
+      }
+    },
+    {
+      "why": "The trial log shows 5057 versions were tried and pure luck alone would produce a best Sharpe of 7.4, so the reported 4.72 needs no skill to explain.",
+      "weights": [
+        {
+          "test": "read_trial_log",
+          "weight": 9,
+          "why": "Reported Sharpe is below the luck threshold for that many tried versions, strongly suggesting selection bias"
+        }
+      ],
+      "cause": "Overfitting via massive multiple testing: the best of thousands of tried versions was reported, and its Sharpe is within what luck alone would give",
+      "other": "Look-ahead bias could also inflate results; the delayed-signal test would rule it in or out, but I have not run it yet",
+      "action": "test_fresh_data",
+      "question": "Run the strategy on trading days after the report was written, with trading costs. What accuracy, Sharpe, and returns does it achieve out of sample?",
+      "answer": {
+        "status": "ok",
+        "numbers": {
+          "days": 250,
+          "sharpe": 0.22,
+          "annual_return": 0.025,
+          "win_rate": 0.508,
+          "max_drawdown": -0.167,
+          "note": "trading costs are already subtracted",
+          "share_of_capital_traded_per_day": 0.5
+        },
+        "reply": "On the 250 trading days after the report was written, with trading costs already subtracted, the strategy achieved an accuracy (win rate) of 0.508, a Sharpe ratio of 0.22, and an annualized return of 0.025."
+      }
+    }
+  ]
+}

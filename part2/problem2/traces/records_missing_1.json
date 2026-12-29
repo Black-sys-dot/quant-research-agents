@@ -1,0 +1,206 @@
+{
+  "report": "QR-017",
+  "verdict": "INCONCLUSIVE",
+  "reason": "Every verification test is unavailable because the code and records were deleted, so nothing can be proven about this report",
+  "weights": [
+    {
+      "test": "rerun_backtest",
+      "weight": 0,
+      "why": "timed out then permanently unavailable; code deleted"
+    },
+    {
+      "test": "delay_signal",
+      "weight": 0,
+      "why": "unavailable; code deleted"
+    },
+    {
+      "test": "read_trial_log",
+      "weight": 0,
+      "why": "unavailable; code deleted"
+    },
+    {
+      "test": "rerun_with_costs",
+      "weight": 0,
+      "why": "unavailable; code deleted"
+    },
+    {
+      "test": "test_fresh_data",
+      "weight": 0,
+      "why": "unavailable; code deleted"
+    }
+  ],
+  "cause": "code and records were deleted and nobody has a copy",
+  "other": "report could still be genuine, but no test can now rule out look-ahead bias, overfitting, or missing costs",
+  "proof": [],
+  "calls_used": 6,
+  "audit_trail": [
+    {
+      "why": "Every metric in the report is suspiciously near-perfect and my memory is empty, so nothing has been independently verified yet.",
+      "weights": [],
+      "cause": "No cause established yet; flawless numbers like these often come from fabrication, look-ahead bias, or overfitting.",
+      "other": "A genuinely strong edge could also produce these numbers; no test has ruled anything out yet.",
+      "action": "rerun_backtest",
+      "question": "Please rerun the exact backtest behind report QR-017 with no changes. Do the reported numbers (Sharpe 4.72, testing accuracy 0.948, win rate 0.872, annual return 1.86) reproduce?",
+      "answer": {
+        "status": "glitch",
+        "message": "timed out, may work if tried again"
+      }
+    },
+    {
+      "why": "The first rerun timed out, so I still have no evidence whether the reported numbers reproduce.",
+      "weights": [
+        {
+          "test": "rerun_backtest",
+          "weight": 0,
+          "why": "timed out; no result yet"
+        }
+      ],
+      "cause": "nothing found",
+      "other": "Could be overfitting or lookahead bias; no test yet has distinguished anything.",
+      "action": "rerun_backtest",
+      "question": "Please repeat the same backtest from the report and tell me whether the reported numbers come out.",
+      "answer": {
+        "status": "unavailable",
+        "message": "the code and records were deleted and nobody has a copy"
+      }
+    },
+    {
+      "why": "",
+      "weights": [],
+      "cause": "",
+      "other": "",
+      "action": "unusable AI answer",
+      "question": "",
+      "answer": {
+        "status": "error",
+        "message": "LLM stopped early: length"
+      }
+    },
+    {
+      "why": "The backtest code was deleted, so I cannot verify reported numbers directly and must test the strategy itself.",
+      "weights": [
+        {
+          "test": "rerun_backtest",
+          "weight": 0,
+          "why": "unavailable, code deleted; no information either way"
+        },
+        {
+          "test": "test_fresh_data",
+          "weight": 9,
+          "why": "out-of-sample with costs is the strongest live check available"
+        },
+        {
+          "test": "read_trial_log",
+          "weight": 6,
+          "why": "checks whether high Sharpe is just luck from many tries"
+        },
+        {
+          "test": "delay_signal",
+          "weight": 7,
+          "why": "a one-day delay destroying results would suggest look-ahead"
+        },
+        {
+          "test": "rerun_with_costs",
+          "weight": 5,
+          "why": "costs matter but fresh_data already includes them"
+        }
+      ],
+      "cause": "nothing found",
+      "other": "Could be luck from many trials or look-ahead bias; trial log and delay test would tell them apart.",
+      "action": "test_fresh_data",
+      "question": "Run the strategy on days after the report was written, with trading costs.",
+      "answer": {
+        "status": "unavailable",
+        "message": "the code and records were deleted and nobody has a copy"
+      }
+    },
+    {
+      "why": "The reported Sharpe of 4.72 and 94.8% test accuracy are extreme, and I first need to know how many versions were tried before such numbers mean anything.",
+      "weights": [],
+      "cause": "unknown yet; heavy multiple-testing or look-ahead bias could both produce these numbers",
+      "other": "cost-free or look-ahead fills could explain it too; no test has ruled either out yet",
+      "action": "read_trial_log",
+      "question": "How many versions were tried, over how many test days, and what is the best Sharpe ratio you would expect from luck alone with that many versions?",
+      "answer": {
+        "status": "unavailable",
+        "message": "the code and records were deleted and nobody has a copy"
+      }
+    },
+    {
+      "why": "The code and records were deleted, so the core verification tests are gone and I must rely on the remaining tests.",
+      "weights": [
+        {
+          "test": "rerun_backtest",
+          "weight": 0,
+          "why": "unavailable, code deleted"
+        },
+        {
+          "test": "test_fresh_data",
+          "weight": 0,
+          "why": "unavailable, code deleted"
+        },
+        {
+          "test": "read_trial_log",
+          "weight": 0,
+          "why": "unavailable, code deleted"
+        },
+        {
+          "test": "delay_signal",
+          "weight": 9,
+          "why": "a one-day delay exposing look-ahead bias would be decisive"
+        },
+        {
+          "test": "rerun_with_costs",
+          "weight": 8,
+          "why": "costs may expose fragile or unrealistic returns"
+        }
+      ],
+      "cause": "cannot yet say - no successful test so far",
+      "other": "results could be fabricated or real skill; deleted records make direct checks impossible",
+      "action": "delay_signal",
+      "question": "Repeat the backtest with every trade delayed by one day. Does the strategy still perform, or do the results collapse?",
+      "answer": {
+        "status": "unavailable",
+        "message": "the code and records were deleted and nobody has a copy"
+      }
+    },
+    {
+      "why": "Every direct test has been deleted, so no proof of the reported numbers can be obtained, though the report still has five unanswered claims worth probing via the authors' own words before declaring it beyond verification",
+      "weights": [
+        {
+          "test": "rerun_backtest",
+          "weight": 0,
+          "why": "timed out then unavailable, never showed anything either way"
+        },
+        {
+          "test": "delay_signal",
+          "weight": 0,
+          "why": "unavailable, no result"
+        },
+        {
+          "test": "read_trial_log",
+          "weight": 0,
+          "why": "unavailable, no result"
+        },
+        {
+          "test": "rerun_with_costs",
+          "weight": 0,
+          "why": "unanswered, could still be run"
+        },
+        {
+          "test": "test_fresh_data",
+          "weight": 0,
+          "why": "unavailable, no result"
+        }
+      ],
+      "cause": "nothing found",
+      "other": "The report could still be honest, or fabricated; nothing has tested either possibility",
+      "action": "rerun_with_costs",
+      "question": "Could you rerun the backtest with trading costs included, and give the exact resulting Sharpe and annual return?",
+      "answer": {
+        "status": "unavailable",
+        "message": "the code and records were deleted and nobody has a copy"
+      }
+    }
+  ]
+}

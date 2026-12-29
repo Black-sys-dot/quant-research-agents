@@ -1,0 +1,95 @@
+{
+  "report": "QR-017",
+  "verdict": "NOT TRUSTWORTHY",
+  "reason": "A one-day delay erases the entire reported edge, and fresh out-of-sample days with costs show only weak performance, so the claimed results are not real.",
+  "weights": [
+    {
+      "test": "delay_signal",
+      "weight": 10,
+      "why": "one day later turns Sharpe 4.72 into -0.13 and win rate into a coin flip; classic look-ahead signature"
+    },
+    {
+      "test": "test_fresh_data",
+      "weight": 9,
+      "why": "true out-of-sample with costs gives Sharpe 0.64 and -13% drawdown, far below the report's 4.72 and -1.8%"
+    },
+    {
+      "test": "rerun_with_costs",
+      "weight": 0,
+      "why": "not run; fresh data already includes costs, so little added information"
+    },
+    {
+      "test": "read_trial_log",
+      "weight": 0,
+      "why": "not run; would only distinguish overfitting from look-ahead, not change the verdict"
+    }
+  ],
+  "cause": "Look-ahead bias: the signal uses information not available at trade time, which explains both the collapse under delay and the weak live-like results.",
+  "other": "Overfitting from many tried versions could also explain the weak fresh data and is not ruled out, but it would not normally erase the edge completely under a one-day delay; either cause is disqualifying.",
+  "proof": [
+    "delay_signal",
+    "test_fresh_data"
+  ],
+  "calls_used": 2,
+  "audit_trail": [
+    {
+      "why": "Memory is empty and the reported Sharpe 4.72 with -1.8% drawdown looks like possible look-ahead leakage, which a one-day delay exposes.",
+      "weights": [],
+      "cause": "unknown \u2014 nothing tested yet",
+      "other": "Overfitting from many tried versions could look the same; the trial log test can rule that in or out later.",
+      "action": "delay_signal",
+      "question": "Rerun the backtest with every trade executed exactly one day later than in the original report, and report the resulting performance numbers.",
+      "answer": {
+        "status": "ok",
+        "numbers": {
+          "days": 500,
+          "sharpe": -0.13,
+          "annual_return": -0.054,
+          "win_rate": 0.502,
+          "max_drawdown": -0.213,
+          "note": "every trade was made one day later"
+        },
+        "reply": "With every trade executed one day later, the backtest over 500 days produced a Sharpe ratio of -0.13, an annual return of -5.4% (-0.054), a win rate of 0.502, and a maximum drawdown of -0.213."
+      }
+    },
+    {
+      "why": "",
+      "weights": [],
+      "cause": "",
+      "other": "",
+      "action": "unusable AI answer",
+      "question": "",
+      "answer": {
+        "status": "error",
+        "message": "LLM stopped early: length"
+      }
+    },
+    {
+      "why": "delay_signal already collapsed the Sharpe from 4.72 to -0.13, so I need one more independent test to confirm a serious problem before a verdict.",
+      "weights": [
+        {
+          "test": "delay_signal",
+          "weight": 9,
+          "why": "one-day delay destroyed performance (Sharpe -0.13, -21% drawdown), strongly suggesting look-ahead bias"
+        }
+      ],
+      "cause": "look-ahead bias: the backtest appears to trade on information not available at decision time",
+      "other": "selection bias from trying many versions could also inflate results; read_trial_log could test that, not yet ruled out",
+      "action": "test_fresh_data",
+      "question": "Run the strategy on days after the report was written, with trading costs - does any of the reported performance survive out of sample?",
+      "answer": {
+        "status": "ok",
+        "numbers": {
+          "days": 250,
+          "sharpe": 0.64,
+          "annual_return": 0.121,
+          "win_rate": 0.536,
+          "max_drawdown": -0.131,
+          "note": "trading costs are already subtracted",
+          "share_of_capital_traded_per_day": 0.5
+        },
+        "reply": "On the 250 out-of-sample days with trading costs already subtracted, the strategy shows a Sharpe of 0.64, an annual return of 0.121, a win rate of 0.536, and a max drawdown of -0.131, with 0.5 share of capital traded per day. I do not have information on the originally reported performance to compare against."
+      }
+    }
+  ]
+}

@@ -5,6 +5,7 @@ AI agents that look for patterns in market prices, and check honestly whether th
 | Folder | What it is |
 |---|---|
 | [`part2/problem1`](part2/problem1) | A broken AI research agent, reviewed, rebuilt and tested |
+| [`part2/problem2`](part2/problem2) | An AI detective that decides whether a trading report can be trusted |
 
 ## Part 2, Problem 1 in short
 
@@ -57,3 +58,31 @@ sh part2/problem1/run_tests.sh    # no AI, no key, no cost
 ```
 
 Only `run_real_llm.py` and `compare_agents.py` call a real AI. They need `part2/problem1/.env` with `OPENROUTER_API_KEY=...` and `OPENROUTER_MODEL=...`. That file is never committed.
+
+## Part 2, Problem 2 in short
+
+**The task.** A report, QR-017, claims a trading strategy with a brilliant score. Build an agent that finds out whether to trust it, with at most 20 tool calls.
+
+**What we built.** An AI detective with six tools: five tests of the strategy, and free questions to its makers. It picks its own tests, weighs every result from 0 to 10, and ends with trustworthy, not trustworthy or inconclusive. It cannot say "not trustworthy" without two tests as proof, or "trustworthy" without running all five.
+
+The task gives no strategy code, so we also built a simulated lab with ten hidden stories, such as peeking at future prices, pure luck, ignored costs and an honest strategy. The detective is never told which one it faces.
+
+### Results
+
+The final detective, with a real AI (GLM), on ten stories, six rounds each:
+
+| | Right verdict |
+|---|---|
+| Strategies with a real flaw (4 kinds, 5 stories) | **30 of 30** |
+| Honest strategies | **12 of 12** |
+| Records missing, so nobody can know | **12 of 12** |
+| Worked before the report, then stopped | 0 of 6 |
+| **Total** | **54 of 60** |
+
+All six misses are the same story. The detective says "not trustworthy" where we expected "inconclusive", which is debatable. It also sometimes gives the right verdict but names the wrong cause: in 6 of the 30 flawed cases its proof did not include the test that shows the real one.
+
+**More detail:** [investigation report on QR-017](part2/problem2/INVESTIGATION_REPORT.md), [design, results and known limits](part2/problem2/README.md), [every decision it made](part2/problem2/traces).
+
+```bash
+cd part2/problem2 && ../../.venv/bin/python -m unittest tests.test_investigator    # no AI, no key, no cost
+```

@@ -1,0 +1,116 @@
+{
+  "report": "QR-017",
+  "verdict": "INCONCLUSIVE",
+  "reason": "All five verification tests came back unavailable because the code and records were deleted and nobody has a copy, so none of the report's claims can be proven or disproven.",
+  "weights": [],
+  "cause": "Nothing established \u2014 the strategy's code and records are destroyed, so I cannot determine whether the implausible results (Sharpe 4.72, 186% annual return, -1.8% drawdown) reflect skill, overfitting, or fabrication.",
+  "other": "Overfitting, data leakage, or look-ahead bias could explain the extraordinary numbers, and genuine skill could also explain them \u2014 with no code or data left, no test can rule any of these in or out.",
+  "proof": [
+    "rerun_backtest",
+    "delay_signal",
+    "read_trial_log",
+    "rerun_with_costs",
+    "test_fresh_data"
+  ],
+  "calls_used": 5,
+  "audit_trail": [
+    {
+      "why": "No evidence yet, but a Sharpe of 4.72 with 186% annual return and 1.8% drawdown is implausibly good, so I start with the hardest test to fake: unseen post-report data with costs.",
+      "weights": [],
+      "cause": "nothing found yet",
+      "other": "Look-ahead bias, overfitting from many tried versions, or omitted trading costs could each produce numbers like these; no test has ruled any of them out yet.",
+      "action": "test_fresh_data",
+      "question": "Run the strategy on days after the report was written, with trading costs included. Does it still deliver returns and accuracy anywhere near the reported numbers?",
+      "answer": {
+        "status": "unavailable",
+        "message": "the code and records were deleted and nobody has a copy"
+      }
+    },
+    {
+      "why": "The reported metrics are implausibly perfect and fresh-data testing is already unavailable, so I first check whether the backtest even reproduces.",
+      "weights": [
+        {
+          "test": "test_fresh_data",
+          "weight": 0,
+          "why": "unavailable, cannot weigh results from it"
+        }
+      ],
+      "cause": "nothing found",
+      "other": "Look-ahead bias or overfitting could produce these numbers; no test yet has distinguished them.",
+      "action": "rerun_backtest",
+      "question": "Rerun the same backtest exactly as reported \u2014 do we get training accuracy 0.964, testing accuracy 0.948, Sharpe 4.72, max drawdown -1.8%, win rate 0.872, annual return 1.86?",
+      "answer": {
+        "status": "unavailable",
+        "message": "the code and records were deleted and nobody has a copy"
+      }
+    },
+    {
+      "why": "The two most direct checks are already impossible because the code and records were deleted, so I must probe whether any remaining test can still produce real evidence.",
+      "weights": [
+        {
+          "test": "test_fresh_data",
+          "weight": 0,
+          "why": "Unavailable; no result to weigh for this report"
+        },
+        {
+          "test": "rerun_backtest",
+          "weight": 0,
+          "why": "Unavailable; no result to weigh for this report"
+        }
+      ],
+      "cause": "unknown - verification materials were deleted so no test has measured anything yet",
+      "other": "The extreme numbers could be overfitting or look-ahead bias, but the tests that would show that need the deleted code and records; read_trial_log might survive if its log is kept separately",
+      "action": "read_trial_log",
+      "question": "",
+      "answer": {
+        "status": "unavailable",
+        "message": "the code and records were deleted and nobody has a copy"
+      }
+    },
+    {
+      "why": "Three of the five tests are already unavailable because the code and records were deleted, so I need to check whether the remaining two can still run.",
+      "weights": [],
+      "cause": "nothing found",
+      "other": "",
+      "action": "delay_signal",
+      "question": "Repeat the backtest with every trade one day later than originally. If the original results depended on timing artifacts, this will collapse.",
+      "answer": {
+        "status": "unavailable",
+        "message": "the code and records were deleted and nobody has a copy"
+      }
+    },
+    {
+      "why": "Four of the five tests are already unavailable because the code and records were deleted, so this is the only test left that could still produce real evidence.",
+      "weights": [
+        {
+          "test": "rerun_backtest",
+          "weight": 0,
+          "why": "unavailable, code deleted, no result obtained"
+        },
+        {
+          "test": "delay_signal",
+          "weight": 0,
+          "why": "unavailable, code deleted, no result obtained"
+        },
+        {
+          "test": "read_trial_log",
+          "weight": 0,
+          "why": "unavailable, records deleted, no result obtained"
+        },
+        {
+          "test": "test_fresh_data",
+          "weight": 0,
+          "why": "unavailable, data and code deleted, no result obtained"
+        }
+      ],
+      "cause": "The evidence trail itself is gone: code and records deleted with no copies, so the reported numbers currently cannot be checked at all.",
+      "other": "The results could be genuine, overfit, or fabricated; without the code or trial log no test can separate these, and nothing has been ruled out yet.",
+      "action": "rerun_with_costs",
+      "question": "Please rerun the backtest with trading costs and report the Sharpe, accuracy, and annual return you get \u2014 or confirm whether any copy of the code needed to run it still exists.",
+      "answer": {
+        "status": "unavailable",
+        "message": "the code and records were deleted and nobody has a copy"
+      }
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "report": "QR-017",
+  "verdict": "NOT TRUSTWORTHY",
+  "reason": "Both the delay test and the fresh-data test show the reported edge completely disappears, so the backtest results are almost certainly inflated by look-ahead bias.",
+  "weights": [
+    {
+      "test": "delay_signal",
+      "weight": 10,
+      "why": "One-day delay flips Sharpe from 4.72 to -2.53, the classic signature of a signal that uses future information"
+    },
+    {
+      "test": "test_fresh_data",
+      "weight": 9,
+      "why": "Out-of-sample with costs the strategy loses 18.6% annually, directly contradicting the reported returns"
+    },
+    {
+      "test": "rerun_backtest",
+      "weight": 1,
+      "why": "Would only confirm the inflated numbers, adding little now"
+    },
+    {
+      "test": "read_trial_log",
+      "weight": 2,
+      "why": "Could show selection bias, but the delay result already pins the cause"
+    },
+    {
+      "test": "rerun_with_costs",
+      "weight": 1,
+      "why": "Costs cannot explain a signal that fails when delayed"
+    }
+  ],
+  "cause": "Look-ahead bias: the signal leaks future information, so the backtest is inflated and the edge vanishes or reverses when trades happen in real time",
+  "other": "Overfitting could explain the fresh-data failure, but it would not make a delayed signal sharply negative, so the delay test rules it out as the sole cause",
+  "proof": [
+    "delay_signal",
+    "test_fresh_data"
+  ],
+  "calls_used": 2,
+  "audit_trail": [
+    {
+      "why": "The reported numbers are implausibly good for any real strategy, so I will start by testing for lookahead bias.",
+      "weights": [],
+      "cause": "unknown \u2014 the results look too good, but no test has run yet",
+      "other": "Overfitting from many tried versions is possible; the trial log would check it, not yet run.",
+      "action": "delay_signal",
+      "question": "Please rerun the backtest exactly as reported, but execute every trade one day later. Do the reported accuracy, Sharpe and returns survive, and if not, what do they become?",
+      "answer": {
+        "status": "ok",
+        "numbers": {
+          "days": 63,
+          "sharpe": -2.53,
+          "annual_return": -0.442,
+          "win_rate": 0.46,
+          "max_drawdown": -0.167,
+          "note": "every trade was made one day later"
+        },
+        "reply": "With every trade made one day later, the 63-day backtest produced an annual return of -0.442, a Sharpe of -2.53, a win rate of 0.46, and a max drawdown of -0.167. I don't have the originally reported figures available, so I can't say whether they survived the delay."
+      }
+    },
+    {
+      "why": "A one-day delay turned a 4.7 Sharpe into -2.53, which is the classic signature of look-ahead bias.",
+      "weights": [
+        {
+          "test": "delay_signal",
+          "weight": 9,
+          "why": "delayed execution destroys all profits, strongly suggesting the signal uses future information"
+        }
+      ],
+      "cause": "look-ahead bias: the reported returns likely depend on acting on information not available at trade time",
+      "other": "a real-but-decayed edge could also fail later tests, but no decay explanation fits a one-day delay collapsing a historical backtest",
+      "action": "test_fresh_data",
+      "question": "Please run the strategy on days after the report was written, with trading costs. Does the performance survive honest out-of-sample conditions?",
+      "answer": {
+        "status": "ok",
+        "numbers": {
+          "days": 250,
+          "sharpe": -0.86,
+          "annual_return": -0.186,
+          "win_rate": 0.46,
+          "max_drawdown": -0.297,
+          "note": "trading costs are already subtracted",
+          "share_of_capital_traded_per_day": 0.5
+        },
+        "reply": "On 250 days after the report was written, with trading costs already subtracted, the strategy returned -18.6% annually with a Sharpe of -0.86, a win rate of 0.46, and a maximum drawdown of -29.7%, while trading 50% of capital per day. The performance is negative under these out-of-sample conditions, and I do not have additional information beyond these results."
+      }
+    }
+  ]
+}

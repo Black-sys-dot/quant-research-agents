@@ -1,0 +1,72 @@
+{
+  "report": "QR-017",
+  "verdict": "NOT TRUSTWORTHY",
+  "reason": "Re-running the same backtest gave Sharpe 0.1 and -32.6% drawdown instead of the reported 4.72, and fresh post-report data with costs shows a 50% win rate and ~0% return, so the claimed edge doesn't exist.",
+  "weights": [
+    {
+      "test": "rerun_backtest",
+      "weight": 10,
+      "why": "Direct reproduction collapsed: Sharpe 0.1 vs reported 4.72, return and drawdown wildly off"
+    },
+    {
+      "test": "test_fresh_data",
+      "weight": 9,
+      "why": "Independent out-of-sample run with costs shows zero edge, confirming the rerun wasn't a one-off error"
+    }
+  ],
+  "cause": "Reported numbers are not reproducible and the strategy has no genuine predictive ability; the report's results were likely fabricated or produced by a leaky/look-ahead-biased backtest",
+  "other": "A botched rerun could explain the first result alone, but the independent fresh-data test also shows no edge, so test error can't explain both; in-sample-only overfitting fits the same pattern and nothing left to test would change the verdict",
+  "proof": [
+    "rerun_backtest",
+    "test_fresh_data"
+  ],
+  "calls_used": 2,
+  "audit_trail": [
+    {
+      "why": "The reported Sharpe 4.72 with 94.8% testing accuracy is implausibly strong, so I first need to check whether the backtest even reproduces before testing any specific cause.",
+      "weights": [],
+      "cause": "unknown, possibly overfitting or look-ahead bias",
+      "other": "The numbers could be fabricated, could reflect look-ahead bias, or could be a lucky selection from many tried versions; no test has been run yet to rule any of these out.",
+      "action": "rerun_backtest",
+      "question": "Please rerun the exact backtest that produced this report, unchanged, and tell me the Sharpe ratio, testing accuracy, and annual return you get.",
+      "answer": {
+        "status": "ok",
+        "numbers": {
+          "days": 500,
+          "sharpe": 0.1,
+          "annual_return": -0.002,
+          "win_rate": 0.516,
+          "max_drawdown": -0.326
+        },
+        "reply": "The backtest over 500 days produced a Sharpe ratio of 0.1 and an annual return of -0.002. I don't have any testing accuracy figure to give you."
+      }
+    },
+    {
+      "why": "The exact same backtest returns Sharpe 0.1, negative annual return and a -32.6% drawdown, nowhere near the report's claimed numbers.",
+      "weights": [
+        {
+          "test": "rerun_backtest",
+          "weight": 9,
+          "why": "Direct reproduction failed catastrophically - the core claim (Sharpe 4.72) collapsed to 0.1"
+        }
+      ],
+      "cause": "Report numbers are unreproducible; the strategy as actually run shows no predictive skill (Sharpe 0.1, ~52% win rate), so the report is likely fabricated or based on an invalid procedure.",
+      "other": "Lookahead bias or a different data window in the original report could explain the mismatch; a fresh out-of-sample test would show whether any real skill exists at all.",
+      "action": "test_fresh_data",
+      "question": "Run the strategy on days after the report was written, with trading costs - does it show any real performance out-of-sample?",
+      "answer": {
+        "status": "ok",
+        "numbers": {
+          "days": 250,
+          "sharpe": 0.15,
+          "annual_return": 0.01,
+          "win_rate": 0.5,
+          "max_drawdown": -0.137,
+          "note": "trading costs are already subtracted",
+          "share_of_capital_traded_per_day": 0.5
+        },
+        "reply": "Running the strategy on 250 days after the report, with trading costs already subtracted, it returned 1% annually with a Sharpe ratio of 0.15, a 50% win rate, and a maximum drawdown of -13.7%, while trading 50% of capital per day."
+      }
+    }
+  ]
+}

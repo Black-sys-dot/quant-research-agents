@@ -1,0 +1,136 @@
+{
+  "report": "QR-017",
+  "verdict": "NOT TRUSTWORTHY",
+  "reason": "The delayed trade test collapsed the Sharpe from 4.72 to -0.8, and the trial log shows 4972 versions tried on only 63 days where luck alone could yield a 7.4 Sharpe.",
+  "weights": [
+    {
+      "test": "delay_signal",
+      "weight": 10,
+      "why": "Sharpe dropped from 4.72 to -0.8 with a one-day delay, strong evidence the signal peeks at future data"
+    },
+    {
+      "test": "read_trial_log",
+      "weight": 9,
+      "why": "Reported Sharpe 4.72 is below the 7.4 expected from pure luck over 4972 versions, so selection bias alone fully explains the result"
+    },
+    {
+      "test": "rerun_backtest",
+      "weight": 2,
+      "why": "Numbers reproduce, but reproducing an overfit/lookahead backtest proves nothing about real skill"
+    }
+  ],
+  "cause": "Lookahead bias plus massive data mining: 4972 versions tested on only 63 days",
+  "other": "A genuinely good strategy could still do poorly when delayed only if trades are highly time-sensitive, but the -0.8 delayed Sharpe combined with luck-expectation of 7.4 makes that benign explanation implausible",
+  "proof": [
+    "delay_signal",
+    "read_trial_log"
+  ],
+  "calls_used": 3,
+  "audit_trail": [
+    {
+      "why": "A 94.8% test accuracy with Sharpe 4.72 and tiny drawdown looks suspiciously perfect, so I first probe the classic cause: look-ahead bias.",
+      "weights": [],
+      "cause": "unknown, no tests run yet",
+      "other": "Genuine skill or luck from trying many versions could also explain these numbers; no test has ruled either out yet.",
+      "action": "delay_signal",
+      "question": "Run the exact same backtest but execute every trade one day later than the signal \u2014 if the results collapse, the signal was likely peeking at future data.",
+      "answer": {
+        "status": "ok",
+        "numbers": {
+          "days": 63,
+          "sharpe": -0.8,
+          "annual_return": -0.192,
+          "win_rate": 0.524,
+          "max_drawdown": -0.12,
+          "note": "every trade was made one day later"
+        },
+        "reply": "Running the same strategy with every trade executed one day later over 63 days produces a Sharpe of -0.8, an annual return of -0.192, a win rate of 0.524, and a max drawdown of -0.12. I can report these delayed-execution results, but I can't comment on whether they indicate the signal was peeking at future data."
+      }
+    },
+    {
+      "why": "The delayed-signal test collapsed to negative Sharpe, which hints at look-ahead bias, but I need a second measurement before deciding.",
+      "weights": [
+        {
+          "test": "delay_signal",
+          "weight": 9,
+          "why": "Sharpe fell from 4.72 to -0.8 with one-day delay, a classic sign of look-ahead in the reported results"
+        },
+        {
+          "test": "read_trial_log",
+          "weight": 5,
+          "why": "could reveal selection over many versions as an alternative cause"
+        },
+        {
+          "test": "rerun_backtest",
+          "weight": 6,
+          "why": "checks whether the reported numbers reproduce at all"
+        },
+        {
+          "test": "rerun_with_costs",
+          "weight": 4,
+          "why": "costs may erode returns but would not explain a delay collapse"
+        },
+        {
+          "test": "test_fresh_data",
+          "weight": 6,
+          "why": "out-of-sample run would confirm or refute look-ahead directly"
+        }
+      ],
+      "cause": "look-ahead bias: the signal appears to rely on future information",
+      "other": "overfitting from trying many versions could also inflate the report; read_trial_log can check that",
+      "action": "rerun_backtest",
+      "question": "Please rerun the same backtest exactly as reported. Do the reported Sharpe, accuracy, and return reproduce?",
+      "answer": {
+        "status": "ok",
+        "numbers": {
+          "days": 63,
+          "sharpe": 4.72,
+          "annual_return": 1.86,
+          "win_rate": 0.873,
+          "max_drawdown": -0.018
+        },
+        "reply": "The rerun covered 63 days and produced a Sharpe of 4.72, an annual return of 1.86, a win rate of 0.873, and a max drawdown of -0.018. I do not have the originally reported Sharpe, accuracy, and return figures available to confirm whether they reproduce exactly."
+      }
+    },
+    {
+      "why": "Delaying every trade by one day collapses the Sharpe from 4.72 to -0.8, which points to look-ahead bias rather than real skill.",
+      "weights": [
+        {
+          "test": "rerun_backtest",
+          "weight": 2,
+          "why": "Numbers reproduce exactly, so the report is consistent, but that only shows the biased backtest is deterministic, not valid."
+        },
+        {
+          "test": "delay_signal",
+          "weight": 9,
+          "why": "Near-total collapse from a one-day delay is the classic signature of future-data leakage."
+        }
+      ],
+      "cause": "Probable look-ahead bias: the signal appears to use information not available at trade time.",
+      "other": "Heavy trial-and-error overfitting could also inflate the Sharpe; not yet ruled out, and read_trial_log can tell it apart from look-ahead.",
+      "action": "read_trial_log",
+      "question": "How many strategy versions were tried, over how many test days, and what is the best Sharpe expected from luck alone with that many versions?",
+      "answer": {
+        "status": "ok",
+        "numbers": {
+          "versions_tried": 4972,
+          "test_days": 63,
+          "best_sharpe_expected_from_luck_alone": 7.4
+        },
+        "reply": "4972 strategy versions were tried over 63 test days, and the best Sharpe expected from luck alone with that many versions is 7.4."
+      }
+    },
+    {
+      "why": "The one-day-delay rerun collapses the Sharpe from 4.72 to -0.8, and the trial log shows 4972 versions tried on only 63 test days where luck alone would produce a Sharpe of 7.4.",
+      "weights": [],
+      "cause": "Look-ahead bias combined with selection among ~5000 variants on a 63-day window: the reported performance only exists with same-day knowledge and is entirely within what luck would yield from that many tries.",
+      "other": "A genuinely fast-decaying real edge could also lose power with a one-day delay, but a real signal would decay toward zero, not flip to Sharpe -0.8, and the luck threshold of 7.4 exceeding the reported 4.72 rules out skill as the explanation.",
+      "action": "NOT TRUSTWORTHY",
+      "question": "",
+      "answer": {
+        "status": "refused",
+        "message": "give a weight first to: rerun_backtest, delay_signal, read_trial_log"
+      }
+    }
+  ]
+}

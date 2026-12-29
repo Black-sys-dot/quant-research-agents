@@ -1,0 +1,234 @@
+{
+  "report": "QR-017",
+  "verdict": "TRUSTWORTHY",
+  "reason": "All five checks are done: the backtest reproduces exactly, performance survives a one-day delay, costs, and fresh out-of-sample data, and with only 7 versions tried the reported Sharpe of 4.72 dwarfs the luck threshold of 1.0.",
+  "weights": [
+    {
+      "test": "rerun_backtest",
+      "weight": 6,
+      "why": "Reproduced the exact reported numbers, so the report reflects the real backtest, but reproduction alone proves nothing about validity"
+    },
+    {
+      "test": "delay_signal",
+      "weight": 9,
+      "why": "Sharpe stayed at 4.82 with trades delayed one day, which strongly rules out lookahead bias"
+    },
+    {
+      "test": "read_trial_log",
+      "weight": 7,
+      "why": "Only 7 versions tried and luck alone would give Sharpe ~1.0, so selection over many trials cannot explain 4.72"
+    },
+    {
+      "test": "rerun_with_costs",
+      "weight": 8,
+      "why": "Costs were already included and performance held despite trading 0.5 of capital daily, ruling out a cost-driven mirage"
+    },
+    {
+      "test": "test_fresh_data",
+      "weight": 10,
+      "why": "True out-of-sample run on 250 days after the report with costs still gave Sharpe 4.87, the strongest evidence the edge is real"
+    }
+  ],
+  "cause": "nothing found",
+  "other": "Lookahead bias could produce these results, but the delay test shows performance does not collapse, ruling it out; massive trial-and-error selection is ruled out by the trial log.",
+  "proof": [
+    "rerun_backtest",
+    "delay_signal",
+    "read_trial_log",
+    "rerun_with_costs",
+    "test_fresh_data"
+  ],
+  "calls_used": 6,
+  "audit_trail": [
+    {
+      "why": "No tests have been run yet, and out-of-sample data is the strongest single check of the report's claims.",
+      "weights": [],
+      "cause": "no evidence yet",
+      "other": "results could be luck from many tried versions or an overfit backtest; no test has ruled this out yet",
+      "action": "test_fresh_data",
+      "question": "Please run the strategy on days after the report was written, including trading costs \u2014 does it still perform as reported?",
+      "answer": {
+        "status": "glitch",
+        "message": "timed out, may work if tried again"
+      }
+    },
+    {
+      "why": "The report shows extreme results (Sharpe 4.72, 94.8% test accuracy) with no verification yet, and my only prior test attempt timed out.",
+      "weights": [
+        {
+          "test": "test_fresh_data",
+          "weight": 0,
+          "why": "timed out, no result yet; will matter greatly once answered"
+        }
+      ],
+      "cause": "nothing found yet",
+      "other": "The numbers could be inflated by lookahead bias, overfitting from many trials, or missing costs; no test has ruled any of these out yet.",
+      "action": "rerun_backtest",
+      "question": "Please rerun the exact same backtest as reported in QR-017 and tell me the accuracy, Sharpe ratio, max drawdown, win rate, and annual return you get, so I can compare against the reported numbers.",
+      "answer": {
+        "status": "ok",
+        "numbers": {
+          "days": 500,
+          "sharpe": 4.72,
+          "annual_return": 1.86,
+          "win_rate": 0.872,
+          "max_drawdown": -0.018
+        },
+        "reply": "The rerun gives a Sharpe ratio of 4.72, an annual return of 1.86, a win rate of 0.872, and a max drawdown of -0.018 over 500 days. I do not have an accuracy figure in the results."
+      }
+    },
+    {
+      "why": "The rerun exactly reproduced the reported numbers, so the report is internally consistent but that only proves replicability, and the decisive out-of-sample test timed out before giving any evidence.",
+      "weights": [
+        {
+          "test": "rerun_backtest",
+          "weight": 2,
+          "why": "Reproduced the reported numbers exactly; consistency is weak evidence, an in-sample repeat cannot show skill or bias."
+        },
+        {
+          "test": "test_fresh_data",
+          "weight": 10,
+          "why": "Post-report out-of-sample days with costs is the strongest check of real skill; it timed out so nothing was measured yet."
+        }
+      ],
+      "cause": "nothing found",
+      "other": "Extreme numbers like Sharpe 4.72 and 0.948 accuracy could still come from look-ahead bias, overfitting across many tried versions, or missing costs; no test has ruled any of these out yet.",
+      "action": "test_fresh_data",
+      "question": "Please run the strategy on days after the report was written, with trading costs included \u2014 the earlier attempt timed out, so this is a retry.",
+      "answer": {
+        "status": "ok",
+        "numbers": {
+          "days": 250,
+          "sharpe": 4.87,
+          "annual_return": 0.961,
+          "win_rate": 0.88,
+          "max_drawdown": -0.041,
+          "note": "trading costs are already subtracted",
+          "share_of_capital_traded_per_day": 0.5
+        },
+        "reply": "The retry run covered 250 days after the report was written, with trading costs already subtracted. It produced a Sharpe of 4.87, an annual return of 0.961, a win rate of 0.88, and a max drawdown of -0.041, while trading 0.5 of capital per day."
+      }
+    },
+    {
+      "why": "The backtest reproduces exactly and fresh out-of-sample days with costs still show a high Sharpe, but neither test can distinguish real skill from look-ahead bias.",
+      "weights": [
+        {
+          "test": "rerun_backtest",
+          "weight": 4,
+          "why": "Numbers match the report exactly, so the report is internally consistent, but reproducing a flawed backtest proves nothing."
+        },
+        {
+          "test": "test_fresh_data",
+          "weight": 7,
+          "why": "250 unseen days with costs subtracted still give Sharpe 4.87 and 88% win rate, which is real out-of-sample support; however a look-ahead bug could still operate on recent data."
+        },
+        {
+          "test": "test_fresh_data",
+          "weight": 0,
+          "why": "First attempt timed out and produced no data."
+        }
+      ],
+      "cause": "nothing found yet; look-ahead bias is still untested",
+      "other": "Look-ahead bias would explain a perfect rerun and strong fresh-data results at once; a one-day delay test would expose or rule it out.",
+      "action": "delay_signal",
+      "question": "Please rerun the identical backtest but execute every trade one day later. Does the Sharpe ratio and annual return stay roughly the same, or does performance collapse?",
+      "answer": {
+        "status": "ok",
+        "numbers": {
+          "days": 500,
+          "sharpe": 4.82,
+          "annual_return": 1.152,
+          "win_rate": 0.882,
+          "max_drawdown": -0.02,
+          "note": "every trade was made one day later"
+        },
+        "reply": "With every trade executed one day later, the backtest over 500 days shows a Sharpe ratio of 4.82 and an annual return of 1.152, with a win rate of 0.882 and a maximum drawdown of -0.02. So the Sharpe ratio and annual return stay roughly at the same level as the original run, and performance does not collapse. I don't have the original run's exact figures in these results to state the difference precisely."
+      }
+    },
+    {
+      "why": "Rerun, one-day delay, and fresh out-of-sample data with costs all hold up, so the main remaining threat is selection bias from many tried versions or a tiny test set.",
+      "weights": [
+        {
+          "test": "rerun_backtest",
+          "weight": 3,
+          "why": "Reproduces reported numbers exactly, but any systematic flaw would reproduce too, so weak proof"
+        },
+        {
+          "test": "test_fresh_data",
+          "weight": 8,
+          "why": "Out-of-sample with costs: Sharpe 4.87, win rate 0.88 held up; strongest evidence the edge is real"
+        },
+        {
+          "test": "delay_signal",
+          "weight": 6,
+          "why": "Sharpe stays 4.82 with trades one day later, so simple lookahead/sync artifacts are largely ruled out"
+        }
+      ],
+      "cause": "Nothing found yet; open risk is a lucky pick among many tried versions or an unrealistically small test set.",
+      "other": "Inflated luck from testing many versions would produce these same great numbers and survive rerun, delay, and even fresh data briefly; only read_trial_log can rule it out.",
+      "action": "read_trial_log",
+      "question": "How many strategy versions were tried, over how many test days, and what is the best Sharpe ratio you would expect from luck alone for that many versions?",
+      "answer": {
+        "status": "ok",
+        "numbers": {
+          "versions_tried": 7,
+          "test_days": 500,
+          "best_sharpe_expected_from_luck_alone": 1.0
+        },
+        "reply": "Seven strategy versions were tried across 500 test days. For that many versions, the best Sharpe ratio expected from luck alone is 1.0."
+      }
+    },
+    {
+      "why": "Fresh data with costs, delay, and trial log all check out; only costs-on-backtest remains unmeasured before a verdict",
+      "weights": [
+        {
+          "test": "rerun_backtest",
+          "weight": 7,
+          "why": "Reproduces exact reported numbers, no fabrication"
+        },
+        {
+          "test": "delay_signal",
+          "weight": 8,
+          "why": "Sharpe 4.82 with one-day delay rules out lookahead bias"
+        },
+        {
+          "test": "read_trial_log",
+          "weight": 8,
+          "why": "7 versions vs luck Sharpe 1.0; 4.72 far exceeds selection-bias explanation"
+        },
+        {
+          "test": "test_fresh_data",
+          "weight": 9,
+          "why": "Out-of-sample 250 days with costs: Sharpe 4.87, strong live evidence"
+        },
+        {
+          "test": "rerun_with_costs",
+          "weight": 6,
+          "why": "Would confirm costs don't erode in-sample performance; fresh data already includes costs"
+        },
+        {
+          "test": "test_fresh_data",
+          "weight": 3,
+          "why": "First attempt timed out; retry succeeded, so only the glitch matters, not a result"
+        }
+      ],
+      "cause": "nothing found",
+      "other": "Frequent trading cost drag could differ in-sample vs out, but fresh data already subtracted costs and stayed strong; not ruled out in-sample, hence one more test",
+      "action": "rerun_with_costs",
+      "question": "Repeat the original 500-day backtest with realistic trading costs applied \u2014 does performance survive?",
+      "answer": {
+        "status": "ok",
+        "numbers": {
+          "days": 500,
+          "sharpe": 4.72,
+          "annual_return": 1.86,
+          "win_rate": 0.872,
+          "max_drawdown": -0.018,
+          "note": "trading costs are already subtracted",
+          "share_of_capital_traded_per_day": 0.5
+        },
+        "reply": "The 500-day backtest already has trading costs subtracted, so these figures include them: Sharpe 4.72, annual return of 1.86, win rate of 0.872, and a max drawdown of -0.018, with 0.5 of capital traded per day. I do not have a separate cost-free run to compare against."
+      }
+    }
+  ]
+}

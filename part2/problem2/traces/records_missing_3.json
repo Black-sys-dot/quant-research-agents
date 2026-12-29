@@ -1,0 +1,129 @@
+{
+  "report": "QR-017",
+  "verdict": "INCONCLUSIVE",
+  "reason": "The strategy's code and all records were deleted, so no test can reproduce or verify the claimed results and only unverifiable descriptions remain",
+  "weights": [
+    {
+      "test": "rerun_backtest",
+      "weight": 0,
+      "why": "unavailable, code and records deleted"
+    },
+    {
+      "test": "delay_signal",
+      "weight": 0,
+      "why": "unavailable, nothing to run"
+    },
+    {
+      "test": "read_trial_log",
+      "weight": 0,
+      "why": "unavailable, records deleted"
+    },
+    {
+      "test": "rerun_with_costs",
+      "weight": 0,
+      "why": "unavailable, nothing to run"
+    },
+    {
+      "test": "test_fresh_data",
+      "weight": 0,
+      "why": "unavailable, nothing to run"
+    }
+  ],
+  "cause": "no reproducible evidence exists",
+  "other": "the report could be fabricated or the results genuinely existed but cannot be checked; no test can rule either out",
+  "proof": [],
+  "calls_used": 4,
+  "audit_trail": [
+    {
+      "why": "No tests have been run yet, so I start by checking whether the report's exceptional numbers even reproduce.",
+      "weights": [],
+      "cause": "nothing found",
+      "other": "The extreme results could be genuine, luck from many trials, lookahead bias, or missing costs; no test has ruled any of these out yet.",
+      "action": "rerun_backtest",
+      "question": "Please repeat the exact backtest from the report and tell me the training accuracy, testing accuracy, Sharpe, max drawdown, win rate, and annual return you get.",
+      "answer": {
+        "status": "unavailable",
+        "message": "the code and records were deleted and nobody has a copy"
+      }
+    },
+    {
+      "why": "The code is deleted so the reported numbers can't be reproduced; the trial log shows whether 4.72 Sharpe could be luck from trying many versions.",
+      "weights": [
+        {
+          "test": "rerun_backtest",
+          "weight": 0,
+          "why": "unavailable - code deleted, gives no evidence either way"
+        }
+      ],
+      "cause": "not yet known; such extreme numbers usually mean lookahead, overfitting, or luck from many tries",
+      "other": "lookahead bias and overfitting both inflate backtests the same way; the trial log can rule selection-overfitting in or out, delay_signal and test_fresh_data address the rest",
+      "action": "read_trial_log",
+      "question": "How many versions were tried, over how many test days, and what is best_sharpe_expected_from_luck_alone?",
+      "answer": {
+        "status": "unavailable",
+        "message": "the code and records were deleted and nobody has a copy"
+      }
+    },
+    {
+      "why": "The code and records were deleted, so the two tests that would verify the report directly are unavailable, but a test on fresh data may still be possible.",
+      "weights": [
+        {
+          "test": "rerun_backtest",
+          "weight": 8,
+          "why": "unavailable, could have directly checked reported numbers"
+        },
+        {
+          "test": "read_trial_log",
+          "weight": 7,
+          "why": "unavailable, could have revealed overfitting from many tried versions"
+        }
+      ],
+      "cause": "no verifiable record of the original backtest",
+      "other": "the numbers could still be real; deleted records alone do not prove dishonesty",
+      "action": "test_fresh_data",
+      "question": "",
+      "answer": {
+        "status": "unavailable",
+        "message": "the code and records were deleted and nobody has a copy"
+      }
+    },
+    {
+      "why": "Code and records are deleted, so the claimed 4.72 Sharpe cannot be reproduced, checked for selection bias, or tested on fresh data; only two tests remain and neither can validate the report's claims directly, but delay_signal and rerun_with_costs still provide some independent information if the code were shared, so I ask for the code first before spending them blindly. [bord",
+      "weights": [
+        {
+          "test": "rerun_backtest",
+          "weight": 0,
+          "why": "unavailable: records deleted"
+        },
+        {
+          "test": "read_trial_log",
+          "weight": 0,
+          "why": "unavailable: records deleted"
+        },
+        {
+          "test": "test_fresh_data",
+          "weight": 0,
+          "why": "unavailable: records deleted"
+        }
+      ],
+      "cause": "the code and records were deleted, so every validating test is impossible",
+      "other": "The strategy could still be genuinely good, but nothing can rule out fabrication, overfitting, or lookahead; no test has ruled any of these out",
+      "action": "ask_anything",
+      "question": "Since the code and records were deleted, can anyone provide the strategy itself (rules, code, or any artifact) so that delay_signal and rerun_with_costs could be run, or otherwise substantiate that the backtest ever took place?",
+      "answer": {
+        "status": "ok",
+        "numbers": {
+          "idea": "a machine learning model that predicts whether a stock index closes up or down tomorrow",
+          "inputs": "past prices and trading volume",
+          "testing": "trained on older data, then tested on 500 separate days",
+          "future_data": "we were careful and believe none was used",
+          "choosing_the_model": "we tried several versions and reported the one that tested best",
+          "trading": "about 0.5 times its capital each day",
+          "costs": "included",
+          "real_money": "never used with real money so far"
+        },
+        "reply": "I can describe the strategy as I know it: a machine learning model using past prices and trading volume to predict whether a stock index closes up or down the next day, trained on older data and tested on 500 separate days, trading about 0.5 times its capital each day with costs included. However, I have no code, rules, records, or any other artifact to provide, so I cannot supply anything that would let delay_signal or rerun_with_costs be run, and beyond this description I have nothing to substantiate that the backtest took place."
+      }
+    }
+  ]
+}

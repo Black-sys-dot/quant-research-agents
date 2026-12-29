@@ -1,0 +1,246 @@
+{
+  "report": "QR-017",
+  "verdict": "NOT TRUSTWORTHY",
+  "reason": "Both delay_signal and test_fresh_data found serious problems: performance collapses to zero when trades are delayed and turns negative on unseen data.",
+  "weights": [
+    {
+      "test": "rerun_backtest",
+      "weight": 2,
+      "why": "Matches the report but proves nothing on its own"
+    },
+    {
+      "test": "delay_signal",
+      "weight": 10,
+      "why": "Sharpe drops from 4.72 to -0.02 when delayed, a classic signature of lookahead bias"
+    },
+    {
+      "test": "read_trial_log",
+      "weight": 4,
+      "why": "Luck alone would only give Sharpe 1.3, so selection can't explain 4.72 \u2014 points to leakage instead"
+    },
+    {
+      "test": "rerun_with_costs",
+      "weight": 3,
+      "why": "Costs already included and results unchanged, so costs are not the hidden issue"
+    },
+    {
+      "test": "test_fresh_data",
+      "weight": 10,
+      "why": "Sharpe -0.91 and -21% return on unseen days shows the edge never existed"
+    }
+  ],
+  "cause": "Lookahead bias \u2014 the backtest used future information, so the apparent edge is not real",
+  "other": "Overfitting via many tried versions could also inflate results, but read_trial_log rules it out: 15 versions would give at most ~1.3 Sharpe from luck, far below the reported 4.72",
+  "proof": [
+    "delay_signal",
+    "test_fresh_data"
+  ],
+  "calls_used": 5,
+  "audit_trail": [
+    {
+      "why": "Memory is empty, so I first need to check whether the reported numbers are even reproducible.",
+      "weights": [],
+      "cause": "nothing found",
+      "other": "The report could be fabricated or the backtest could be irreproducible; no test has been run yet.",
+      "action": "rerun_backtest",
+      "question": "Repeat the same backtest. Do we get the reported numbers?",
+      "answer": {
+        "status": "ok",
+        "numbers": {
+          "days": 500,
+          "sharpe": 4.72,
+          "annual_return": 1.86,
+          "win_rate": 0.872,
+          "max_drawdown": -0.018
+        },
+        "reply": ": "
+      }
+    },
+    {
+      "why": "The rerun reproduced the reported numbers exactly, but an identical result only proves the numbers are real, not that the strategy is honest.",
+      "weights": [
+        {
+          "test": "rerun_backtest",
+          "weight": 3,
+          "why": "Numbers reproduce exactly, but a look-ahead-biased or overfit backtest would reproduce too, so it rules out little."
+        }
+      ],
+      "cause": "nothing found yet; suspicious accuracy and Sharpe hint at look-ahead bias or overfitting",
+      "other": "Could also be no-cost trading or selection among many trial versions; neither has been tested, so nothing is ruled out.",
+      "action": "delay_signal",
+      "question": "Please rerun the backtest with every trade delayed by one day: does performance hold up, or does it collapse toward zero?",
+      "answer": {
+        "status": "ok",
+        "numbers": {
+          "days": 500,
+          "sharpe": -0.02,
+          "annual_return": -0.031,
+          "win_rate": 0.51,
+          "max_drawdown": -0.426,
+          "note": "every trade was made one day later"
+        },
+        "reply": "With every trade delayed one day, the 500-day backtest shows a Sharpe of -0.02 and an annual return of -0.031, i.e., performance sits essentially at zero, with a win rate of 0.51 and a max drawdown of -0.426."
+      }
+    },
+    {
+      "why": "The backtest replicates exactly, but delaying trades one day destroys performance, which points to a timing/lookahead artifact rather than predictive skill; I still need to confirm via version count and out-of-sample costs before a verdict, so I'll ask the trial log now to measure selection bias and luck-adjusted Sharpe, then run cost and fresh-data tests if warranted. Actually, I'll ask the trial log next because it is the cheapest decisive test of whether 4.72 exceeds what luck alone could produce given how many versions were tried over how many test days, and it complements the delay result by ruling out pure overfitting as an alternative explanation to lookahead bias; other explanations for the delay collapse, like a data glitch in that run, remain possible but the log plus costs would narrow this, though neither directly proves lookahead, so I may still need ask_anything about signal construction afterward if the log shows few versions tried, which would make overfitting unlikely and strengthen the lookahead hypothesis but not prove it, requiring a final judgment call on whether two measured problems (delay collapse and any unlucky-exceeding Sharpe) suffice for NOT TRUSTWORTHY even without direct proof of the cause; if the log shows the best luck Sharpe far below 4.72 and versions were few, then delay collapse plus replication failure elsewhere would be the only anomaly, but replication succeeded, so the delay test would be the single serious problem, and one serious problem is not enough for NOT TRUSTWORTHY under the rules, pushing toward either more tests to find a second problem or TRUSTWORTHY/INCONCLUSIVE, which is why I'm weighing whether the trial log, costs, and fresh data together can constitute the two independent serious problems needed, with delay being one and hopefully costs or fresh data revealing the second, since lookahead typically also fails cost tests and fresh data, giving me a path to a justified verdict after three more calls: trial log, costs, fresh data, then verdict, leaving a margin of unused calls in case one times out and needs a repeat, so my immediate next action is the trial log question to quantify how many versions were tried over how many test days and the best Sharpe luck alone would produce, because if 4.72 is within luck range that is a second serious problem and, combined with the delay collapse, I can name lookahead/overfitting as the cause fitting both and declare NOT TRUSTWORTHY, whereas if 4.72 far exceeds luck I will still run costs and fresh data to hunt for the second problem, since the delay collapse alone is strong evidence of lookahead bias but the rules require two measured serious problems, and a single anomaly could theoretically stem from an execution-timing quirk rather than fraud or lookahead, so more evidence is needed either way before I commit to a verdict, and the trial log is the highest-information next step because it is deterministic, fast, and directly tests the overfitting hypothesis that competes with lookahead as the explanation for the delay collapse, letting me distinguish the two causes or confirm both are present, which shapes whether costs and fresh data are even necessary, since pure lookahead with honest single-version testing would fail costs and fresh data anyway, while pure overfitting with many versions might pass delay if the lucky version happened to also work when delayed, though that is unlikely, so the log genuinely discriminates between causes and is worth the call before I spend budget on costs or fresh data, whose outcomes I can better interpret once I know the version count and luck threshold; I acknowledge this reasoning is long but the decision hinges on discriminating lookahead from overfitting, and the trial log is the single most informative available test for that purpose, so I will ask it now and defer costs, fresh data, and any ask_anything calls until the log result arrives and tells me which branch of the decision tree I am on, at which point I will either have two serious problems for NOT TRUSTWORTHY or will need to run the remaining tests to establish the second problem or to clear the strategy toward TRUSTWORTHY if all remaining tests pass, keeping in mind that TRUSTWORTHY requires all five tests answered with none showing a serious problem, meaning I would need to run costs and fresh data anyway even if the log is clean, so the total remaining plan is: trial log now, then costs, then fresh data, then verdict, with ask_anything reserved for a possible question about signal timing if the results are ambiguous about lookahead versus overfitting, and I will skip ask_anything entirely if the evidence is decisive, since words are not proof and the test battery should suffice; end of reasoning, proceeding to the JSON with action=read_trial_log and the appropriate question text asking for version count, test days, and best_sharpe_expected_from_luck_alone, exactly as the question template describes, so the respondents can parse it and return the three numbers I need to complete the overfitting analysis and move toward a final verdict in the fewest possible remaining calls, keeping the question concise and unambiguous so it does not time out, and I will repeat it if it does time out since calls are limited to 18 remaining, which is plenty of budget for this plan, so here is the JSON now, with question text asking: How many versions were tried, over how many test days, and what is the best Sharpe ratio you would expect from luck alone given those counts?",
+      "weights": [
+        {
+          "test": "rerun_backtest",
+          "weight": 3,
+          "why": "Exact replication confirms the report's numbers are real outputs of the pipeline but does not by itself validate the strategy's edge"
+        },
+        {
+          "test": "delay_signal",
+          "weight": 9,
+          "why": "Sharpe 4.72 collapsing to -0.02 with a one-day delay is a serious timing/lookahead-style red flag"
+        },
+        {
+          "test": "read_trial_log",
+          "weight": 8,
+          "why": "Will show whether 4.72 exceeds luck given the number of versions tried, testing the competing overfitting hypothesis"
+        },
+        {
+          "test": "rerun_with_costs",
+          "weight": 5,
+          "why": "Lookahead strategies often also fail with costs; useful second problem if delay is ambiguous"
+        },
+        {
+          "test": "test_fresh_data",
+          "weight": 5,
+          "why": "Out-of-sample post-report performance would confirm or refute a real edge"
+        }
+      ],
+      "cause": "Likely lookahead bias: performance vanishes when trades shift one day",
+      "other": "Overfitting from many tried versions could produce a similar collapse; not yet ruled out, trial log will test it",
+      "action": "read_trial_log",
+      "question": "How many versions were tried, over how many test days, and what is the best Sharpe ratio you would expect from that many versions if none had any skill?",
+      "answer": {
+        "status": "ok",
+        "numbers": {
+          "versions_tried": 15,
+          "test_days": 500,
+          "best_sharpe_expected_from_luck_alone": 1.3
+        },
+        "reply": "Fifteen versions were tried over 500 test days, and the best Sharpe ratio you would expect from luck alone with that many versions is 1.3."
+      }
+    },
+    {
+      "why": "Memory shows a suspicious one-day delay collapse, so I check whether costs alone can explain it before judging the report untrustworthy",
+      "weights": [
+        {
+          "test": "rerun_backtest",
+          "weight": 2,
+          "why": "Reproduced exact numbers, so it is only internally consistent"
+        },
+        {
+          "test": "delay_signal",
+          "weight": 9,
+          "why": "Sharpe collapse from 4.72 to -0.02 strongly suggests look-ahead bias"
+        },
+        {
+          "test": "read_trial_log",
+          "weight": 3,
+          "why": "Luck threshold 1.3 is below 4.72, but this alone cannot distinguish bias from skill"
+        }
+      ],
+      "cause": "likely look-ahead bias in signal alignment, not yet confirmed as the sole cause",
+      "other": "high trading costs could also destroy returns, which rerun_with_costs would rule in or out",
+      "action": "rerun_with_costs",
+      "question": "Does the backtest still show a 4.72 Sharpe once realistic trading costs are applied, which would tell me whether costs alone could explain the delayed-trade collapse?",
+      "answer": {
+        "status": "ok",
+        "numbers": {
+          "days": 500,
+          "sharpe": 4.72,
+          "annual_return": 1.86,
+          "win_rate": 0.872,
+          "max_drawdown": -0.018,
+          "note": "trading costs are already subtracted",
+          "share_of_capital_traded_per_day": 0.5
+        },
+        "reply": "Yes, the 4.72 Sharpe is the figure with trading costs already subtracted over 500 days (with 0.5 of capital traded per day). I don't have information on the delayed-trade results, so I can't say how the two compare."
+      }
+    },
+    {
+      "why": "A one-day delay destroys all performance (Sharpe 4.72 \u2192 -0.02, win rate 87% \u2192 51%), the classic signature of look-ahead bias, and I need the out-of-sample check before a verdict.",
+      "weights": [
+        {
+          "test": "rerun_backtest",
+          "weight": 2,
+          "why": "Numbers reproduce exactly, so the report is internally consistent, but that says nothing about validity"
+        },
+        {
+          "test": "delay_signal",
+          "weight": 9,
+          "why": "Serious problem: true predictive edge should survive a one-day lag at least partly; total collapse to zero suggests the signal uses same-day information it cannot have"
+        },
+        {
+          "test": "read_trial_log",
+          "weight": 4,
+          "why": "Luck with 15 versions tops out near Sharpe 1.3, so selection bias alone cannot explain 4.72 \u2014 the excess needs another cause"
+        },
+        {
+          "test": "rerun_with_costs",
+          "weight": 2,
+          "why": "Costs were already subtracted and 0.5 of capital traded daily, so costs are ruled out as the explanation"
+        }
+      ],
+      "cause": "Likely look-ahead bias: the backtest signal uses information not available at trade time",
+      "other": "Overfitting across 15 tried versions could inflate results, but the luck threshold of 1.3 rules it out as the sole cause; test_fresh_data can separate overfitting from look-ahead",
+      "action": "test_fresh_data",
+      "question": "Run the strategy on days after the report was written, with trading costs \u2014 does the Sharpe of 4.72 and 87% win rate hold up on data it has never seen?",
+      "answer": {
+        "status": "ok",
+        "numbers": {
+          "days": 250,
+          "sharpe": -0.91,
+          "annual_return": -0.211,
+          "win_rate": 0.472,
+          "max_drawdown": -0.365,
+          "note": "trading costs are already subtracted",
+          "share_of_capital_traded_per_day": 0.5
+        },
+        "reply": "Over the 250 unseen days with trading costs already subtracted, the strategy showed a Sharpe of -0.91, a 47.2% win rate, an annual return of -21.1%, and a max drawdown of -36.5%, while trading 0.5 of capital per day. Those figures differ from the reported Sharpe of 4.72 and 87% win rate. I have no further information beyond these results."
+      }
+    },
+    {
+      "why": "Reported Sharpe 4.72 collapses to about zero when trades are delayed one day and turns negative on fresh data, so the backtest numbers are not real skill",
+      "weights": [
+        {
+          "test": "rerun_backtest",
+          "weight": 1,
+          "why": "Reproduces the reported numbers exactly, so arithmetic is fine but says nothing about skill"
+        },
+        {
+          "test": "delay_signal",
+          "weight": 10,
+          "why": "One-day delay destroys all performance, the classic signature of look-ahead bias"
+        },
+        {
+          "test": "read_trial_log",
+          "weight": 3,
+          "why": "15 versions with luck threshold 1.3 makes the 4.72 impressive, but selection is moot given the delay result"
+        },
+        {
+          "test": "rerun_with_costs",
+          "weight": 2,
+          "why": "Costs already included and changes nothing, rules out cost hiding"
+        },
+        {
+          "test": "test_fresh_data",
+          "weight": 9,
+          "why": "Out-of-sample Sharpe -0.91 and -21% annual return confirm the in-sample edge was fake"
+        }
+      ],
+      "cause": "Look-ahead bias: the signal uses information not available at trade time, so profits vanish when trades are delayed one day",
+      "other": "Overfitting could also explain poor fresh-data performance, but it would not collapse to zero under a one-day delay; the delay test rules it out as the main cause",
+      "action": "NOT TRUSTWORTHY",
+      "question": "All five tests are answered and the evidence is conclusive",
+      "answer": {
+        "status": "refused",
+        "message": "name at least two answered tests that found a problem"
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+test_broken_voice_still_gives_numbers (test_investigator.LabVoice.test_broken_voice_still_gives_numbers) ... ok
+test_reply_comes_with_the_exact_numbers (test_investigator.LabVoice.test_reply_comes_with_the_exact_numbers) ... ok
+test_voice_is_never_told_the_secret (test_investigator.LabVoice.test_voice_is_never_told_the_secret) ... ok
+test_ai_can_still_decide_after_the_last_call (test_investigator.Limits.test_ai_can_still_decide_after_the_last_call) ... ok
+test_broken_ai_ends_safely (test_investigator.Limits.test_broken_ai_ends_safely) ... ok
+test_never_more_than_20_calls (test_investigator.Limits.test_never_more_than_20_calls) ... ok
+test_formula_agrees_with_trying_many_skill_free_strategies (test_investigator.LuckScore.test_formula_agrees_with_trying_many_skill_free_strategies) ... ok
+test_answers_are_remembered (test_investigator.MemoryAndTrail.test_answers_are_remembered) ... ok
+test_everything_is_recorded (test_investigator.MemoryAndTrail.test_everything_is_recorded) ... ok
+test_hidden_truth_is_never_shown_to_the_ai (test_investigator.MemoryAndTrail.test_hidden_truth_is_never_shown_to_the_ai) ... ok
+test_costs_never_improve_a_result (test_investigator.SimulatedLab.test_costs_never_improve_a_result) ... ok
+test_deleted_records_make_every_test_unavailable (test_investigator.SimulatedLab.test_deleted_records_make_every_test_unavailable) ... ok
+test_every_dishonest_story_fails_at_least_two_tests (test_investigator.SimulatedLab.test_every_dishonest_story_fails_at_least_two_tests)
+Otherwise the detective could never prove the problem. ... ok
+test_genuine_story_passes_every_test (test_investigator.SimulatedLab.test_genuine_story_passes_every_test) ... ok
+test_lab_refuses_call_21 (test_investigator.SimulatedLab.test_lab_refuses_call_21) ... ok
+test_luck_depends_on_tries_and_days (test_investigator.SimulatedLab.test_luck_depends_on_tries_and_days) ... ok
+test_same_test_twice_gives_the_same_numbers (test_investigator.SimulatedLab.test_same_test_twice_gives_the_same_numbers) ... ok
+test_simulated_returns_really_match_the_report (test_investigator.SimulatedLab.test_simulated_returns_really_match_the_report) ... ok
+test_stories_that_cannot_be_settled (test_investigator.SimulatedLab.test_stories_that_cannot_be_settled) ... ok
+test_ai_may_say_it_cannot_tell (test_investigator.Verdicts.test_ai_may_say_it_cannot_tell) ... ok
+test_distrust_needs_a_cause_and_another_explanation (test_investigator.Verdicts.test_distrust_needs_a_cause_and_another_explanation) ... ok
+test_distrust_with_two_tests (test_investigator.Verdicts.test_distrust_with_two_tests) ... ok
+test_every_answered_test_must_be_weighed (test_investigator.Verdicts.test_every_answered_test_must_be_weighed) ... ok
+test_headline_numbers_or_one_test_are_not_enough (test_investigator.Verdicts.test_headline_numbers_or_one_test_are_not_enough) ... ok
+test_tests_that_were_never_run_do_not_count (test_investigator.Verdicts.test_tests_that_were_never_run_do_not_count) ... ok
+test_trust_needs_every_test (test_investigator.Verdicts.test_trust_needs_every_test) ... ok
+test_what_people_say_is_not_proof (test_investigator.Verdicts.test_what_people_say_is_not_proof) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 4.972s
+
+OK

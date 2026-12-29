@@ -1,0 +1,154 @@
+{
+  "report": "QR-017",
+  "verdict": "INCONCLUSIVE",
+  "reason": "Every proof-bearing test is unavailable because the code and records were deleted, so the evidence needed cannot be obtained.",
+  "weights": [
+    {
+      "test": "rerun_backtest",
+      "weight": 10,
+      "why": "unavailable - would have checked reported numbers"
+    },
+    {
+      "test": "read_trial_log",
+      "weight": 9,
+      "why": "unavailable - would have checked for selection overfitting"
+    },
+    {
+      "test": "test_fresh_data",
+      "weight": 9,
+      "why": "unavailable - would have checked live performance"
+    },
+    {
+      "test": "rerun_with_costs",
+      "weight": 8,
+      "why": "unavailable - would have checked costs"
+    },
+    {
+      "test": "delay_signal",
+      "weight": 8,
+      "why": "unavailable - would have checked look-ahead bias"
+    }
+  ],
+  "cause": "nothing found - no evidence obtainable",
+  "other": "The numbers could be fabricated, overfit, or stale, but with no code, records, or fresh data, no test can confirm or rule any of these out.",
+  "proof": [],
+  "calls_used": 4,
+  "audit_trail": [
+    {
+      "why": "The report claims extraordinary results that I have not yet verified with any test.",
+      "weights": [],
+      "cause": "Reported numbers look too good, but nothing measured yet",
+      "other": "Could be bad data or survivorship, not tested yet",
+      "action": "rerun_backtest",
+      "question": "Please repeat the exact backtest used in report QR-017 and report the resulting metrics (accuracy, Sharpe, drawdown, win rate, annual return).",
+      "answer": {
+        "status": "unavailable",
+        "message": "the code and records were deleted and nobody has a copy"
+      }
+    },
+    {
+      "why": "The backtest records are gone, so I need other evidence about whether the reported performance reflects luck or data reuse.",
+      "weights": [],
+      "cause": "unknown yet",
+      "other": "Look-ahead bias or luck could explain the high Sharpe; no test has ruled either out yet.",
+      "action": "read_trial_log",
+      "question": "How many strategy versions were tried, over how many test days, and what was the best Sharpe ratio you would expect from that many versions if none of them had any skill?",
+      "answer": {
+        "status": "unavailable",
+        "message": "the code and records were deleted and nobody has a copy"
+      }
+    },
+    {
+      "why": "The exact rerun and the trial log are both unavailable because the code and records were deleted, so I must rely on the remaining tests to judge these extraordinary numbers.",
+      "weights": [
+        {
+          "test": "rerun_backtest",
+          "weight": 0,
+          "why": "unavailable, no measurement, though the deleted records are themselves suspicious"
+        },
+        {
+          "test": "read_trial_log",
+          "weight": 0,
+          "why": "unavailable, cannot check how many versions were tried"
+        }
+      ],
+      "cause": "unknown so far; the only confirmed anomaly is that all code and records were destroyed",
+      "other": "Genuine edge, look-ahead bias, or overfitting could each explain these results; no test has ruled any of them out yet.",
+      "action": "delay_signal",
+      "question": "Please rerun the backtest exactly as reported, but execute every trade one trading day later than the original signals, and give me the resulting Sharpe, accuracy, win rate, and annual return.",
+      "answer": {
+        "status": "unavailable",
+        "message": "the code and records were deleted and nobody has a copy"
+      }
+    },
+    {
+      "why": "The three core verification tests are permanently unavailable, so I must rely on the strongest remaining test before judging.",
+      "weights": [
+        {
+          "test": "rerun_backtest",
+          "weight": 0,
+          "why": "unavailable - records deleted, gives no evidence either way"
+        },
+        {
+          "test": "read_trial_log",
+          "weight": 0,
+          "why": "unavailable - cannot check how many versions were tried"
+        },
+        {
+          "test": "delay_signal",
+          "weight": 0,
+          "why": "unavailable - cannot test for look-ahead bias"
+        },
+        {
+          "test": "test_fresh_data",
+          "weight": 9,
+          "why": "out-of-sample with costs is the strongest evidence I can still get"
+        }
+      ],
+      "cause": "nothing found yet; three verification tests are permanently unavailable because code and records were deleted",
+      "other": "the exceptional numbers could be overfitting or luck rather than skill; the trial log that would show this was deleted, so I will test on unseen data instead",
+      "action": "test_fresh_data",
+      "question": "Run the strategy on market days after the report was written, with trading costs included, and tell me the accuracy, Sharpe ratio, drawdown, and win rate you get.",
+      "answer": {
+        "status": "unavailable",
+        "message": "the code and records were deleted and nobody has a copy"
+      }
+    },
+    {
+      "why": "",
+      "weights": [],
+      "cause": "",
+      "other": "",
+      "action": "unusable AI answer",
+      "question": "",
+      "answer": {
+        "status": "error",
+        "message": "LLM stopped early: length"
+      }
+    },
+    {
+      "why": "",
+      "weights": [],
+      "cause": "",
+      "other": "",
+      "action": "unusable AI answer",
+      "question": "",
+      "answer": {
+        "status": "error",
+        "message": "LLM stopped early: length"
+      }
+    },
+    {
+      "why": "",
+      "weights": [],
+      "cause": "",
+      "other": "",
+      "action": "unusable AI answer",
+      "question": "",
+      "answer": {
+        "status": "error",
+        "message": "LLM stopped early: length"
+      }
+    }
+  ]
+}

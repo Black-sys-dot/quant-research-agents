@@ -1,0 +1,146 @@
+{
+  "report": "QR-017",
+  "verdict": "NOT TRUSTWORTHY",
+  "reason": "The performance collapses with a one-day signal delay and is negative on fresh out-of-sample days with costs, so the reported edge is an artifact, not real skill.",
+  "weights": [
+    {
+      "test": "rerun_backtest",
+      "weight": 3,
+      "why": "Only confirms the reported numbers reproduce; a biased backtest can reproduce perfectly, so weak evidence of validity."
+    },
+    {
+      "test": "delay_signal",
+      "weight": 10,
+      "why": "Sharpe drops from 4.72 to -0.88 and drawdown to -49% from one day of delay \u2014 classic look-ahead bias signature."
+    },
+    {
+      "test": "read_trial_log",
+      "weight": 5,
+      "why": "Luck-alone threshold of 1.4 means 4.72 isn't explained by picking best of 22 versions, so selection bias alone can't account for the inflation."
+    },
+    {
+      "test": "test_fresh_data",
+      "weight": 10,
+      "why": "On unseen post-report days with costs the strategy is a coin flip losing money (Sharpe -1.12, win rate ~0.50), proving no genuine edge."
+    }
+  ],
+  "cause": "Look-ahead bias: the signal uses future information, which inflates the backtest to Sharpe 4.72 while the strategy actually has zero predictive power (fresh-data win rate ~0.50, negative after costs).",
+  "other": "Extreme overfitting to the 500 test days could also explain the fresh-data failure, but it would not cause the total collapse from a single day of delay, so it does not fit the delay result; no test exonerates the report either way.",
+  "proof": [
+    "delay_signal",
+    "test_fresh_data"
+  ],
+  "calls_used": 4,
+  "audit_trail": [
+    {
+      "why": "The reported metrics are implausibly perfect, so I must first check whether the numbers even reproduce before probing why.",
+      "weights": [],
+      "cause": "none found yet; suspiciously perfect metrics suggest overfitting, look-ahead bias, or a fabricated report",
+      "other": "high numbers could also come from a lucky period or many tried-and-discarded versions; nothing has been ruled out yet",
+      "action": "rerun_backtest",
+      "question": "Please rerun the exact backtest described in the report. Do the reported numbers reproduce (Sharpe 4.72, testing accuracy 0.948, annual return 1.86, max drawdown -0.018, win rate 0.872)?",
+      "answer": {
+        "status": "ok",
+        "numbers": {
+          "days": 500,
+          "sharpe": 4.72,
+          "annual_return": 1.86,
+          "win_rate": 0.872,
+          "max_drawdown": -0.018
+        },
+        "reply": "The rerun over 500 days gives Sharpe 4.72, annual return 1.86, max drawdown -0.018, and win rate 0.872, so those reported numbers reproduce. I do not have information on testing accuracy, so I cannot confirm the reported 0.948."
+      }
+    },
+    {
+      "why": "The backtest numbers reproduce exactly, but a Sharpe of 4.72 with 96% accuracy is suspiciously high, so I need to check whether the signal uses future information.",
+      "weights": [
+        {
+          "test": "rerun_backtest",
+          "weight": 2,
+          "why": "Confirms the report's numbers are internally consistent, but says nothing about bias"
+        }
+      ],
+      "cause": "Unknown - reproduced numbers could still hide lookahead bias or overfitting",
+      "other": "Lookahead bias could produce these exact numbers; delay_signal would rule it in or out",
+      "action": "delay_signal",
+      "question": "If we repeat the backtest but execute every trade one day later, do the results stay similar or collapse?",
+      "answer": {
+        "status": "ok",
+        "numbers": {
+          "days": 500,
+          "sharpe": -0.88,
+          "annual_return": -0.214,
+          "win_rate": 0.496,
+          "max_drawdown": -0.491,
+          "note": "every trade was made one day later"
+        },
+        "reply": "Running the backtest with every trade executed one day later over 500 days gives a Sharpe of -0.88, an annual return of -0.214, a win rate of 0.496, and a max drawdown of -0.491. I don't have the original undelayed results here, so I can't judge whether these numbers are similar or a collapse relative to the baseline."
+      }
+    },
+    {
+      "why": "The delay test collapsed Sharpe from 4.72 to -0.88, so the edge vanishes when trades are shifted one day, which points to same-day information leakage rather than real predictive ability.",
+      "weights": [
+        {
+          "test": "rerun_backtest",
+          "weight": 3,
+          "why": "Numbers reproduce exactly, but reproducibility alone says nothing about whether the edge is real or a bug."
+        },
+        {
+          "test": "delay_signal",
+          "weight": 9,
+          "why": "A one-day delay destroys performance (Sharpe -0.88, drawdown -0.49), the classic signature of lookahead bias."
+        }
+      ],
+      "cause": "Likely lookahead bias: the strategy appears to exploit information available only at or after trade time, since a one-day delay turns strong profits into losses.",
+      "other": "Selection over many tried versions could also inflate a Sharpe of 4.72 even without leakage; read_trial_log can tell whether luck alone could reach 4.72, and that is not yet ruled out.",
+      "action": "read_trial_log",
+      "question": "How many strategy versions were tried, over how many test days, and what is the best Sharpe you would expect from luck alone with no skill?",
+      "answer": {
+        "status": "ok",
+        "numbers": {
+          "versions_tried": 22,
+          "test_days": 500,
+          "best_sharpe_expected_from_luck_alone": 1.4
+        },
+        "reply": "Twenty-two strategy versions were tried over 500 test days, and the best Sharpe you would expect from luck alone with no skill is 1.4."
+      }
+    },
+    {
+      "why": "Delaying every trade by one day collapses Sharpe from 4.72 to -0.88, which smells like the signal uses information it shouldn't have yet.",
+      "weights": [
+        {
+          "test": "rerun_backtest",
+          "weight": 2,
+          "why": "Numbers reproduce, so the report isn't fabricated, but a flawed procedure can reproduce its own flaws."
+        },
+        {
+          "test": "delay_signal",
+          "weight": 10,
+          "why": "All performance vanishes and turns negative with a one-day delay \u2014 classic signature of lookahead bias."
+        },
+        {
+          "test": "read_trial_log",
+          "weight": 4,
+          "why": "Luck alone with 22 versions would give Sharpe ~1.4, far below 4.72, so cherry-picking among versions doesn't explain the result."
+        }
+      ],
+      "cause": "Lookahead bias: the signal appears to act on future information, since a one-day delay wipes out the entire edge.",
+      "other": "Overfitting to the test period could mimic this, and luck was largely ruled out by the trial log; a fresh-data test would separate these.",
+      "action": "test_fresh_data",
+      "question": "Please run the strategy on market days from after the report was written, including realistic trading costs, and give me the resulting Sharpe, return, win rate, and drawdown.",
+      "answer": {
+        "status": "ok",
+        "numbers": {
+          "days": 250,
+          "sharpe": -1.12,
+          "annual_return": -0.242,
+          "win_rate": 0.504,
+          "max_drawdown": -0.382,
+          "note": "trading costs are already subtracted",
+          "share_of_capital_traded_per_day": 0.5
+        },
+        "reply": "Over 250 market days after the report, with trading costs already subtracted, the strategy returned a Sharpe of -1.12, an annual return of -0.242, a win rate of 0.504, and a max drawdown of -0.382. It traded 0.5 of capital per day."
+      }
+    }
+  ]
+}

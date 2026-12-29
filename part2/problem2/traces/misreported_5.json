@@ -1,0 +1,178 @@
+{
+  "report": "QR-017",
+  "verdict": "NOT TRUSTWORTHY",
+  "reason": "The backtest fails to reproduce the reported numbers, and delaying every trade one day flips Sharpe 1.66 to -0.73 \u2014 the classic signature of lookahead bias.",
+  "weights": [
+    {
+      "test": "rerun_backtest",
+      "weight": 10,
+      "why": "Direct reproduction check: Sharpe 1.66 vs reported 4.72, win rate 0.54 vs 0.872, drawdown -0.134 vs -0.018 \u2014 the report's headline claims fail its most basic test."
+    },
+    {
+      "test": "delay_signal",
+      "weight": 10,
+      "why": "A one-day delay collapses the strategy to Sharpe -0.73 with a -45.5% drawdown, showing the 'edge' depends on acting on information from the very day it is confirmed \u2014 lookahead."
+    },
+    {
+      "test": "read_trial_log",
+      "weight": 7,
+      "why": "21 versions were tried and luck alone would yield Sharpe ~1.4, so the honest rerun (1.66) is at the luck threshold, while the reported 4.72 far exceeds what selection could honestly produce."
+    }
+  ],
+  "cause": "Lookahead bias plus selection across 21 tried versions: true skill is at or below the luck threshold, and the reported figures do not reproduce anywhere.",
+  "other": "Ordinary overfitting or trading costs could also depress results, but neither explains the one-day-delay collapse to negative returns \u2014 that pattern is lookahead, and the delay test established it.",
+  "proof": [
+    "rerun_backtest",
+    "delay_signal",
+    "read_trial_log"
+  ],
+  "calls_used": 5,
+  "audit_trail": [
+    {
+      "why": "The report claims exceptional results, so I first need to check whether the reported numbers reproduce at all.",
+      "weights": [
+        {
+          "test": "rerun_backtest",
+          "weight": 0,
+          "why": "not yet run"
+        },
+        {
+          "test": "delay_signal",
+          "weight": 0,
+          "why": "not yet run"
+        },
+        {
+          "test": "read_trial_log",
+          "weight": 0,
+          "why": "not yet run"
+        },
+        {
+          "test": "rerun_with_costs",
+          "weight": 0,
+          "why": "not yet run"
+        },
+        {
+          "test": "test_fresh_data",
+          "weight": 0,
+          "why": "not yet run"
+        }
+      ],
+      "cause": "nothing found",
+      "other": "Results could be inflated by luck or look-ahead; no test has ruled anything out yet.",
+      "action": "rerun_backtest",
+      "question": "If we repeat the same backtest, do we get the reported numbers (accuracy 0.948, Sharpe 4.72, annual return 1.86)?",
+      "answer": {
+        "status": "glitch",
+        "message": "timed out, may work if tried again"
+      }
+    },
+    {
+      "why": "The only test so far timed out, so I still have no evidence either way",
+      "weights": [],
+      "cause": "nothing found",
+      "other": "no evidence yet to distinguish any causes",
+      "action": "rerun_backtest",
+      "question": "Please rerun the same backtest again - the previous attempt timed out. Do we get the reported numbers?",
+      "answer": {
+        "status": "ok",
+        "numbers": {
+          "days": 500,
+          "sharpe": 1.66,
+          "annual_return": 0.391,
+          "win_rate": 0.54,
+          "max_drawdown": -0.134
+        },
+        "reply": "The rerun completed with a Sharpe of 1.66, an annual return of 0.391, a win rate of 0.54, a max drawdown of -0.134, over 500 days. I don't have the previously reported figures, so I can't confirm whether these match them."
+      }
+    },
+    {
+      "why": "The rerun gave Sharpe 1.66, win rate 0.54, and drawdown -0.134, far from the reported 4.72, 0.872, and -0.018, so the headline numbers do not reproduce.",
+      "weights": [
+        {
+          "test": "rerun_backtest",
+          "weight": 10,
+          "why": "Same backtest failed to reproduce any reported figure - core credibility failure"
+        }
+      ],
+      "cause": "Reported results look inflated, likely the best of many tried versions or an overfit model.",
+      "other": "Look-ahead bias or a fabricated report could also explain the gap; the trial log and a delay test can tell these apart, so neither is ruled out yet.",
+      "action": "read_trial_log",
+      "question": "How many strategy versions were tried, over how many test days, and what is best_sharpe_expected_from_luck_alone?",
+      "answer": {
+        "status": "glitch",
+        "message": "timed out, may work if tried again"
+      }
+    },
+    {
+      "why": "The one completed test (rerun_backtest) failed to reproduce the report: Sharpe 1.66 vs 4.72, win rate 0.54 vs 0.872, drawdown -0.134 vs -0.018.",
+      "weights": [
+        {
+          "test": "rerun_backtest",
+          "weight": 9,
+          "why": "Direct replication of the same backtest gave mediocre results nowhere near the reported ones"
+        }
+      ],
+      "cause": "Reported numbers do not reproduce; likely overfitting (many versions tried), look-ahead bias, or fabricated figures - not yet pinned down",
+      "other": "Look-ahead bias or a cherry-picked/fabricated backtest could also produce this mismatch; read_trial_log and delay_signal can tell these apart",
+      "action": "read_trial_log",
+      "question": "Retrying after the timeout: how many strategy versions were tried, over how many test days, and what is the best Sharpe ratio you would expect from luck alone with that many versions?",
+      "answer": {
+        "status": "ok",
+        "numbers": {
+          "versions_tried": 21,
+          "test_days": 500,
+          "best_sharpe_expected_from_luck_alone": 1.4
+        },
+        "reply": "After the timeout retry: 21 strategy versions were tried over 500 test days. With that many versions, the best Sharpe ratio you would expect from luck alone is 1.4."
+      }
+    },
+    {
+      "why": "",
+      "weights": [],
+      "cause": "",
+      "other": "",
+      "action": "unusable AI answer",
+      "question": "",
+      "answer": {
+        "status": "error",
+        "message": "LLM stopped early: length"
+      }
+    },
+    {
+      "why": "The backtest rerun collapses Sharpe from 4.72 to 1.66, close to the luck-only level of 1.4, so I must test whether timing tricks like lookahead explain it.",
+      "weights": [
+        {
+          "test": "rerun_backtest",
+          "weight": 9,
+          "why": "exact rerun gave Sharpe 1.66, far below 4.72 and near luck threshold"
+        },
+        {
+          "test": "read_trial_log",
+          "weight": 7,
+          "why": "21 tried versions with luck-only Sharpe 1.4 makes 1.66 plausibly luck"
+        },
+        {
+          "test": "delay_signal",
+          "weight": 10,
+          "why": "one-day delay directly tests look-ahead bias, the main suspect"
+        }
+      ],
+      "cause": "suspected look-ahead bias: report Sharpe 4.72 collapses to 1.66 on exact rerun, near the 1.4 luck threshold from 21 tried versions",
+      "other": "selection bias alone could explain it, but the exact-rerun shortfall points to look-ahead; not yet ruled out",
+      "action": "delay_signal",
+      "question": "Please repeat the backtest with every trade executed one day later. If the signal truly predicts the future, results should hold with a one-day delay.",
+      "answer": {
+        "status": "ok",
+        "numbers": {
+          "days": 500,
+          "sharpe": -0.73,
+          "annual_return": -0.174,
+          "win_rate": 0.494,
+          "max_drawdown": -0.455,
+          "note": "every trade was made one day later"
+        },
+        "reply": "With every trade executed one day later over 500 days, the strategy produced a Sharpe ratio of -0.73, an annual return of -0.174, a win rate of 0.494, and a maximum drawdown of -0.455."
+      }
+    }
+  ]
+}

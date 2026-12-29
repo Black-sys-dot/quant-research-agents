@@ -1,0 +1,142 @@
+{
+  "report": "QR-017",
+  "verdict": "INCONCLUSIVE",
+  "reason": "All five verification tests are unavailable because the code and records were deleted, so no reported number can be independently checked.",
+  "weights": [
+    {
+      "test": "rerun_backtest",
+      "weight": 8,
+      "why": "unavailable \u2014 the single strongest check on the reported Sharpe/accuracy is gone"
+    },
+    {
+      "test": "delay_signal",
+      "weight": 7,
+      "why": "unavailable \u2014 cannot test whether results depend on look-ahead timing"
+    },
+    {
+      "test": "read_trial_log",
+      "weight": 8,
+      "why": "unavailable \u2014 cannot check how many versions were tried or luck-adjusted Sharpe"
+    },
+    {
+      "test": "rerun_with_costs",
+      "weight": 7,
+      "why": "unavailable \u2014 cannot see if the edge survives realistic trading costs"
+    },
+    {
+      "test": "test_fresh_data",
+      "weight": 8,
+      "why": "unavailable \u2014 cannot test out-of-sample performance after the report was written"
+    }
+  ],
+  "cause": "cannot be determined \u2014 every piece of testable evidence (code, backtest records, trial log) was deleted and no copy exists",
+  "other": "The numbers could be genuine, overfit, or fabricated; with all tests unavailable, no alternative can be ruled out.",
+  "proof": [
+    "rerun_backtest",
+    "delay_signal",
+    "read_trial_log",
+    "rerun_with_costs",
+    "test_fresh_data"
+  ],
+  "calls_used": 5,
+  "audit_trail": [
+    {
+      "why": "The reported numbers are extreme and unverified, so I first need to know if the backtest reproduces at all.",
+      "weights": [
+        {
+          "test": "rerun_backtest",
+          "weight": 8,
+          "why": "Baseline check: if numbers don't reproduce, everything else in the report is suspect."
+        }
+      ],
+      "cause": "No evidence yet; the claims are extraordinarily good and could come from look-ahead bias, overfitting, or hidden costs.",
+      "other": "Look-ahead bias, overfitting via many trials, or omitted costs could all produce these numbers; no test has ruled any out yet.",
+      "action": "rerun_backtest",
+      "question": "Rerun the same backtest on the same data the report used \u2014 do the reported accuracy, Sharpe, and returns come back exactly?",
+      "answer": {
+        "status": "unavailable",
+        "message": "the code and records were deleted and nobody has a copy"
+      }
+    },
+    {
+      "why": "The backtest code and records were deleted, so I cannot verify reported numbers directly and must probe other evidence.",
+      "weights": [
+        {
+          "test": "rerun_backtest",
+          "weight": 10,
+          "why": "unavailable; deletion itself is a red flag but gave no measured result"
+        }
+      ],
+      "cause": " unverifiable claims plus deleted code and records",
+      "other": "Innocent data loss could explain deletion; not yet ruled out",
+      "action": "read_trial_log",
+      "question": "How many strategy versions were tried, over how many test days, and what is the best Sharpe expected from luck alone?",
+      "answer": {
+        "status": "unavailable",
+        "message": "the code and records were deleted and nobody has a copy"
+      }
+    },
+    {
+      "why": "The code and trial records are deleted, so the only real evidence left is how the strategy behaves on new post-report data.",
+      "weights": [],
+      "cause": "Unknown yet \u2014 no test has answered; the deleted records already make verification harder.",
+      "other": "Exceptional numbers could come from look-ahead bias or overfitting to past days rather than real skill; a fresh post-report run with costs would expose both, while ask_anything could not prove anything.",
+      "action": "test_fresh_data",
+      "question": "Run the strategy on market days that occurred after the report was written, including trading costs \u2014 what accuracy, Sharpe ratio, max drawdown, and win rate does it achieve on that fresh data?",
+      "answer": {
+        "status": "unavailable",
+        "message": "the code and records were deleted and nobody has a copy"
+      }
+    },
+    {
+      "why": "Records were deleted, so I must rely on the two tests that can still run: delayed signal and costs.",
+      "weights": [],
+      "cause": "Not enough evidence yet; deleted records already prevent full verification.",
+      "other": "Deleted records could mean sloppiness or concealment; no test has addressed that yet.",
+      "action": "rerun_with_costs",
+      "question": "Repeat the backtest with trading costs included and report the numbers.",
+      "answer": {
+        "status": "unavailable",
+        "message": "the code and records were deleted and nobody has a copy"
+      }
+    },
+    {
+      "why": "Four of the five proof tests are unavailable because code and records were deleted, so I should check the one test I can still run.",
+      "weights": [
+        {
+          "test": "rerun_backtest",
+          "weight": 5,
+          "why": "unavailable; code and records deleted"
+        },
+        {
+          "test": "delay_signal",
+          "weight": 8,
+          "why": "only remaining runnable test; can expose lookahead bias"
+        },
+        {
+          "test": "read_trial_log",
+          "weight": 3,
+          "why": "unavailable; no trial data"
+        },
+        {
+          "test": "rerun_with_costs",
+          "weight": 5,
+          "why": "unavailable; cannot check cost sensitivity"
+        },
+        {
+          "test": "test_fresh_data",
+          "weight": 8,
+          "why": "unavailable; cannot confirm out-of-sample performance"
+        }
+      ],
+      "cause": "nothing found",
+      "other": "Lookahead bias could explain the extraordinary numbers; delay_signal is the only test left that could detect it.",
+      "action": "delay_signal",
+      "question": "Repeat the backtest with every trade delayed by one day.",
+      "answer": {
+        "status": "unavailable",
+        "message": "the code and records were deleted and nobody has a copy"
+      }
+    }
+  ]
+}
