@@ -1,0 +1,8 @@
+*
+!*.py
+!run_tests.sh
+!requirements.txt
+!tools
+!tests
+**/__pycache__
+**/.env

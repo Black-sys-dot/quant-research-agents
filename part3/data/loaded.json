@@ -1,0 +1,296 @@
+{
+ "sp500": {
+  "source": {
+   "provider": "kaggle",
+   "dataset": "paveljurke/s-and-p-500-gspc-historical-data",
+   "file": "sap500.csv",
+   "version": 850,
+   "licence": "CC0: Public Domain",
+   "columns": {},
+   "pick": {},
+   "day_first": false
+  },
+  "loaded": "2026-12-29T14:40:25+00:00",
+  "checks": {
+   "rows": 24864,
+   "first": "1927-12-30",
+   "last": "2026-12-24",
+   "duplicate_dates": 0,
+   "empty_cells": 0,
+   "prices_not_above_zero": 0,
+   "impossible_high_or_low": 0,
+   "last_impossible": null,
+   "zero_or_missing_volume": 5497,
+   "same_close_and_volume_as_day_before": 2,
+   "weekend_rows": 0,
+   "longest_gap_days": 12,
+   "holes": 2,
+   "biggest_daily_move": 0.205,
+   "biggest_move_on": "1987-10-19"
+  }
+ },
+ "btc": {
+  "source": {
+   "provider": "kaggle",
+   "dataset": "sudalairajkumar/cryptocurrencypricehistory",
+   "file": "coin_Bitcoin.csv",
+   "version": 3,
+   "licence": "CC0: Public Domain",
+   "columns": {},
+   "pick": {},
+   "day_first": false
+  },
+  "loaded": "2026-12-29T14:40:25+00:00",
+  "checks": {
+   "rows": 2991,
+   "first": "2013-04-29",
+   "last": "2021-07-06",
+   "duplicate_dates": 0,
+   "empty_cells": 0,
+   "prices_not_above_zero": 0,
+   "impossible_high_or_low": 0,
+   "last_impossible": null,
+   "zero_or_missing_volume": 242,
+   "same_close_and_volume_as_day_before": 0,
+   "weekend_rows": 0,
+   "longest_gap_days": 1,
+   "holes": 0,
+   "biggest_daily_move": 0.43,
+   "biggest_move_on": "2013-11-18"
+  }
+ },
+ "gold": {
+  "source": {
+   "provider": "kaggle",
+   "dataset": "sid321axn/gold-price-prediction-dataset",
+   "file": "FINAL_USO.csv",
+   "version": 1,
+   "licence": "CC0: Public Domain",
+   "columns": {},
+   "pick": {},
+   "day_first": false
+  },
+  "loaded": "2026-12-29T14:19:27+00:00",
+  "checks": {
+   "rows": 1718,
+   "first": "2011-12-15",
+   "last": "2018-12-31",
+   "duplicate_dates": 0,
+   "empty_cells": 0,
+   "prices_not_above_zero": 0,
+   "impossible_high_or_low": 0,
+   "last_impossible": null,
+   "zero_or_missing_volume": 0,
+   "same_close_and_volume_as_day_before": 0,
+   "weekend_rows": 0,
+   "longest_gap_days": 20,
+   "holes": 3,
+   "biggest_daily_move": 0.088,
+   "biggest_move_on": "2013-04-15"
+  }
+ },
+ "btc_kaggle": {
+  "source": {
+   "provider": "kaggle",
+   "dataset": "zongaobian/cryptocurrency-daily-price-history",
+   "file": "BTC_USD_daily_data.csv",
+   "version": 4,
+   "licence": "MIT",
+   "columns": {},
+   "pick": {},
+   "day_first": false
+  },
+  "loaded": "2026-12-29T14:19:37+00:00",
+  "checks": {
+   "rows": 3645,
+   "first": "2014-09-17",
+   "last": "2024-09-08",
+   "duplicate_dates": 0,
+   "empty_cells": 0,
+   "prices_not_above_zero": 0,
+   "impossible_high_or_low": 0,
+   "last_impossible": null,
+   "zero_or_missing_volume": 0,
+   "same_close_and_volume_as_day_before": 0,
+   "weekend_rows": 0,
+   "longest_gap_days": 1,
+   "holes": 0,
+   "biggest_daily_move": 0.372,
+   "biggest_move_on": "2020-03-12"
+  }
+ },
+ "spx": {
+  "source": {
+   "provider": "kaggle",
+   "dataset": "paveljurke/s-and-p-500-gspc-historical-data",
+   "file": "sap500.csv",
+   "version": 850,
+   "licence": "CC0: Public Domain",
+   "columns": {},
+   "pick": {},
+   "day_first": false
+  },
+  "loaded": "2026-12-29T14:40:35+00:00",
+  "checks": {
+   "rows": 24864,
+   "first": "1927-12-30",
+   "last": "2026-12-24",
+   "duplicate_dates": 0,
+   "empty_cells": 0,
+   "prices_not_above_zero": 0,
+   "impossible_high_or_low": 0,
+   "last_impossible": null,
+   "zero_or_missing_volume": 5497,
+   "same_close_and_volume_as_day_before": 2,
+   "weekend_rows": 0,
+   "longest_gap_days": 12,
+   "holes": 2,
+   "biggest_daily_move": 0.205,
+   "biggest_move_on": "1987-10-19"
+  }
+ },
+ "btc2": {
+  "source": {
+   "provider": "binance",
+   "symbol": "BTCUSDT",
+   "first_month": "2017-08",
+   "licence": "CC BY-NC-SA 4.0, research only"
+  },
+  "loaded": "2026-12-29T14:40:48+00:00",
+  "checks": {
+   "rows": 3421,
+   "first": "2017-08-17",
+   "last": "2026-12-28",
+   "duplicate_dates": 0,
+   "empty_cells": 0,
+   "prices_not_above_zero": 0,
+   "impossible_high_or_low": 0,
+   "last_impossible": null,
+   "zero_or_missing_volume": 0,
+   "same_close_and_volume_as_day_before": 0,
+   "weekend_rows": 0,
+   "longest_gap_days": 1,
+   "holes": 0,
+   "biggest_daily_move": 0.395,
+   "biggest_move_on": "2020-03-12"
+  }
+ },
+ "bitcoin": {
+  "source": {
+   "provider": "kaggle",
+   "dataset": "sudalairajkumar/cryptocurrencypricehistory",
+   "file": "coin_Bitcoin.csv",
+   "version": 3,
+   "licence": "CC0: Public Domain",
+   "columns": {},
+   "pick": {},
+   "day_first": false
+  },
+  "loaded": "2026-12-29T14:41:03+00:00",
+  "checks": {
+   "rows": 2991,
+   "first": "2013-04-29",
+   "last": "2021-07-06",
+   "duplicate_dates": 0,
+   "empty_cells": 0,
+   "prices_not_above_zero": 0,
+   "impossible_high_or_low": 0,
+   "last_impossible": null,
+   "zero_or_missing_volume": 242,
+   "same_close_and_volume_as_day_before": 0,
+   "weekend_rows": 0,
+   "longest_gap_days": 1,
+   "holes": 0,
+   "biggest_daily_move": 0.43,
+   "biggest_move_on": "2013-11-18"
+  }
+ },
+ "eth": {
+  "source": {
+   "provider": "binance",
+   "symbol": "ETHUSDT",
+   "first_month": "2017-08",
+   "licence": "CC BY-NC-SA 4.0, research only"
+  },
+  "loaded": "2026-12-29T14:50:21+00:00",
+  "checks": {
+   "rows": 3421,
+   "first": "2017-08-17",
+   "last": "2026-12-28",
+   "duplicate_dates": 0,
+   "empty_cells": 0,
+   "prices_not_above_zero": 0,
+   "impossible_high_or_low": 0,
+   "last_impossible": null,
+   "zero_or_missing_volume": 0,
+   "same_close_and_volume_as_day_before": 0,
+   "weekend_rows": 0,
+   "longest_gap_days": 1,
+   "holes": 0,
+   "biggest_daily_move": 0.446,
+   "biggest_move_on": "2020-03-12"
+  }
+ },
+ "nifty": {
+  "source": {
+   "provider": "kaggle",
+   "dataset": "maheshmani13/nifty-50-nsei-index-price-data-2015-2023",
+   "file": "NSEI 2015-2023.csv",
+   "version": 1,
+   "licence": "CC0: Public Domain",
+   "columns": {},
+   "pick": {},
+   "day_first": false
+  },
+  "loaded": "2026-12-29T14:50:26+00:00",
+  "checks": {
+   "rows": 2213,
+   "first": "2015-01-02",
+   "last": "2023-12-29",
+   "duplicate_dates": 0,
+   "empty_cells": 0,
+   "prices_not_above_zero": 0,
+   "impossible_high_or_low": 0,
+   "last_impossible": null,
+   "zero_or_missing_volume": 23,
+   "same_close_and_volume_as_day_before": 0,
+   "weekend_rows": 0,
+   "longest_gap_days": 5,
+   "holes": 0,
+   "biggest_daily_move": 0.13,
+   "biggest_move_on": "2020-03-23"
+  }
+ },
+ "silver": {
+  "source": {
+   "provider": "kaggle",
+   "dataset": "belbino/global-financial-markets-dataset-2010-present",
+   "file": "global_financial_markets_2000_Now.csv",
+   "version": 271,
+   "licence": "CC0: Public Domain",
+   "columns": {},
+   "pick": {
+    "symbol": "SI=F"
+   },
+   "day_first": false
+  },
+  "loaded": "2026-12-29T14:50:27+00:00",
+  "checks": {
+   "rows": 6607,
+   "first": "2000-08-30",
+   "last": "2026-12-24",
+   "duplicate_dates": 0,
+   "empty_cells": 0,
+   "prices_not_above_zero": 0,
+   "impossible_high_or_low": 243,
+   "last_impossible": "2011-11-15",
+   "zero_or_missing_volume": 745,
+   "same_close_and_volume_as_day_before": 2,
+   "weekend_rows": 0,
+   "longest_gap_days": 5,
+   "holes": 0,
+   "biggest_daily_move": 0.313,
+   "biggest_move_on": "2026-01-30"
+  }
+ }
+}

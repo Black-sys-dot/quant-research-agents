@@ -1,0 +1,1521 @@
+{
+ "study": {
+  "id": 2,
+  "started": "2026-12-29T14:48:49+00:00",
+  "goal": "Find out whether calm and wild times, or anything else visible today, help to predict tomorrow in the Nifty 50 index, silver and Ethereum.",
+  "config": {
+   "ai_calls": 70,
+   "tokens": 700000,
+   "seconds": 2400,
+   "cost_dollars": 0.25,
+   "tool_calls": 90,
+   "experiments": 8,
+   "wasted_turns": 4,
+   "remembered_steps": 8,
+   "longest_answer": 3500,
+   "luck_limit": 0.05,
+   "smallest_rule": 0.005,
+   "markets_needed": 3,
+   "providers_needed": 2,
+   "ideas_needed": 3,
+   "new_tools_needed": 1
+  },
+  "spent": {
+   "ai_calls": 35,
+   "tokens": 342951,
+   "tool_calls": 54,
+   "cost_dollars": 0.0576,
+   "seconds": 441
+  },
+  "stopped": "the researcher finished: All 8 registered ideas are resolved within budget, and the GOAL question has a definite answer per market. (1) NIFTY \u2014 YES for size: the simplest calm/wild predictor (20-day average move size, no other clues) was supported on a final holdout: +1.30% better than the naive guess on unseen days (luck chance 0.50% vs 0.62% limit, 0/60 wrong-day versions matched, training +2.01% and holdout +1.30% so no overfit gap), with a caveat that the edge shrank from +1.82% to +0.59% across halves. No direction predictor survived in Nifty (weekday/Friday-Monday tree: \u221214.76% unseen, luck 98.65%; the tree never even split on weekday). (2) SILVER \u2014 NO confirmed: the same clean one-clue test gave only +1.16% unseen with 18.64% luck chance (halves \u22120.18%/+1.58%), and the leverage variant (down days \u2192 wilder next day, based on the measured \u22120.069 link) gave +1.61% with 17.99% luck chance and sign flip; despite silver's longest measured volatility memory (0.14 at 20 days), nothing met the standard. (3) ETH \u2014 NO: the weekday/weekend-calm tree failed outright (\u221213.55% unseen, luck 99.85%, and removing the weekday clue did not help), and side-checks of the clean one-clue recipe on ETH were negative (\u22127.01%), suggesting ETH's weak size persistence (0.14 day-1 but 0.02 at 20 days) does not generalize. Method lessons worth recording: single-clue linear designs on the steady wildness level generalize (the one supported result in 8 tests), while every multi-clue model and every decision tree overfit (5 rejections, several catastrophically, with 'clues on wrong days' rates up to 77%). Remaining follow-ups exist but need fresh budget: a rolling-refit walk-forward of the supported Nifty effect on the 2020\u20132023 tail, and simple Monday-vs-other-weekday direct comparisons before any modelling \u2014 the checkers explicitly framed these as confirmations, not open questions. Further experiments would mostly re-test rejected specs, so the study should stop here."
+ },
+ "notes": [
+  {
+   "id": 23,
+   "study": 2,
+   "at": "2026-12-29T14:50:21+00:00",
+   "kind": "data",
+   "title": "eth",
+   "text": "Ethereum spot, ETH vs USDT on Binance: Direct exchange data, one row per day, 2017-08 to 2026-11",
+   "record": {
+    "instrument": "Ethereum spot, ETH vs USDT on Binance",
+    "provider": "binance",
+    "source": {
+     "provider": "binance",
+     "symbol": "ETHUSDT",
+     "first_month": "2017-08",
+     "licence": "CC BY-NC-SA 4.0, research only"
+    },
+    "checks": {
+     "rows": 3421,
+     "first": "2017-08-17",
+     "last": "2026-12-28",
+     "duplicate_dates": 0,
+     "empty_cells": 0,
+     "prices_not_above_zero": 0,
+     "impossible_high_or_low": 0,
+     "last_impossible": null,
+     "zero_or_missing_volume": 0,
+     "same_close_and_volume_as_day_before": 0,
+     "weekend_rows": 0,
+     "longest_gap_days": 1,
+     "holes": 0,
+     "biggest_daily_move": 0.446,
+     "biggest_move_on": "2020-03-12"
+    },
+    "sha256": "7cdfdb68764aa17710ff9861fe4075d24de9aaa1297e9ffa66413daad17fbb6e"
+   }
+  },
+  {
+   "id": 24,
+   "study": 2,
+   "at": "2026-12-29T14:50:26+00:00",
+   "kind": "data",
+   "title": "nifty",
+   "text": "Nifty 50 index, NSE India, Indian rupees: Clean daily OHLCV for the exact instrument, 2015-2023, CC0 licence",
+   "record": {
+    "instrument": "Nifty 50 index, NSE India, Indian rupees",
+    "provider": "kaggle",
+    "source": {
+     "provider": "kaggle",
+     "dataset": "maheshmani13/nifty-50-nsei-index-price-data-2015-2023",
+     "file": "NSEI 2015-2023.csv",
+     "version": 1,
+     "licence": "CC0: Public Domain",
+     "columns": {},
+     "pick": {},
+     "day_first": false
+    },
+    "checks": {
+     "rows": 2213,
+     "first": "2015-01-02",
+     "last": "2023-12-29",
+     "duplicate_dates": 0,
+     "empty_cells": 0,
+     "prices_not_above_zero": 0,
+     "impossible_high_or_low": 0,
+     "last_impossible": null,
+     "zero_or_missing_volume": 23,
+     "same_close_and_volume_as_day_before": 0,
+     "weekend_rows": 0,
+     "longest_gap_days": 5,
+     "holes": 0,
+     "biggest_daily_move": 0.13,
+     "biggest_move_on": "2020-03-23"
+    },
+    "sha256": "1b41fb54481f7775ae4b79b10e2ae4b5f36d56526499107d55ec8d4fdb8e9909"
+   }
+  },
+  {
+   "id": 25,
+   "study": 2,
+   "at": "2026-12-29T14:50:27+00:00",
+   "kind": "data",
+   "title": "silver",
+   "text": "Silver futures (COMEX SI=F), US dollars per ounce: Only source found with full daily OHLCV for silver futures, 2000-2026, CC0",
+   "record": {
+    "instrument": "Silver futures (COMEX SI=F), US dollars per ounce",
+    "provider": "kaggle",
+    "source": {
+     "provider": "kaggle",
+     "dataset": "belbino/global-financial-markets-dataset-2010-present",
+     "file": "global_financial_markets_2000_Now.csv",
+     "version": 271,
+     "licence": "CC0: Public Domain",
+     "columns": {},
+     "pick": {
+      "symbol": "SI=F"
+     },
+     "day_first": false
+    },
+    "checks": {
+     "rows": 6607,
+     "first": "2000-08-30",
+     "last": "2026-12-24",
+     "duplicate_dates": 0,
+     "empty_cells": 0,
+     "prices_not_above_zero": 0,
+     "impossible_high_or_low": 243,
+     "last_impossible": "2011-11-15",
+     "zero_or_missing_volume": 745,
+     "same_close_and_volume_as_day_before": 2,
+     "weekend_rows": 0,
+     "longest_gap_days": 5,
+     "holes": 0,
+     "biggest_daily_move": 0.313,
+     "biggest_move_on": "2026-01-30"
+    },
+    "sha256": "ec96507807bd6b59b6aea4d046280bfebed5dc325fe52da2221110b2230ef9f1"
+   }
+  },
+  {
+   "id": 26,
+   "study": 2,
+   "at": "2026-12-29T14:51:15+00:00",
+   "kind": "understanding",
+   "title": "nifty",
+   "text": "observed: 1327 days measured (2015-01-02 to 2020-06-05); typical daily move 0.52%, spread 1.14%, average move +0.02%.; 1.51% of days move beyond 3 spreads vs 0.27% for a bell curve \u2014 fat tails, about 5.6x normal; tilt \u22121.32 means the left tail (crashes) is much heavier.; Strong volatility clustering: today's size correlates 0.28 with tomorrow's size, 0.39 with 2 days later, 0.28 at 5 days, 0.14 at 20 days, gone by 60 days. All far above the 0.0549 chance level.; Today's high-low range predicts tomorrow's size at 0.51 \u2014 the single strongest visible link in this market.; Direction barely predicts next-day size (\u22120.02); recent volume change doesn't either (\u22120.005).; Monday's typical size (0.89%) is ~25% larger than the other four weekdays (0.67-0.71%).; Volatility regime shifted: spread of moves 0.90% in the first half vs 1.34% in the second half; the five biggest days are all March-April 2020.; Same-day volume vs size link is 0.36 \u2014 active days are big days, but that is contemporaneous, not predictive. | assumed: The size persistence (0.28-0.39) is real volatility clustering: calm and wild periods last several days, so today's wildness helps predict tomorrow's size \u2014 the core calm/wild question.; The 2-day link (0.39) being larger than the 1-day link (0.28) hints that tomorrow's size depends on the whole recent cluster, not just today's move \u2014 a multi-day wildness measure may beat a single-day one.; The 0.51 range link probably reflects the same clustering: a wide trading day marks the start of a wild regime.; Monday's larger size may come from weekend news accumulating over the gap; but it could be an artifact of a few 2020 Mondays.; The 2020 doubling of volatility shows regimes change; any wildness measure should be relative to a recent baseline, not absolute.; The tilt \u22121.32 and the March 2020 crash cluster suggest crashes, not rallies, generate the fat tails in Nifty.",
+   "record": {
+    "observed": [
+     "1327 days measured (2015-01-02 to 2020-06-05); typical daily move 0.52%, spread 1.14%, average move +0.02%.",
+     "1.51% of days move beyond 3 spreads vs 0.27% for a bell curve \u2014 fat tails, about 5.6x normal; tilt \u22121.32 means the left tail (crashes) is much heavier.",
+     "Strong volatility clustering: today's size correlates 0.28 with tomorrow's size, 0.39 with 2 days later, 0.28 at 5 days, 0.14 at 20 days, gone by 60 days. All far above the 0.0549 chance level.",
+     "Today's high-low range predicts tomorrow's size at 0.51 \u2014 the single strongest visible link in this market.",
+     "Direction barely predicts next-day size (\u22120.02); recent volume change doesn't either (\u22120.005).",
+     "Monday's typical size (0.89%) is ~25% larger than the other four weekdays (0.67-0.71%).",
+     "Volatility regime shifted: spread of moves 0.90% in the first half vs 1.34% in the second half; the five biggest days are all March-April 2020.",
+     "Same-day volume vs size link is 0.36 \u2014 active days are big days, but that is contemporaneous, not predictive."
+    ],
+    "assumed": [
+     "The size persistence (0.28-0.39) is real volatility clustering: calm and wild periods last several days, so today's wildness helps predict tomorrow's size \u2014 the core calm/wild question.",
+     "The 2-day link (0.39) being larger than the 1-day link (0.28) hints that tomorrow's size depends on the whole recent cluster, not just today's move \u2014 a multi-day wildness measure may beat a single-day one.",
+     "The 0.51 range link probably reflects the same clustering: a wide trading day marks the start of a wild regime.",
+     "Monday's larger size may come from weekend news accumulating over the gap; but it could be an artifact of a few 2020 Mondays.",
+     "The 2020 doubling of volatility shows regimes change; any wildness measure should be relative to a recent baseline, not absolute.",
+     "The tilt \u22121.32 and the March 2020 crash cluster suggest crashes, not rallies, generate the fat tails in Nifty."
+    ],
+    "measured": {
+     "note": "Only the oldest 60% of days are measured. The newer days are kept for testing.",
+     "days_measured": 1327,
+     "from": "2015-01-02",
+     "to": "2020-06-05",
+     "average_daily_move": 0.00021,
+     "typical_size_of_move": 0.00519,
+     "spread_of_moves": 0.01141,
+     "extreme_days": {
+      "share_beyond_3_spreads": 0.01507,
+      "a_bell_curve_would_give": 0.0027
+     },
+     "tilt": -1.3218,
+     "move_and_later_move": {
+      "1 days later": -0.047,
+      "2 days later": 0.025,
+      "5 days later": 0.103,
+      "20 days later": 0.04
+     },
+     "size_and_later_size": {
+      "1 days later": 0.28241,
+      "2 days later": 0.39139,
+      "5 days later": 0.28475,
+      "20 days later": 0.14448,
+      "60 days later": -0.02716
+     },
+     "move_and_size_next_day": -0.0218,
+     "volume_and_size_same_day": 0.35722,
+     "volume_change_and_size_next_day": -0.00527,
+     "days_without_volume": 15,
+     "high_low_range_and_size_next_day": 0.50591,
+     "average_size_by_weekday": {
+      "Friday": 0.00711,
+      "Monday": 0.00887,
+      "Thursday": 0.00704,
+      "Tuesday": 0.00676,
+      "Wednesday": 0.00675
+     },
+     "first_half_and_second_half": {
+      "spread": [
+       0.00899,
+       0.0134
+      ],
+      "average_move": [
+       0.00032,
+       0.0001
+      ]
+     },
+     "biggest_moves": {
+      "2020-03-23": -0.1298,
+      "2020-04-07": 0.08763,
+      "2020-03-12": -0.08302,
+      "2020-03-16": -0.07612,
+      "2020-03-25": 0.06625
+     },
+     "chance_level_for_these_links": 0.0549
+    }
+   }
+  },
+  {
+   "id": 27,
+   "study": 2,
+   "at": "2026-12-29T14:51:15+00:00",
+   "kind": "understanding",
+   "title": "silver",
+   "text": "observed: 3964 days measured (2000-08-30 to 2016-06-20); typical daily move 0.97%, spread 2.03%, average move +0.05%.; 1.34% of days move beyond 3 spreads vs 0.27% for a bell curve \u2014 about 5x fat tails; tilt \u22120.65.; Volatility persistence is slow and long-remembered: size correlation 0.19 next day, 0.15 at 2 days, 0.16 at 5 days, still 0.14 at 20 days and 0.09 at 60 days \u2014 all above the 0.032 chance level.; Direction asymmetry: today's move vs next-day size is \u22120.069, above the 0.032 chance level \u2014 after big DOWN days the next day is wilder; after big UP days calmer.; Today's high-low range vs next-day size: 0.23.; Volume is unusable: 596 days without volume, and volume-vs-size same-day link is 0.006.; Weekday sizes are nearly equal (1.33% to 1.52%) \u2014 no calendar pattern in size.; Volatility regime rose over time: spread 1.76% in the first half vs 2.28% in the second half.; Biggest moves cluster in panics: \u221217.8% (2011), \u221213.7% (2006), \u221213.0% (2008), +13.0% (2009). | assumed: Silver's wild regimes last weeks, not just days \u2014 the 20-day and 60-day links distinguish it from the other two markets.; The \u22120.069 direction-size link is the leverage effect: falls raise future volatility more than rises do. With 3964 days and a 0.032 chance level this is likely real, and is the best direction-linked signal in silver.; Missing early volume means volume-based ideas are only trustworthy in the later era.; The regime rise (1.76%\u21922.28%) argues for measuring wildness relative to a recent baseline rather than by absolute size.",
+   "record": {
+    "observed": [
+     "3964 days measured (2000-08-30 to 2016-06-20); typical daily move 0.97%, spread 2.03%, average move +0.05%.",
+     "1.34% of days move beyond 3 spreads vs 0.27% for a bell curve \u2014 about 5x fat tails; tilt \u22120.65.",
+     "Volatility persistence is slow and long-remembered: size correlation 0.19 next day, 0.15 at 2 days, 0.16 at 5 days, still 0.14 at 20 days and 0.09 at 60 days \u2014 all above the 0.032 chance level.",
+     "Direction asymmetry: today's move vs next-day size is \u22120.069, above the 0.032 chance level \u2014 after big DOWN days the next day is wilder; after big UP days calmer.",
+     "Today's high-low range vs next-day size: 0.23.",
+     "Volume is unusable: 596 days without volume, and volume-vs-size same-day link is 0.006.",
+     "Weekday sizes are nearly equal (1.33% to 1.52%) \u2014 no calendar pattern in size.",
+     "Volatility regime rose over time: spread 1.76% in the first half vs 2.28% in the second half.",
+     "Biggest moves cluster in panics: \u221217.8% (2011), \u221213.7% (2006), \u221213.0% (2008), +13.0% (2009)."
+    ],
+    "assumed": [
+     "Silver's wild regimes last weeks, not just days \u2014 the 20-day and 60-day links distinguish it from the other two markets.",
+     "The \u22120.069 direction-size link is the leverage effect: falls raise future volatility more than rises do. With 3964 days and a 0.032 chance level this is likely real, and is the best direction-linked signal in silver.",
+     "Missing early volume means volume-based ideas are only trustworthy in the later era.",
+     "The regime rise (1.76%\u21922.28%) argues for measuring wildness relative to a recent baseline rather than by absolute size."
+    ],
+    "measured": {
+     "note": "Only the oldest 60% of days are measured. The newer days are kept for testing.",
+     "days_measured": 3964,
+     "from": "2000-08-30",
+     "to": "2016-06-20",
+     "average_daily_move": 0.00053,
+     "typical_size_of_move": 0.00971,
+     "spread_of_moves": 0.02034,
+     "extreme_days": {
+      "share_beyond_3_spreads": 0.01337,
+      "a_bell_curve_would_give": 0.0027
+     },
+     "tilt": -0.6535,
+     "move_and_later_move": {
+      "1 days later": -0.025,
+      "2 days later": 0.001,
+      "5 days later": 0.014,
+      "20 days later": 0.013
+     },
+     "size_and_later_size": {
+      "1 days later": 0.19411,
+      "2 days later": 0.15207,
+      "5 days later": 0.1641,
+      "20 days later": 0.1388,
+      "60 days later": 0.08877
+     },
+     "move_and_size_next_day": -0.06885,
+     "volume_and_size_same_day": 0.00634,
+     "volume_change_and_size_next_day": 0.01786,
+     "days_without_volume": 596,
+     "high_low_range_and_size_next_day": 0.22792,
+     "average_size_by_weekday": {
+      "Friday": 0.01396,
+      "Monday": 0.01329,
+      "Thursday": 0.01524,
+      "Tuesday": 0.01375,
+      "Wednesday": 0.01394
+     },
+     "first_half_and_second_half": {
+      "spread": [
+       0.01761,
+       0.02275
+      ],
+      "average_move": [
+       0.00077,
+       0.00029
+      ]
+     },
+     "biggest_moves": {
+      "2011-09-23": -0.17754,
+      "2006-04-20": -0.13718,
+      "2006-06-13": -0.13049,
+      "2008-10-02": -0.13011,
+      "2009-03-19": 0.12971
+     },
+     "chance_level_for_these_links": 0.03177
+    }
+   }
+  },
+  {
+   "id": 28,
+   "study": 2,
+   "at": "2026-12-29T14:51:15+00:00",
+   "kind": "understanding",
+   "title": "eth",
+   "text": "observed: 2052 days measured (2017-08-17 to 2023-03-30); typical daily move 2.45%, spread 5.12%, average move +0.22% \u2014 by far the wildest of the three markets.; 1.71% of days move beyond 3 spreads vs 0.27% for a bell curve \u2014 about 6x fat tails; tilt \u22120.27.; Volatility persistence is weak and short: size correlation 0.14 next day, 0.09 at 2 days, 0.09 at 5 days, only 0.02 at 20 days, gone by 60 days. Above the 0.044 chance level only for the next 1-5 days.; Direction asymmetry: today's move vs next-day size is \u22120.075, above the 0.044 chance level \u2014 after big DOWN days the next day is wilder.; Weekends are calmer: Saturday 2.7%, Sunday 3.1% vs weekdays 3.6-4.1%.; Today's high-low range vs next-day size: 0.19; same-day volume vs size: 0.38 (contemporaneous).; Biggest moves: \u221244.6% on 2020-03-12, \u221227.7% on 2021-05-19, +26.3% on 2021-05-24 \u2014 crashes are the largest events.; Average move +0.22%: slight upward drift, unlike Nifty (+0.02%) and silver (+0.05%). | assumed: ETH's wild regimes decay within about a week \u2014 much faster memory than silver's; a calm/wild signal in ETH must look at a short window (days, not months).; The \u22120.075 direction-size link is the same leverage effect seen in silver: crashes stir up the next day.; The weekend calm probably reflects lower liquidity/activity; it is a size effect, not obviously a direction effect.; The 2020-03-12 crash followed by the 2020-03-13 rebound (+24.3%) suggests wild down days are followed by large moves in either direction \u2014 size, not direction, is the predictable part.",
+   "record": {
+    "observed": [
+     "2052 days measured (2017-08-17 to 2023-03-30); typical daily move 2.45%, spread 5.12%, average move +0.22% \u2014 by far the wildest of the three markets.",
+     "1.71% of days move beyond 3 spreads vs 0.27% for a bell curve \u2014 about 6x fat tails; tilt \u22120.27.",
+     "Volatility persistence is weak and short: size correlation 0.14 next day, 0.09 at 2 days, 0.09 at 5 days, only 0.02 at 20 days, gone by 60 days. Above the 0.044 chance level only for the next 1-5 days.",
+     "Direction asymmetry: today's move vs next-day size is \u22120.075, above the 0.044 chance level \u2014 after big DOWN days the next day is wilder.",
+     "Weekends are calmer: Saturday 2.7%, Sunday 3.1% vs weekdays 3.6-4.1%.",
+     "Today's high-low range vs next-day size: 0.19; same-day volume vs size: 0.38 (contemporaneous).",
+     "Biggest moves: \u221244.6% on 2020-03-12, \u221227.7% on 2021-05-19, +26.3% on 2021-05-24 \u2014 crashes are the largest events.",
+     "Average move +0.22%: slight upward drift, unlike Nifty (+0.02%) and silver (+0.05%)."
+    ],
+    "assumed": [
+     "ETH's wild regimes decay within about a week \u2014 much faster memory than silver's; a calm/wild signal in ETH must look at a short window (days, not months).",
+     "The \u22120.075 direction-size link is the same leverage effect seen in silver: crashes stir up the next day.",
+     "The weekend calm probably reflects lower liquidity/activity; it is a size effect, not obviously a direction effect.",
+     "The 2020-03-12 crash followed by the 2020-03-13 rebound (+24.3%) suggests wild down days are followed by large moves in either direction \u2014 size, not direction, is the predictable part."
+    ],
+    "measured": {
+     "note": "Only the oldest 60% of days are measured. The newer days are kept for testing.",
+     "days_measured": 2052,
+     "from": "2017-08-17",
+     "to": "2023-03-30",
+     "average_daily_move": 0.00221,
+     "typical_size_of_move": 0.02451,
+     "spread_of_moves": 0.05121,
+     "extreme_days": {
+      "share_beyond_3_spreads": 0.01706,
+      "a_bell_curve_would_give": 0.0027
+     },
+     "tilt": -0.27378,
+     "move_and_later_move": {
+      "1 days later": -0.066,
+      "2 days later": 0.055,
+      "5 days later": 0.008,
+      "20 days later": 0.004
+     },
+     "size_and_later_size": {
+      "1 days later": 0.13732,
+      "2 days later": 0.09054,
+      "5 days later": 0.09169,
+      "20 days later": 0.01863,
+      "60 days later": 0.0011
+     },
+     "move_and_size_next_day": -0.0751,
+     "volume_and_size_same_day": 0.38081,
+     "volume_change_and_size_next_day": 0.01777,
+     "days_without_volume": 0,
+     "high_low_range_and_size_next_day": 0.19431,
+     "average_size_by_weekday": {
+      "Friday": 0.03777,
+      "Monday": 0.04136,
+      "Saturday": 0.02681,
+      "Sunday": 0.03088,
+      "Thursday": 0.03857,
+      "Tuesday": 0.03562,
+      "Wednesday": 0.03905
+     },
+     "first_half_and_second_half": {
+      "spread": [
+       0.05442,
+       0.04781
+      ],
+      "average_move": [
+       0.00132,
+       0.00309
+      ]
+     },
+     "biggest_moves": {
+      "2020-03-12": -0.44597,
+      "2021-05-19": -0.27737,
+      "2021-05-24": 0.26333,
+      "2021-01-03": 0.26301,
+      "2020-03-13": 0.24337
+     },
+     "chance_level_for_these_links": 0.04415
+    }
+   }
+  },
+  {
+   "id": 29,
+   "study": 2,
+   "at": "2026-12-29T14:52:48+00:00",
+   "kind": "problem",
+   "title": "tool wildness_ratio",
+   "text": "refused: a second program written from your description did not run: the code took longer than 60 seconds",
+   "record": {
+    "about": "wildness_ratio = mean(|close-to-close return| over the last 5 days, today included) divided by mean(|close-to-close return| over the last 60 days, today included). Daily return for a row is close_t/close_{t-1} - 1, so the first row has no return. Values near 1 mean the last week is as wild as the last quarter; above 1 means a recent wild spell inside a calmer era; below 1 means unusual calm. NaN when fewer than 4 of the 5 returns or fewer than 30 of the 60 returns are usable, or when the 60-day mean is zero. Uses only that row and earlier rows; never looks ahead.",
+    "code": "def tool(df):\n    import numpy as np\n    c = df[\"close\"].astype(float)\n    r = (c / c.shift(1) - 1).abs()\n    r.iloc[0] = np.nan\n    short = r.rolling(5, min_periods=4).mean()\n    long = r.rolling(60, min_periods=30).mean()\n    out = short / long\n    out = out.where(long > 0)\n    return out.to_numpy()"
+   }
+  },
+  {
+   "id": 30,
+   "study": 2,
+   "at": "2026-12-29T14:53:23+00:00",
+   "kind": "tool",
+   "title": "wildness_ratio",
+   "text": "wildness_ratio = mean of the absolute daily returns of the last 5 rows divided by mean of the absolute daily returns of the last 20 rows, both windows including today. Daily return for row t = close_t / close_{t-1} - 1 (so row 0 has no return). Implemented as two rolling means and their ratio; fully vectorizable. Returns NaN for the first 20 rows (not enough history) and NaN wherever the 20-day mean is zero. Uses only that row and earlier rows.",
+   "record": {
+    "about": "wildness_ratio = mean of the absolute daily returns of the last 5 rows divided by mean of the absolute daily returns of the last 20 rows, both windows including today. Daily return for row t = close_t / close_{t-1} - 1 (so row 0 has no return). Implemented as two rolling means and their ratio; fully vectorizable. Returns NaN for the first 20 rows (not enough history) and NaN wherever the 20-day mean is zero. Uses only that row and earlier rows.",
+    "code": "def tool(df):\n    import numpy as np\n    c = df[\"close\"].astype(float)\n    r = c.pct_change().abs()\n    short = r.rolling(5).mean()\n    long = r.rolling(20).mean()\n    out = (short / long).where(long != 0)\n    out.iloc[:20] = np.nan\n    return out.to_numpy()",
+    "made_by": "researcher",
+    "second_program": "def tool(df):\n    close = df['close'].astype(float)\n\n    # Daily return: close_t / close_{t-1} - 1 (row 0 has no return -> NaN)\n    ret = close / close.shift(1) - 1\n    abs_ret = ret.abs()\n\n    # Two trailing rolling means (windows include the current row)\n    mean5 = abs_ret.rolling(window=5, min_periods=5).mean()\n    mean20 = abs_ret.rolling(window=20, min_periods=20).mean()\n\n    # Ratio; NaN wherever the 20-day mean is zero (or not enough history)\n    out = mean5 / mean20\n    out = out.where(mean20 != 0)\n\n    return out",
+    "missing": "There is no tool for how wild the last few days are relative to the market's own recent wildness. average_move_size gives the absolute 20-day level and daily_range a single day; neither says whether the recent spell is extreme for its era, which is what the calm/wild question needs."
+   }
+  },
+  {
+   "id": 31,
+   "study": 2,
+   "at": "2026-12-29T14:53:35+00:00",
+   "kind": "understanding",
+   "title": "nifty",
+   "text": "observed: 1327 days measured (2015-01-02 to 2020-06-05), oldest 60%; typical daily move 0.52%, spread of moves 1.14%, average move +0.02%.; Fat tails: 1.51% of days beyond 3 spreads vs 0.27% for a bell curve (~5.6x); tilt \u22121.32 (left tail heavier).; Size persists: today's |move| correlates 0.28 with tomorrow's, 0.39 with the 2-day-later size, 0.28 at 5 days, 0.14 at 20 days, \u22120.03 at 60 days (chance level 0.055).; Today's high\u2013low range correlates 0.51 with next-day size \u2014 the strongest link seen.; Direction does not predict next-day size (\u22120.02); volume change does not (\u22120.005); same-day volume\u2013size 0.36 is contemporaneous only.; Monday's typical size 0.89% vs 0.67\u20130.71% Tue\u2013Fri.; Second half of the window is wilder (spread 1.34% vs 0.90%); the five biggest days are all Mar\u2013Apr 2020.; Move autocorrelation: \u22120.05 next day, +0.10 at 5 days (both above chance 0.055? 5-day is, 1-day is not clearly). | assumed: Volatility clustering is the dominant predictable structure: tomorrow's size is set by today's and by the recent cluster \u2014 calm days follow calm days, wild days follow wild ones. This is a size prediction, not a direction one.; The 2-day link (0.39) exceeding the 1-day link (0.28) suggests a multi-day wildness summary could predict better than yesterday's single move.; The 0.51 range link may be the same clustering seen through a different lens (a wide day marks a wild regime), not an independent effect.; Monday's larger size is plausibly weekend-news accumulation, but a few 2020 Mondays could drive it.; The regime doubling in 2020 means wildness must be measured relative to a recent baseline, not in absolute percent.; Direction is close to unpredictable; the \u22120.05/\u22120.066 1-day reversal is marginal and near the chance level.",
+   "record": {
+    "observed": [
+     "1327 days measured (2015-01-02 to 2020-06-05), oldest 60%; typical daily move 0.52%, spread of moves 1.14%, average move +0.02%.",
+     "Fat tails: 1.51% of days beyond 3 spreads vs 0.27% for a bell curve (~5.6x); tilt \u22121.32 (left tail heavier).",
+     "Size persists: today's |move| correlates 0.28 with tomorrow's, 0.39 with the 2-day-later size, 0.28 at 5 days, 0.14 at 20 days, \u22120.03 at 60 days (chance level 0.055).",
+     "Today's high\u2013low range correlates 0.51 with next-day size \u2014 the strongest link seen.",
+     "Direction does not predict next-day size (\u22120.02); volume change does not (\u22120.005); same-day volume\u2013size 0.36 is contemporaneous only.",
+     "Monday's typical size 0.89% vs 0.67\u20130.71% Tue\u2013Fri.",
+     "Second half of the window is wilder (spread 1.34% vs 0.90%); the five biggest days are all Mar\u2013Apr 2020.",
+     "Move autocorrelation: \u22120.05 next day, +0.10 at 5 days (both above chance 0.055? 5-day is, 1-day is not clearly)."
+    ],
+    "assumed": [
+     "Volatility clustering is the dominant predictable structure: tomorrow's size is set by today's and by the recent cluster \u2014 calm days follow calm days, wild days follow wild ones. This is a size prediction, not a direction one.",
+     "The 2-day link (0.39) exceeding the 1-day link (0.28) suggests a multi-day wildness summary could predict better than yesterday's single move.",
+     "The 0.51 range link may be the same clustering seen through a different lens (a wide day marks a wild regime), not an independent effect.",
+     "Monday's larger size is plausibly weekend-news accumulation, but a few 2020 Mondays could drive it.",
+     "The regime doubling in 2020 means wildness must be measured relative to a recent baseline, not in absolute percent.",
+     "Direction is close to unpredictable; the \u22120.05/\u22120.066 1-day reversal is marginal and near the chance level."
+    ],
+    "measured": {
+     "note": "Only the oldest 60% of days are measured. The newer days are kept for testing.",
+     "days_measured": 1327,
+     "from": "2015-01-02",
+     "to": "2020-06-05",
+     "average_daily_move": 0.00021,
+     "typical_size_of_move": 0.00519,
+     "spread_of_moves": 0.01141,
+     "extreme_days": {
+      "share_beyond_3_spreads": 0.01507,
+      "a_bell_curve_would_give": 0.0027
+     },
+     "tilt": -1.3218,
+     "move_and_later_move": {
+      "1 days later": -0.047,
+      "2 days later": 0.025,
+      "5 days later": 0.103,
+      "20 days later": 0.04
+     },
+     "size_and_later_size": {
+      "1 days later": 0.28241,
+      "2 days later": 0.39139,
+      "5 days later": 0.28475,
+      "20 days later": 0.14448,
+      "60 days later": -0.02716
+     },
+     "move_and_size_next_day": -0.0218,
+     "volume_and_size_same_day": 0.35722,
+     "volume_change_and_size_next_day": -0.00527,
+     "days_without_volume": 15,
+     "high_low_range_and_size_next_day": 0.50591,
+     "average_size_by_weekday": {
+      "Friday": 0.00711,
+      "Monday": 0.00887,
+      "Thursday": 0.00704,
+      "Tuesday": 0.00676,
+      "Wednesday": 0.00675
+     },
+     "first_half_and_second_half": {
+      "spread": [
+       0.00899,
+       0.0134
+      ],
+      "average_move": [
+       0.00032,
+       0.0001
+      ]
+     },
+     "biggest_moves": {
+      "2020-03-23": -0.1298,
+      "2020-04-07": 0.08763,
+      "2020-03-12": -0.08302,
+      "2020-03-16": -0.07612,
+      "2020-03-25": 0.06625
+     },
+     "chance_level_for_these_links": 0.0549
+    }
+   }
+  },
+  {
+   "id": 32,
+   "study": 2,
+   "at": "2026-12-29T14:53:35+00:00",
+   "kind": "understanding",
+   "title": "silver",
+   "text": "observed: 3964 days measured (2000-08-30 to 2016-06-20), oldest 60%; typical daily move 0.97%, spread 2.03%, average move +0.05%.; Fat tails: 1.34% of days beyond 3 spreads (~5x bell curve); tilt \u22120.65.; Size persistence is long-remembered: 0.19 next day, 0.15 at 2d, 0.16 at 5d, still 0.14 at 20d and 0.09 at 60d (chance 0.032) \u2014 the only one of the three markets with a 60-day link.; Direction\u2013size asymmetry: today's signed move correlates \u22120.069 with next-day size (chance 0.032): down days are followed by wilder days than up days.; High\u2013low range vs next-day size: 0.23. Volume is unusable (596 days without volume; volume\u2013size same-day 0.006).; Weekday sizes nearly equal (1.33\u20131.52%). Second half wilder (2.28% vs 1.76%).; Biggest moves cluster in panics: \u221217.8% (2011-09-23), \u221213.7% (2006), \u221213.0% (2008), +13.0% (2009). | assumed: Silver's wild spells last weeks \u2014 its volatility memory (still 0.14 at 20 days) is much longer than Nifty's or ETH's, so a calm/wild signal here should use a longer window.; The \u22120.069 direction\u2013size link looks like a leverage effect (falls beget turbulence); with 3964 days and chance 0.032 it is probably real, and it is direction-linked rather than pure size.; The data quality flags (243 impossible high/low rows ending 2011-11-15 in the raw file check) sit inside the measured window's early years, so early-era volume and range readings are least trustworthy; none of the headline numbers look corrupted by them.; The first-half/second-half widening again argues for baseline-relative wildness measures.",
+   "record": {
+    "observed": [
+     "3964 days measured (2000-08-30 to 2016-06-20), oldest 60%; typical daily move 0.97%, spread 2.03%, average move +0.05%.",
+     "Fat tails: 1.34% of days beyond 3 spreads (~5x bell curve); tilt \u22120.65.",
+     "Size persistence is long-remembered: 0.19 next day, 0.15 at 2d, 0.16 at 5d, still 0.14 at 20d and 0.09 at 60d (chance 0.032) \u2014 the only one of the three markets with a 60-day link.",
+     "Direction\u2013size asymmetry: today's signed move correlates \u22120.069 with next-day size (chance 0.032): down days are followed by wilder days than up days.",
+     "High\u2013low range vs next-day size: 0.23. Volume is unusable (596 days without volume; volume\u2013size same-day 0.006).",
+     "Weekday sizes nearly equal (1.33\u20131.52%). Second half wilder (2.28% vs 1.76%).",
+     "Biggest moves cluster in panics: \u221217.8% (2011-09-23), \u221213.7% (2006), \u221213.0% (2008), +13.0% (2009)."
+    ],
+    "assumed": [
+     "Silver's wild spells last weeks \u2014 its volatility memory (still 0.14 at 20 days) is much longer than Nifty's or ETH's, so a calm/wild signal here should use a longer window.",
+     "The \u22120.069 direction\u2013size link looks like a leverage effect (falls beget turbulence); with 3964 days and chance 0.032 it is probably real, and it is direction-linked rather than pure size.",
+     "The data quality flags (243 impossible high/low rows ending 2011-11-15 in the raw file check) sit inside the measured window's early years, so early-era volume and range readings are least trustworthy; none of the headline numbers look corrupted by them.",
+     "The first-half/second-half widening again argues for baseline-relative wildness measures."
+    ],
+    "measured": {
+     "note": "Only the oldest 60% of days are measured. The newer days are kept for testing.",
+     "days_measured": 3964,
+     "from": "2000-08-30",
+     "to": "2016-06-20",
+     "average_daily_move": 0.00053,
+     "typical_size_of_move": 0.00971,
+     "spread_of_moves": 0.02034,
+     "extreme_days": {
+      "share_beyond_3_spreads": 0.01337,
+      "a_bell_curve_would_give": 0.0027
+     },
+     "tilt": -0.6535,
+     "move_and_later_move": {
+      "1 days later": -0.025,
+      "2 days later": 0.001,
+      "5 days later": 0.014,
+      "20 days later": 0.013
+     },
+     "size_and_later_size": {
+      "1 days later": 0.19411,
+      "2 days later": 0.15207,
+      "5 days later": 0.1641,
+      "20 days later": 0.1388,
+      "60 days later": 0.08877
+     },
+     "move_and_size_next_day": -0.06885,
+     "volume_and_size_same_day": 0.00634,
+     "volume_change_and_size_next_day": 0.01786,
+     "days_without_volume": 596,
+     "high_low_range_and_size_next_day": 0.22792,
+     "average_size_by_weekday": {
+      "Friday": 0.01396,
+      "Monday": 0.01329,
+      "Thursday": 0.01524,
+      "Tuesday": 0.01375,
+      "Wednesday": 0.01394
+     },
+     "first_half_and_second_half": {
+      "spread": [
+       0.01761,
+       0.02275
+      ],
+      "average_move": [
+       0.00077,
+       0.00029
+      ]
+     },
+     "biggest_moves": {
+      "2011-09-23": -0.17754,
+      "2006-04-20": -0.13718,
+      "2006-06-13": -0.13049,
+      "2008-10-02": -0.13011,
+      "2009-03-19": 0.12971
+     },
+     "chance_level_for_these_links": 0.03177
+    }
+   }
+  },
+  {
+   "id": 33,
+   "study": 2,
+   "at": "2026-12-29T14:53:35+00:00",
+   "kind": "understanding",
+   "title": "eth",
+   "text": "observed: 2052 days measured (2017-08-17 to 2023-03-30), oldest 60%; typical daily move 2.45%, spread 5.12%, average move +0.22% \u2014 wildest of the three.; Fat tails: 1.71% of days beyond 3 spreads (~6x bell curve); tilt \u22120.27.; Size persistence is short: 0.14 next day, 0.09 at 2d, 0.09 at 5d, 0.02 at 20d, 0.00 at 60d (chance 0.044) \u2014 memory dies within about a week.; Direction\u2013size asymmetry: signed move vs next-day size \u22120.075 (chance 0.044): down days followed by wilder days.; Weekends calmer: Sat 2.68%, Sun 3.09% vs weekdays 3.56\u20134.14%.; High\u2013low range vs next-day size 0.19; volume\u2013size same-day 0.38 (contemporaneous).; Extreme days: \u221244.6% (2020-03-12) then +24.3% next day; \u221227.7% (2021-05-19) then +26.3% three days later.; Average move +0.22%: the only market with visible upward drift. | assumed: ETH's wild spells decay within days, so any calm/wild signal must be short-window; a 60-day baseline would blur it.; The \u22120.075 link is the same leverage pattern as silver's: crashes stir up the next day more than rallies do.; The crash-then-rebound pairs suggest big down days raise the size of tomorrow's move without a reliable sign \u2014 size is the predictable part, direction is not.; The weekend-calm pattern is plausibly a liquidity/activity effect; whether it predicts tomorrow's direction is untested.; The +0.22% drift is small relative to the 2.45% typical move; it is not a usable daily signal by itself.",
+   "record": {
+    "observed": [
+     "2052 days measured (2017-08-17 to 2023-03-30), oldest 60%; typical daily move 2.45%, spread 5.12%, average move +0.22% \u2014 wildest of the three.",
+     "Fat tails: 1.71% of days beyond 3 spreads (~6x bell curve); tilt \u22120.27.",
+     "Size persistence is short: 0.14 next day, 0.09 at 2d, 0.09 at 5d, 0.02 at 20d, 0.00 at 60d (chance 0.044) \u2014 memory dies within about a week.",
+     "Direction\u2013size asymmetry: signed move vs next-day size \u22120.075 (chance 0.044): down days followed by wilder days.",
+     "Weekends calmer: Sat 2.68%, Sun 3.09% vs weekdays 3.56\u20134.14%.",
+     "High\u2013low range vs next-day size 0.19; volume\u2013size same-day 0.38 (contemporaneous).",
+     "Extreme days: \u221244.6% (2020-03-12) then +24.3% next day; \u221227.7% (2021-05-19) then +26.3% three days later.",
+     "Average move +0.22%: the only market with visible upward drift."
+    ],
+    "assumed": [
+     "ETH's wild spells decay within days, so any calm/wild signal must be short-window; a 60-day baseline would blur it.",
+     "The \u22120.075 link is the same leverage pattern as silver's: crashes stir up the next day more than rallies do.",
+     "The crash-then-rebound pairs suggest big down days raise the size of tomorrow's move without a reliable sign \u2014 size is the predictable part, direction is not.",
+     "The weekend-calm pattern is plausibly a liquidity/activity effect; whether it predicts tomorrow's direction is untested.",
+     "The +0.22% drift is small relative to the 2.45% typical move; it is not a usable daily signal by itself."
+    ],
+    "measured": {
+     "note": "Only the oldest 60% of days are measured. The newer days are kept for testing.",
+     "days_measured": 2052,
+     "from": "2017-08-17",
+     "to": "2023-03-30",
+     "average_daily_move": 0.00221,
+     "typical_size_of_move": 0.02451,
+     "spread_of_moves": 0.05121,
+     "extreme_days": {
+      "share_beyond_3_spreads": 0.01706,
+      "a_bell_curve_would_give": 0.0027
+     },
+     "tilt": -0.27378,
+     "move_and_later_move": {
+      "1 days later": -0.066,
+      "2 days later": 0.055,
+      "5 days later": 0.008,
+      "20 days later": 0.004
+     },
+     "size_and_later_size": {
+      "1 days later": 0.13732,
+      "2 days later": 0.09054,
+      "5 days later": 0.09169,
+      "20 days later": 0.01863,
+      "60 days later": 0.0011
+     },
+     "move_and_size_next_day": -0.0751,
+     "volume_and_size_same_day": 0.38081,
+     "volume_change_and_size_next_day": 0.01777,
+     "days_without_volume": 0,
+     "high_low_range_and_size_next_day": 0.19431,
+     "average_size_by_weekday": {
+      "Friday": 0.03777,
+      "Monday": 0.04136,
+      "Saturday": 0.02681,
+      "Sunday": 0.03088,
+      "Thursday": 0.03857,
+      "Tuesday": 0.03562,
+      "Wednesday": 0.03905
+     },
+     "first_half_and_second_half": {
+      "spread": [
+       0.05442,
+       0.04781
+      ],
+      "average_move": [
+       0.00132,
+       0.00309
+      ]
+     },
+     "biggest_moves": {
+      "2020-03-12": -0.44597,
+      "2021-05-19": -0.27737,
+      "2021-05-24": 0.26333,
+      "2021-01-03": 0.26301,
+      "2020-03-13": 0.24337
+     },
+     "chance_level_for_these_links": 0.04415
+    }
+   }
+  },
+  {
+   "id": 34,
+   "study": 2,
+   "at": "2026-12-29T14:54:03+00:00",
+   "kind": "idea",
+   "title": "Recent wild spell relative to its era predicts tomorrow's move size in Nifty",
+   "text": "Test whether the ratio of the last 5 days' wildness to the last 20 days' wildness (wildness_ratio) predicts the size of tomorrow's move, beyond yesterday's single move. Size correlations rise from 0.28 (1 day) to 0.39 (2 days) then decay \u2014 tomorrow's size is set by a multi-day cluster, not yesterday alone. A 5/20-day ratio isolates spell-vs-baseline wildness and adapts to regime shifts such as the 2020 doubling, which an absolute level would miss.",
+   "record": {
+    "title": "Recent wild spell relative to its era predicts tomorrow's move size in Nifty",
+    "market": "nifty",
+    "objective": "Test whether the ratio of the last 5 days' wildness to the last 20 days' wildness (wildness_ratio) predicts the size of tomorrow's move, beyond yesterday's single move.",
+    "reasoning": "Size correlations rise from 0.28 (1 day) to 0.39 (2 days) then decay \u2014 tomorrow's size is set by a multi-day cluster, not yesterday alone. A 5/20-day ratio isolates spell-vs-baseline wildness and adapts to regime shifts such as the 2020 doubling, which an absolute level would miss.",
+    "evidence": "A clear positive relation between wildness_ratio and next-day move size, out-of-sample (held-out newest 40%) improvement over the simple guess of predicting tomorrow's size as today's size.",
+    "method_reason": "linear_regression fits a steady, roughly proportional effect: wilder recent spell \u2192 larger move tomorrow, across the whole range without thresholds.",
+    "clues": [
+     "average_move_size",
+     "daily_range",
+     "last_move",
+     "wildness_ratio"
+    ],
+    "target": "next_size",
+    "model": "linear_regression",
+    "reject_below": 0.01,
+    "value": 9,
+    "value_reason": "This is the core calm/wild question on the market with the strongest clustering and the strongest measured clue (2-day link 0.39 > 1-day link 0.28); the answer also guides how to look at silver and ETH.",
+    "fingerprint": "fad747787d769a1426c97c5649b674254565b994f7ac3ef0fd0af132e79fda5d"
+   }
+  },
+  {
+   "id": 35,
+   "study": 2,
+   "at": "2026-12-29T14:54:17+00:00",
+   "kind": "idea",
+   "title": "Down days are followed by wilder days than up days in silver",
+   "text": "Test whether today's signed move predicts tomorrow's move size (leverage effect) beyond what the recent wildness level already says. The measured link between today's signed move and next-day size is \u22120.069 with chance level 0.032 over 3964 days. Mechanism: a price fall raises effective leverage and fear, raising future volatility more than an equal-sized rise lowers it.",
+   "record": {
+    "title": "Down days are followed by wilder days than up days in silver",
+    "market": "silver",
+    "objective": "Test whether today's signed move predicts tomorrow's move size (leverage effect) beyond what the recent wildness level already says.",
+    "reasoning": "The measured link between today's signed move and next-day size is \u22120.069 with chance level 0.032 over 3964 days. Mechanism: a price fall raises effective leverage and fear, raising future volatility more than an equal-sized rise lowers it.",
+    "evidence": "After accounting for average_move_size, days with big negative moves have larger |next move| than days with equal-sized positive moves, and the improvement holds on the held-out newest 40% of days.",
+    "method_reason": "linear_regression: the effect is a steady additive tilt, not a threshold; the measured link is a linear correlation.",
+    "clues": [
+     "average_move_size",
+     "daily_range",
+     "last_move"
+    ],
+    "target": "next_size",
+    "model": "linear_regression",
+    "reject_below": 0.01,
+    "value": 8,
+    "value_reason": "The direction-linked size effect is the second measured structure; silver has the longest sample (3964 days) so the cleanest test of whether the sign of today matters for tomorrow's size.",
+    "fingerprint": "ef0cd18afe22de5a7ae7aba534f8e4b14c4777584cd9bc123da833dff5478e96"
+   }
+  },
+  {
+   "id": 36,
+   "study": 2,
+   "at": "2026-12-29T14:54:18+00:00",
+   "kind": "idea",
+   "title": "Weekday of today predicts tomorrow's size in ETH (weekend calm carries over)",
+   "text": "Test whether the weekday of today's close shifts the size of tomorrow's move \u2014 transitions into the weekend (Friday\u2192Saturday) calmer than transitions into weekdays. Measured weekend calm (Sat 2.68%, Sun 3.09% vs weekdays 3.56\u20134.14%) suggests an activity-driven volatility level; if activity stays low into the next day, the weekday transition itself should carry information beyond today's move size.",
+   "record": {
+    "title": "Weekday of today predicts tomorrow's size in ETH (weekend calm carries over)",
+    "market": "eth",
+    "objective": "Test whether the weekday of today's close shifts the size of tomorrow's move \u2014 transitions into the weekend (Friday\u2192Saturday) calmer than transitions into weekdays.",
+    "reasoning": "Measured weekend calm (Sat 2.68%, Sun 3.09% vs weekdays 3.56\u20134.14%) suggests an activity-driven volatility level; if activity stays low into the next day, the weekday transition itself should carry information beyond today's move size.",
+    "evidence": "A decision tree on weekday_number separates next-day size by transition type; the gain must exceed the 0.044 chance level and hold on the held-out newest 40% of days.",
+    "method_reason": "decision_tree: weekday is categorical, so the effect is 'for some days on', not a linear slope.",
+    "clues": [
+     "average_move_size",
+     "last_move",
+     "weekday_number"
+    ],
+    "target": "next_size",
+    "model": "decision_tree",
+    "reject_below": 0.01,
+    "value": 7,
+    "value_reason": "ETH is the only market trading all 7 days, so weekday transitions are cleanest there; a calendar effect would be a predictor entirely different from clustering.",
+    "fingerprint": "47be1afc2962afca6f086d9a082c6dbcf980230bf025585b1ce46b7736b60047"
+   }
+  },
+  {
+   "id": 37,
+   "study": 2,
+   "at": "2026-12-29T14:54:19+00:00",
+   "kind": "idea",
+   "title": "Friday closes predict wilder Mondays in Nifty (weekend gap)",
+   "text": "Test whether the weekday of today's close predicts tomorrow's move size \u2014 specifically whether Friday closes (followed by the weekend gap) predict larger Monday moves than mid-week closes. Weekend news accumulates without trading, so post-weekend days should move more; measured Monday size (0.89%) is about 25% above Tue\u2013Fri (0.67\u20130.71%), consistent with a gap-day effect.",
+   "record": {
+    "title": "Friday closes predict wilder Mondays in Nifty (weekend gap)",
+    "market": "nifty",
+    "objective": "Test whether the weekday of today's close predicts tomorrow's move size \u2014 specifically whether Friday closes (followed by the weekend gap) predict larger Monday moves than mid-week closes.",
+    "reasoning": "Weekend news accumulates without trading, so post-weekend days should move more; measured Monday size (0.89%) is about 25% above Tue\u2013Fri (0.67\u20130.71%), consistent with a gap-day effect.",
+    "evidence": "A decision tree on weekday_number separates next_size with Friday-close days wilder; the gain must beat the 0.055 chance level and hold on held-out days.",
+    "method_reason": "decision_tree: weekday is categorical; the suspected effect applies from one weekday class on, not as a linear slope.",
+    "clues": [
+     "average_move_size",
+     "last_move",
+     "weekday_number"
+    ],
+    "target": "next_size",
+    "model": "decision_tree",
+    "reject_below": 0.01,
+    "value": 6,
+    "value_reason": "Plausible but possibly an artifact of a few March-2020 Mondays; one clean test is worth it, but it is secondary to the clustering question.",
+    "fingerprint": "fce4ccc41f7754c15656529175e17b35b72208ffb10f8baf25932f2fc321483a"
+   }
+  },
+  {
+   "id": 38,
+   "study": 2,
+   "at": "2026-12-29T14:54:31+00:00",
+   "kind": "verdict",
+   "title": "Recent wild spell relative to its era predicts tomorrow's move size in Nifty",
+   "text": "rejected in nifty: Test whether the ratio of the last 5 days' wildness to the last 20 days' wildness (wildness_ratio) predicts the size of tomorrow's move, beyond yesterday's single move. clues average_move_size, daily_range, last_move, wildness_ratio, next_size, linear_regression. own rejection rule: -1.85% better than the simple guess on unseen days; at least 1.00% was required before the test",
+   "record": {
+    "title": "Recent wild spell relative to its era predicts tomorrow's move size in Nifty",
+    "market": "nifty",
+    "objective": "Test whether the ratio of the last 5 days' wildness to the last 20 days' wildness (wildness_ratio) predicts the size of tomorrow's move, beyond yesterday's single move.",
+    "reasoning": "Size correlations rise from 0.28 (1 day) to 0.39 (2 days) then decay \u2014 tomorrow's size is set by a multi-day cluster, not yesterday alone. A 5/20-day ratio isolates spell-vs-baseline wildness and adapts to regime shifts such as the 2020 doubling, which an absolute level would miss.",
+    "evidence": "A clear positive relation between wildness_ratio and next-day move size, out-of-sample (held-out newest 40%) improvement over the simple guess of predicting tomorrow's size as today's size.",
+    "method_reason": "linear_regression fits a steady, roughly proportional effect: wilder recent spell \u2192 larger move tomorrow, across the whole range without thresholds.",
+    "clues": [
+     "average_move_size",
+     "daily_range",
+     "last_move",
+     "wildness_ratio"
+    ],
+    "target": "next_size",
+    "model": "linear_regression",
+    "reject_below": 0.01,
+    "value": 9,
+    "value_reason": "This is the core calm/wild question on the market with the strongest clustering and the strongest measured clue (2-day link 0.39 > 1-day link 0.28); the answer also guides how to look at silver and ETH.",
+    "fingerprint": "fad747787d769a1426c97c5649b674254565b994f7ac3ef0fd0af132e79fda5d",
+    "result": {
+     "target": "next_size",
+     "model": "linear_regression",
+     "clues": [
+      "average_move_size",
+      "daily_range",
+      "last_move",
+      "wildness_ratio"
+     ],
+     "simple_guess": "the last 20 days' average",
+     "results": {
+      "training": {
+       "days": 1267,
+       "better_by": 0.14351429010536199,
+       "low": -0.0005500850924564767,
+       "high": 0.2145336906853134,
+       "luck_chance": 0.10494752623688156
+      },
+      "validation": {
+       "days": 442,
+       "better_by": -0.018474052509713568,
+       "low": -0.10366611536215327,
+       "high": 0.07778051598111607,
+       "luck_chance": 0.6621689155422289
+      }
+     },
+     "learned": "0.001080 + 0.3517 x average_move_size + 0.3839 x daily_range + 0.0083 x last_move + -0.0007 x wildness_ratio"
+    },
+    "checks": [
+     {
+      "check": "second calculation",
+      "verdict": "supported",
+      "says": "first program -1.85%, second program -1.85%"
+     },
+     {
+      "check": "own rejection rule",
+      "verdict": "rejected",
+      "says": "-1.85% better than the simple guess on unseen days; at least 1.00% was required before the test"
+     },
+     {
+      "check": "clues on the wrong days",
+      "verdict": "supported",
+      "says": "0% of 60 versions with the clues on wrong days did as well"
+     },
+     {
+      "check": "luck",
+      "verdict": "inconclusive",
+      "says": "luck chance 66.22%, limit 0.62% because 8 ideas count"
+     },
+     {
+      "check": "overfitting",
+      "verdict": "inconclusive",
+      "says": "+14.35% on the days it learned from, -1.85% on unseen days"
+     },
+     {
+      "check": "useless clues",
+      "verdict": "inconclusive",
+      "says": "test again without daily_range or wildness_ratio, it adds nothing (without average_move_size: -7.54%, without daily_range: +1.08%, without last_move: -1.77%, without wildness_ratio: -1.58%)"
+     },
+     {
+      "check": "different times",
+      "verdict": "inconclusive",
+      "says": "first half -2.00%, second half -1.64%"
+     },
+     {
+      "check": "other markets",
+      "verdict": "supported",
+      "says": "same test elsewhere: eth -4.44%, silver +1.57%"
+     }
+    ],
+    "ideas_counted": 8,
+    "data": "{\"dataset\": \"maheshmani13/nifty-50-nsei-index-price-data-2015-2023\", \"file\": \"NSEI 2015-2023.csv\", \"pick\": {}, \"provider\": \"kaggle\", \"symbol\": null}",
+    "data_sha256": "1b41fb54481f7775ae4b79b10e2ae4b5f36d56526499107d55ec8d4fdb8e9909",
+    "tool_code": {
+     "average_move_size": "\"\"\"Average size of the daily price change over the last 20 days, today included. Up and down count the same.\"\"\"\n\n\ndef tool(df):\n    return df[\"close\"].pct_change().abs().rolling(20).mean()\n",
+     "daily_range": "def tool(df):\n    out = (df[\"high\"] - df[\"low\"]) / df[\"close\"]\n    out = out.where((df[\"close\"] > 0) & df[\"high\"].notna() & df[\"low\"].notna(), float(\"nan\"))\n    return out",
+     "last_move": "\"\"\"Today's price change: today's close divided by yesterday's close, minus 1.\"\"\"\n\n\ndef tool(df):\n    return df[\"close\"].pct_change()\n",
+     "wildness_ratio": "def tool(df):\n    import numpy as np\n    c = df[\"close\"].astype(float)\n    r = c.pct_change().abs()\n    short = r.rolling(5).mean()\n    long = r.rolling(20).mean()\n    out = (short / long).where(long != 0)\n    out.iloc[:20] = np.nan\n    return out.to_numpy()"
+    },
+    "rules_say": "rejected",
+    "verdict": "rejected",
+    "opinion": {
+     "advice": "Re-run the test with only average_move_size as clue, on freshly collected data from another period or market, to check whether the small edge is real or chance.",
+     "other_explanation": "The out-of-sample improvement is negative (-1.85%), so the apparent predictive power comes from fitting the past, not from a stable relationship that continues later.",
+     "strongest_doubt": "On unseen validation days the model is worse than the simple guess (better_by -0.0185), so the skill seen in training does not generalize.",
+     "verdict": "reject"
+    },
+    "reason": "own rejection rule: -1.85% better than the simple guess on unseen days; at least 1.00% was required before the test"
+   }
+  },
+  {
+   "id": 39,
+   "study": 2,
+   "at": "2026-12-29T14:54:44+00:00",
+   "kind": "idea",
+   "title": "Simple calm/wild level predicts tomorrow's move size in Nifty",
+   "text": "Test whether the 20-day average move size alone predicts tomorrow's move size \u2014 the simplest form of the calm/wild question, with no other clues. Nifty's size correlations decay slowly (0.28 at 1 day, 0.14 at 20 days), so a 20-day wildness level should carry real information. Idea1's four-clue model overfit; the checker's clue-removal check showed average_move_size is the carrier (without it \u22127.5%) while daily_range and wildness_ratio hurt out-of-sample. This is the checker-advised clean re-test.",
+   "record": {
+    "title": "Simple calm/wild level predicts tomorrow's move size in Nifty",
+    "market": "nifty",
+    "objective": "Test whether the 20-day average move size alone predicts tomorrow's move size \u2014 the simplest form of the calm/wild question, with no other clues.",
+    "reasoning": "Nifty's size correlations decay slowly (0.28 at 1 day, 0.14 at 20 days), so a 20-day wildness level should carry real information. Idea1's four-clue model overfit; the checker's clue-removal check showed average_move_size is the carrier (without it \u22127.5%) while daily_range and wildness_ratio hurt out-of-sample. This is the checker-advised clean re-test.",
+    "evidence": "A positive out-of-sample improvement over the simple guess (predicting tomorrow's size as today's 20-day level), held out on the newest 40% of days.",
+    "method_reason": "linear_regression with a single steady predictor; the suspicion is a proportional relation between recent wildness level and tomorrow's typical size.",
+    "clues": [
+     "average_move_size"
+    ],
+    "target": "next_size",
+    "model": "linear_regression",
+    "reject_below": 0.01,
+    "value": 9,
+    "value_reason": "The core calm/wild question in its simplest, hardest-to-overfit form, explicitly advised by the checker after idea1's rejection; its outcome settles whether Nifty's clustering is exploitable at all.",
+    "fingerprint": "7cee8fdec6e67ff6aada61823f78a3ac0b1c25aa761f88ed26c25c2b3e5d9abc"
+   }
+  },
+  {
+   "id": 40,
+   "study": 2,
+   "at": "2026-12-29T14:54:44+00:00",
+   "kind": "idea",
+   "title": "Simple calm/wild level predicts tomorrow's move size in silver",
+   "text": "Test whether the 20-day average move size alone predicts tomorrow's move size in silver \u2014 no direction, no other clues. Silver has the longest volatility memory of the three markets (size links still 0.14 at 20 days and 0.09 at 60 days, chance 0.032), so a 20-day wildness level should predict tomorrow's size; idea1's same-recipe check on silver hinted +1.57%.",
+   "record": {
+    "title": "Simple calm/wild level predicts tomorrow's move size in silver",
+    "market": "silver",
+    "objective": "Test whether the 20-day average move size alone predicts tomorrow's move size in silver \u2014 no direction, no other clues.",
+    "reasoning": "Silver has the longest volatility memory of the three markets (size links still 0.14 at 20 days and 0.09 at 60 days, chance 0.032), so a 20-day wildness level should predict tomorrow's size; idea1's same-recipe check on silver hinted +1.57%.",
+    "evidence": "A positive out-of-sample improvement over the simple guess on the held-out newest 40% of days.",
+    "method_reason": "linear_regression with one steady predictor; volatility memory is a proportional, level-to-level relation.",
+    "clues": [
+     "average_move_size"
+    ],
+    "target": "next_size",
+    "model": "linear_regression",
+    "reject_below": 0.01,
+    "value": 7,
+    "value_reason": "Silver is the calm/wild question's best-case market (longest memory, biggest sample); a clean single-clue test there either confirms clustering as a real structure or shows even it does not generalize.",
+    "fingerprint": "9dc96c5bf5f4b6187317da5bbcfffb976016d9c7e1f32c923bee382602deb8ed"
+   }
+  },
+  {
+   "id": 41,
+   "study": 2,
+   "at": "2026-12-29T14:55:09+00:00",
+   "kind": "verdict",
+   "title": "Simple calm/wild level predicts tomorrow's move size in Nifty",
+   "text": "supported in nifty: Test whether the 20-day average move size alone predicts tomorrow's move size \u2014 the simplest form of the calm/wild question, with no other clues. clues average_move_size, next_size, linear_regression. final test, opened for the first time for this idea: +1.98% better, luck chance 0.75%, limit 5.00%",
+   "record": {
+    "title": "Simple calm/wild level predicts tomorrow's move size in Nifty",
+    "market": "nifty",
+    "objective": "Test whether the 20-day average move size alone predicts tomorrow's move size \u2014 the simplest form of the calm/wild question, with no other clues.",
+    "reasoning": "Nifty's size correlations decay slowly (0.28 at 1 day, 0.14 at 20 days), so a 20-day wildness level should carry real information. Idea1's four-clue model overfit; the checker's clue-removal check showed average_move_size is the carrier (without it \u22127.5%) while daily_range and wildness_ratio hurt out-of-sample. This is the checker-advised clean re-test.",
+    "evidence": "A positive out-of-sample improvement over the simple guess (predicting tomorrow's size as today's 20-day level), held out on the newest 40% of days.",
+    "method_reason": "linear_regression with a single steady predictor; the suspicion is a proportional relation between recent wildness level and tomorrow's typical size.",
+    "clues": [
+     "average_move_size"
+    ],
+    "target": "next_size",
+    "model": "linear_regression",
+    "reject_below": 0.01,
+    "value": 9,
+    "value_reason": "The core calm/wild question in its simplest, hardest-to-overfit form, explicitly advised by the checker after idea1's rejection; its outcome settles whether Nifty's clustering is exploitable at all.",
+    "fingerprint": "7cee8fdec6e67ff6aada61823f78a3ac0b1c25aa761f88ed26c25c2b3e5d9abc",
+    "result": {
+     "target": "next_size",
+     "model": "linear_regression",
+     "clues": [
+      "average_move_size"
+     ],
+     "simple_guess": "the last 20 days' average",
+     "results": {
+      "training": {
+       "days": 1267,
+       "better_by": 0.020109496999600185,
+       "low": -0.029228451458727742,
+       "high": 0.0918908420380456,
+       "luck_chance": 0.29035482258870565
+      },
+      "validation": {
+       "days": 442,
+       "better_by": 0.013040258771068403,
+       "low": 0.005473184319768145,
+       "high": 0.022979406919103013,
+       "luck_chance": 0.004997501249375313
+      },
+      "final": {
+       "days": 442,
+       "better_by": 0.019757470423219847,
+       "low": -0.003115611398299605,
+       "high": 0.02795969898331312,
+       "luck_chance": 0.0074962518740629685
+      }
+     },
+     "learned": "0.001672 + 0.7765 x average_move_size"
+    },
+    "checks": [
+     {
+      "check": "second calculation",
+      "verdict": "supported",
+      "says": "first program 1.30%, second program 1.30%"
+     },
+     {
+      "check": "own rejection rule",
+      "verdict": "supported",
+      "says": "+1.30% better than the simple guess on unseen days; at least 1.00% was required before the test"
+     },
+     {
+      "check": "clues on the wrong days",
+      "verdict": "supported",
+      "says": "0% of 60 versions with the clues on wrong days did as well"
+     },
+     {
+      "check": "luck",
+      "verdict": "supported",
+      "says": "luck chance 0.50%, limit 0.62% because 8 ideas count"
+     },
+     {
+      "check": "overfitting",
+      "verdict": "supported",
+      "says": "+2.01% on the days it learned from, +1.30% on unseen days"
+     },
+     {
+      "check": "useless clues",
+      "verdict": "supported",
+      "says": "only one clue"
+     },
+     {
+      "check": "different times",
+      "verdict": "supported",
+      "says": "first half +1.82%, second half +0.59%"
+     },
+     {
+      "check": "other markets",
+      "verdict": "supported",
+      "says": "same test elsewhere: eth -7.01%, silver +1.16%"
+     }
+    ],
+    "ideas_counted": 8,
+    "data": "{\"dataset\": \"maheshmani13/nifty-50-nsei-index-price-data-2015-2023\", \"file\": \"NSEI 2015-2023.csv\", \"pick\": {}, \"provider\": \"kaggle\", \"symbol\": null}",
+    "data_sha256": "1b41fb54481f7775ae4b79b10e2ae4b5f36d56526499107d55ec8d4fdb8e9909",
+    "tool_code": {
+     "average_move_size": "\"\"\"Average size of the daily price change over the last 20 days, today included. Up and down count the same.\"\"\"\n\n\ndef tool(df):\n    return df[\"close\"].pct_change().abs().rolling(20).mean()\n"
+    },
+    "rules_say": "supported",
+    "verdict": "supported",
+    "opinion": {
+     "strongest_doubt": "The edge is weakening over time: the improvement fell from +1.82% in the first half to +0.59% in the second half, so the usable advantage on future Nifty days may be closer to 0.6% than the headline 1.3% (both halves are above zero, so this is a warning, not a failure).",
+     "other_explanation": "The learned rule (0.0017 + 0.7765 x average_move_size) is essentially the current 20-day average shrunk toward a fixed level, so the gain over the naive guess could reflect mild mean-reversion of volatility rather than distinct forecasting power; the sharp failure of the same clue in eth (-7.01%) also hints the Nifty fit may be partly sample-specific, though the wrong-day check (0 of 60) and validation luck of 0.50% make pure chance unlikely.",
+     "verdict": "agree",
+     "advice": "Walk the validation forward with a rolling refit on the newest Nifty days to test whether the shrinking edge (now +0.59% in the latest half) survives out of sample."
+    },
+    "reason": "final test, opened for the first time for this idea: +1.98% better, luck chance 0.75%, limit 5.00%"
+   }
+  },
+  {
+   "id": 42,
+   "study": 2,
+   "at": "2026-12-29T14:55:24+00:00",
+   "kind": "verdict",
+   "title": "Simple calm/wild level predicts tomorrow's move size in silver",
+   "text": "rejected in silver: Test whether the 20-day average move size alone predicts tomorrow's move size in silver \u2014 no direction, no other clues. clues average_move_size, next_size, linear_regression. the checker AI: The out-of-sample result fails the luck standard badly: luck_chance is 18.64% against a required limit of 0.62% (because 8 ideas were tried), so the +1.16% on unseen days is very likely a fluke.",
+   "record": {
+    "title": "Simple calm/wild level predicts tomorrow's move size in silver",
+    "market": "silver",
+    "objective": "Test whether the 20-day average move size alone predicts tomorrow's move size in silver \u2014 no direction, no other clues.",
+    "reasoning": "Silver has the longest volatility memory of the three markets (size links still 0.14 at 20 days and 0.09 at 60 days, chance 0.032), so a 20-day wildness level should predict tomorrow's size; idea1's same-recipe check on silver hinted +1.57%.",
+    "evidence": "A positive out-of-sample improvement over the simple guess on the held-out newest 40% of days.",
+    "method_reason": "linear_regression with one steady predictor; volatility memory is a proportional, level-to-level relation.",
+    "clues": [
+     "average_move_size"
+    ],
+    "target": "next_size",
+    "model": "linear_regression",
+    "reject_below": 0.01,
+    "value": 8,
+    "value_reason": "Fresh evidence: during idea5's test, the same one-clue recipe was run on silver as an \"other markets\" check and gave +1.16% (vs \u22127.01% on eth). Silver also has the longest volatility memory (0.14 at 20 days) and the one-clue design just passed on Nifty, avoiding the multi-clue overfitting that sank idea1.",
+    "fingerprint": "9dc96c5bf5f4b6187317da5bbcfffb976016d9c7e1f32c923bee382602deb8ed",
+    "result": {
+     "target": "next_size",
+     "model": "linear_regression",
+     "clues": [
+      "average_move_size"
+     ],
+     "simple_guess": "the last 20 days' average",
+     "results": {
+      "training": {
+       "days": 3904,
+       "better_by": 0.014529811281806637,
+       "low": 0.006473291210789884,
+       "high": 0.023278120163684322,
+       "luck_chance": 0.0024987506246876563
+      },
+      "validation": {
+       "days": 1320,
+       "better_by": 0.011551532758517835,
+       "low": -0.006771172654038631,
+       "high": 0.03367292067288326,
+       "luck_chance": 0.18640679660169915
+      }
+     },
+     "learned": "0.003704 + 0.7396 x average_move_size"
+    },
+    "checks": [
+     {
+      "check": "second calculation",
+      "verdict": "supported",
+      "says": "first program 1.16%, second program 1.16%"
+     },
+     {
+      "check": "own rejection rule",
+      "verdict": "supported",
+      "says": "+1.16% better than the simple guess on unseen days; at least 1.00% was required before the test"
+     },
+     {
+      "check": "clues on the wrong days",
+      "verdict": "supported",
+      "says": "0% of 60 versions with the clues on wrong days did as well"
+     },
+     {
+      "check": "luck",
+      "verdict": "inconclusive",
+      "says": "luck chance 18.64%, limit 0.62% because 8 ideas count"
+     },
+     {
+      "check": "overfitting",
+      "verdict": "supported",
+      "says": "+1.45% on the days it learned from, +1.16% on unseen days"
+     },
+     {
+      "check": "useless clues",
+      "verdict": "supported",
+      "says": "only one clue"
+     },
+     {
+      "check": "different times",
+      "verdict": "inconclusive",
+      "says": "first half -0.18%, second half +1.58%"
+     },
+     {
+      "check": "other markets",
+      "verdict": "supported",
+      "says": "same test elsewhere: eth -7.01%, nifty +1.30%"
+     }
+    ],
+    "ideas_counted": 8,
+    "data": "{\"dataset\": \"belbino/global-financial-markets-dataset-2010-present\", \"file\": \"global_financial_markets_2000_Now.csv\", \"pick\": {\"symbol\": \"SI=F\"}, \"provider\": \"kaggle\", \"symbol\": null}",
+    "data_sha256": "ec96507807bd6b59b6aea4d046280bfebed5dc325fe52da2221110b2230ef9f1",
+    "tool_code": {
+     "average_move_size": "\"\"\"Average size of the daily price change over the last 20 days, today included. Up and down count the same.\"\"\"\n\n\ndef tool(df):\n    return df[\"close\"].pct_change().abs().rolling(20).mean()\n"
+    },
+    "rules_say": "inconclusive",
+    "verdict": "rejected",
+    "opinion": {
+     "strongest_doubt": "The out-of-sample result fails the luck standard badly: luck_chance is 18.64% against a required limit of 0.62% (because 8 ideas were tried), so the +1.16% on unseen days is very likely a fluke.",
+     "other_explanation": "The effect is not stable over time: it is -0.18% in the first half and +1.58% in the second half. A real predictor should be clearly above zero in both halves; one half below zero means the overall improvement comes from one lucky stretch of days, not from a persistent calm/wild relationship. A single free parameter (slope 0.7396) plus one chance alignment can easily produce +1.16% on 1320 days when the luck chance is ~19%.",
+     "verdict": "reject",
+     "advice": "Re-run the validation on fresh unseen data after the current validation window (walk-forward) and check whether the improvement stays clearly above zero in both halves before believing the claim."
+    },
+    "reason": "the checker AI: The out-of-sample result fails the luck standard badly: luck_chance is 18.64% against a required limit of 0.62% (because 8 ideas were tried), so the +1.16% on unseen days is very likely a fluke."
+   }
+  },
+  {
+   "id": 43,
+   "study": 2,
+   "at": "2026-12-29T14:55:36+00:00",
+   "kind": "verdict",
+   "title": "Weekday of today predicts tomorrow's size in ETH (weekend calm carries over)",
+   "text": "rejected in eth: Test whether the weekday of today's close shifts the size of tomorrow's move \u2014 transitions into the weekend (Friday\u2192Saturday) calmer than transitions into weekdays. clues average_move_size, last_move, weekday_number, next_size, decision_tree. own rejection rule: -13.55% better than the simple guess on unseen days; at least 1.00% was required before the test",
+   "record": {
+    "title": "Weekday of today predicts tomorrow's size in ETH (weekend calm carries over)",
+    "market": "eth",
+    "objective": "Test whether the weekday of today's close shifts the size of tomorrow's move \u2014 transitions into the weekend (Friday\u2192Saturday) calmer than transitions into weekdays.",
+    "reasoning": "Measured weekend calm (Sat 2.68%, Sun 3.09% vs weekdays 3.56\u20134.14%) suggests an activity-driven volatility level; if activity stays low into the next day, the weekday transition itself should carry information beyond today's move size.",
+    "evidence": "A decision tree on weekday_number separates next-day size by transition type; the gain must exceed the 0.044 chance level and hold on the held-out newest 40% of days.",
+    "method_reason": "decision_tree: weekday is categorical, so the effect is 'for some days on', not a linear slope.",
+    "clues": [
+     "average_move_size",
+     "last_move",
+     "weekday_number"
+    ],
+    "target": "next_size",
+    "model": "decision_tree",
+    "reject_below": 0.01,
+    "value": 7,
+    "value_reason": "ETH is the only market trading all 7 days, so weekday transitions are cleanest there; a calendar effect would be a predictor entirely different from clustering.",
+    "fingerprint": "47be1afc2962afca6f086d9a082c6dbcf980230bf025585b1ce46b7736b60047",
+    "result": {
+     "target": "next_size",
+     "model": "decision_tree",
+     "clues": [
+      "average_move_size",
+      "last_move",
+      "weekday_number"
+     ],
+     "simple_guess": "the last 20 days' average",
+     "results": {
+      "training": {
+       "days": 1992,
+       "better_by": 0.04784462525808819,
+       "low": 0.02967859817092552,
+       "high": 0.06914443271027759,
+       "luck_chance": 0.0004997501249375312
+      },
+      "validation": {
+       "days": 683,
+       "better_by": -0.13548735402625933,
+       "low": -0.2542347422602421,
+       "high": -0.05825060805795144,
+       "luck_chance": 0.9985007496251874
+      }
+     },
+     "learned": "|--- average_move_size <= 0.0489\n|   |--- average_move_size <= 0.0313\n|   |   |--- weekday_number <= 3.5000\n|   |   |   |--- value: [0.0315]\n|   |   |--- weekday_number >  3.5000\n|   |   |   |--- value: [0.0234]\n|   |--- average_move_size >  0.0313\n|   |   |--- weekday_number <= 5.5000\n|   |   |   |--- value: [0.0366]\n|   |   |--- weekday_number >  5.5000\n|   |   |   |--- value: [0.0463]\n|--- average_move_size >  0.0489\n|   |--- average_move_size <= 0.0597\n|   |   |--- value: [0.0496]\n|   |--- average_move_size >  0.0597\n|   |   |--- value: [0.0564]\n"
+    },
+    "checks": [
+     {
+      "check": "second calculation",
+      "verdict": "supported",
+      "says": "first program -13.55%, second program -13.55%"
+     },
+     {
+      "check": "own rejection rule",
+      "verdict": "rejected",
+      "says": "-13.55% better than the simple guess on unseen days; at least 1.00% was required before the test"
+     },
+     {
+      "check": "clues on the wrong days",
+      "verdict": "supported",
+      "says": "5% of 60 versions with the clues on wrong days did as well"
+     },
+     {
+      "check": "luck",
+      "verdict": "inconclusive",
+      "says": "luck chance 99.85%, limit 0.62% because 8 ideas count"
+     },
+     {
+      "check": "overfitting",
+      "verdict": "inconclusive",
+      "says": "+4.78% on the days it learned from, -13.55% on unseen days"
+     },
+     {
+      "check": "useless clues",
+      "verdict": "inconclusive",
+      "says": "test again without weekday_number, it adds nothing (without average_move_size: -34.25%, without last_move: -13.55%, without weekday_number: -9.75%)"
+     },
+     {
+      "check": "different times",
+      "verdict": "inconclusive",
+      "says": "first half -37.61%, second half -1.57%"
+     },
+     {
+      "check": "other markets",
+      "verdict": "supported",
+      "says": "same test elsewhere: nifty -14.76%, silver +1.74%"
+     }
+    ],
+    "ideas_counted": 8,
+    "data": "{\"dataset\": null, \"file\": null, \"pick\": null, \"provider\": \"binance\", \"symbol\": \"ETHUSDT\"}",
+    "data_sha256": "7cdfdb68764aa17710ff9861fe4075d24de9aaa1297e9ffa66413daad17fbb6e",
+    "tool_code": {
+     "average_move_size": "\"\"\"Average size of the daily price change over the last 20 days, today included. Up and down count the same.\"\"\"\n\n\ndef tool(df):\n    return df[\"close\"].pct_change().abs().rolling(20).mean()\n",
+     "last_move": "\"\"\"Today's price change: today's close divided by yesterday's close, minus 1.\"\"\"\n\n\ndef tool(df):\n    return df[\"close\"].pct_change()\n",
+     "weekday_number": "def tool(df):\n    dates = pd.to_datetime(df['date'], errors='coerce')\n    return dates.dt.weekday.astype(float).where(dates.notna(), np.nan)"
+    },
+    "rules_say": "rejected",
+    "verdict": "rejected",
+    "opinion": {
+     "strongest_doubt": "The claim fails on unseen data: better_by is -13.55% on validation (95% range -25.4% to -5.8%, entirely below zero), and the luck check gives a 99.85% chance that this result is chance against a 0.62% limit \u2014 the model is worse than a simple guess.",
+     "other_explanation": "The decision tree overfit the training days (+4.78% in training vs -13.55% in validation), latching onto noise. Also, the learned tree is driven almost entirely by average_move_size (the persistence of quiet/volatile regimes), not by weekday: removing weekday_number improves validation from -13.55% to -9.75%, so the 'weekend calm carries over' story has no support \u2014 the split at weekday 5.5/3.5 is fitted noise.",
+     "verdict": "reject",
+     "advice": "Drop the decision tree and test only average_move_size against the simple guess on out-of-sample days; if the regime-persistence effect survives, then test weekday as a separate small addition with a proper holdout."
+    },
+    "reason": "own rejection rule: -13.55% better than the simple guess on unseen days; at least 1.00% was required before the test"
+   }
+  },
+  {
+   "id": 44,
+   "study": 2,
+   "at": "2026-12-29T14:55:46+00:00",
+   "kind": "verdict",
+   "title": "Down days are followed by wilder days than up days in silver",
+   "text": "rejected in silver: Test whether today's signed move predicts tomorrow's move size (leverage effect) beyond what the recent wildness level already says. clues average_move_size, daily_range, last_move, next_size, linear_regression. the checker AI: The luck check failed: the unseen-day edge of +1.61% has a luck chance of 17.99%, far above the 0.62% limit for 8 tested ideas, so it could easily be chance",
+   "record": {
+    "title": "Down days are followed by wilder days than up days in silver",
+    "market": "silver",
+    "objective": "Test whether today's signed move predicts tomorrow's move size (leverage effect) beyond what the recent wildness level already says.",
+    "reasoning": "The measured link between today's signed move and next-day size is \u22120.069 with chance level 0.032 over 3964 days. Mechanism: a price fall raises effective leverage and fear, raising future volatility more than an equal-sized rise lowers it.",
+    "evidence": "After accounting for average_move_size, days with big negative moves have larger |next move| than days with equal-sized positive moves, and the improvement holds on the held-out newest 40% of days.",
+    "method_reason": "linear_regression: the effect is a steady additive tilt, not a threshold; the measured link is a linear correlation.",
+    "clues": [
+     "average_move_size",
+     "daily_range",
+     "last_move"
+    ],
+    "target": "next_size",
+    "model": "linear_regression",
+    "reject_below": 0.01,
+    "value": 6,
+    "value_reason": "Idea1's rejection showed daily_range as a third clue actively hurt out-of-sample performance (+1.08% without it); idea2's clue list carries daily_range. The leverage question is real (measured \u22120.069 link, chance 0.032) but this exact spec is now the riskier multi-clue design.",
+    "fingerprint": "ef0cd18afe22de5a7ae7aba534f8e4b14c4777584cd9bc123da833dff5478e96",
+    "result": {
+     "target": "next_size",
+     "model": "linear_regression",
+     "clues": [
+      "average_move_size",
+      "daily_range",
+      "last_move"
+     ],
+     "simple_guess": "the last 20 days' average",
+     "results": {
+      "training": {
+       "days": 3904,
+       "better_by": 0.028741321976523793,
+       "low": 0.015438480876980833,
+       "high": 0.04149259504177286,
+       "luck_chance": 0.0004997501249375312
+      },
+      "validation": {
+       "days": 1320,
+       "better_by": 0.016139424599188268,
+       "low": -0.010155948912712338,
+       "high": 0.04430413681619974,
+       "luck_chance": 0.17991004497751126
+      }
+     },
+     "learned": "0.003918 + 0.6412 x average_move_size + 0.0971 x daily_range + -0.0345 x last_move"
+    },
+    "checks": [
+     {
+      "check": "second calculation",
+      "verdict": "supported",
+      "says": "first program 1.61%, second program 1.61%"
+     },
+     {
+      "check": "own rejection rule",
+      "verdict": "supported",
+      "says": "+1.61% better than the simple guess on unseen days; at least 1.00% was required before the test"
+     },
+     {
+      "check": "clues on the wrong days",
+      "verdict": "supported",
+      "says": "0% of 60 versions with the clues on wrong days did as well"
+     },
+     {
+      "check": "luck",
+      "verdict": "inconclusive",
+      "says": "luck chance 17.99%, limit 0.62% because 8 ideas count"
+     },
+     {
+      "check": "overfitting",
+      "verdict": "supported",
+      "says": "+2.87% on the days it learned from, +1.61% on unseen days"
+     },
+     {
+      "check": "useless clues",
+      "verdict": "inconclusive",
+      "says": "test again without last_move, it adds nothing (without average_move_size: -9.11%, without daily_range: +0.23%, without last_move: +2.52%)"
+     },
+     {
+      "check": "different times",
+      "verdict": "inconclusive",
+      "says": "first half -0.66%, second half +2.35%"
+     },
+     {
+      "check": "other markets",
+      "verdict": "supported",
+      "says": "same test elsewhere: eth -4.16%, nifty -1.58%"
+     }
+    ],
+    "ideas_counted": 8,
+    "data": "{\"dataset\": \"belbino/global-financial-markets-dataset-2010-present\", \"file\": \"global_financial_markets_2000_Now.csv\", \"pick\": {\"symbol\": \"SI=F\"}, \"provider\": \"kaggle\", \"symbol\": null}",
+    "data_sha256": "ec96507807bd6b59b6aea4d046280bfebed5dc325fe52da2221110b2230ef9f1",
+    "tool_code": {
+     "average_move_size": "\"\"\"Average size of the daily price change over the last 20 days, today included. Up and down count the same.\"\"\"\n\n\ndef tool(df):\n    return df[\"close\"].pct_change().abs().rolling(20).mean()\n",
+     "daily_range": "def tool(df):\n    out = (df[\"high\"] - df[\"low\"]) / df[\"close\"]\n    out = out.where((df[\"close\"] > 0) & df[\"high\"].notna() & df[\"low\"].notna(), float(\"nan\"))\n    return out",
+     "last_move": "\"\"\"Today's price change: today's close divided by yesterday's close, minus 1.\"\"\"\n\n\ndef tool(df):\n    return df[\"close\"].pct_change()\n"
+    },
+    "rules_say": "inconclusive",
+    "verdict": "rejected",
+    "opinion": {
+     "strongest_doubt": "The luck check failed: the unseen-day edge of +1.61% has a luck chance of 17.99%, far above the 0.62% limit for 8 tested ideas, so it could easily be chance",
+     "other_explanation": "The clue may only work in one regime, not for the claim generally: on the first half of the data it is -0.66% and only +2.35% in the second half, suggesting a structural change in the market rather than a stable effect",
+     "verdict": "reject",
+     "advice": "Split the claim and out-of-sample test into the two halves separately, requiring the effect to be above zero in both periods, before trusting it further"
+    },
+    "reason": "the checker AI: The luck check failed: the unseen-day edge of +1.61% has a luck chance of 17.99%, far above the 0.62% limit for 8 tested ideas, so it could easily be chance"
+   }
+  },
+  {
+   "id": 45,
+   "study": 2,
+   "at": "2026-12-29T14:56:01+00:00",
+   "kind": "verdict",
+   "title": "Friday closes predict wilder Mondays in Nifty (weekend gap)",
+   "text": "rejected in nifty: Test whether the weekday of today's close predicts tomorrow's move size \u2014 specifically whether Friday closes (followed by the weekend gap) predict larger Monday moves than mid-week closes. clues average_move_size, last_move, weekday_number, next_size, decision_tree. own rejection rule: -14.76% better than the simple guess on unseen days; at least 1.00% was required before the test; clues on the wrong days: 77% of 60 versions with the clues on wrong days did as well",
+   "record": {
+    "title": "Friday closes predict wilder Mondays in Nifty (weekend gap)",
+    "market": "nifty",
+    "objective": "Test whether the weekday of today's close predicts tomorrow's move size \u2014 specifically whether Friday closes (followed by the weekend gap) predict larger Monday moves than mid-week closes.",
+    "reasoning": "Weekend news accumulates without trading, so post-weekend days should move more; measured Monday size (0.89%) is about 25% above Tue\u2013Fri (0.67\u20130.71%), consistent with a gap-day effect.",
+    "evidence": "A decision tree on weekday_number separates next_size with Friday-close days wilder; the gain must beat the 0.055 chance level and hold on held-out days.",
+    "method_reason": "decision_tree: weekday is categorical; the suspected effect applies from one weekday class on, not as a linear slope.",
+    "clues": [
+     "average_move_size",
+     "last_move",
+     "weekday_number"
+    ],
+    "target": "next_size",
+    "model": "decision_tree",
+    "reject_below": 0.01,
+    "value": 6,
+    "value_reason": "Plausible but possibly an artifact of a few March-2020 Mondays; one clean test is worth it, but it is secondary to the clustering question.",
+    "fingerprint": "fce4ccc41f7754c15656529175e17b35b72208ffb10f8baf25932f2fc321483a",
+    "result": {
+     "target": "next_size",
+     "model": "decision_tree",
+     "clues": [
+      "average_move_size",
+      "last_move",
+      "weekday_number"
+     ],
+     "simple_guess": "the last 20 days' average",
+     "results": {
+      "training": {
+       "days": 1267,
+       "better_by": -0.033264622026274226,
+       "low": -0.10955620704544872,
+       "high": 0.07748556160262289,
+       "luck_chance": 0.7446276861569215
+      },
+      "validation": {
+       "days": 442,
+       "better_by": -0.1476044423570222,
+       "low": -0.22028093681031077,
+       "high": -0.03785478358292182,
+       "luck_chance": 0.9865067466266867
+      }
+     },
+     "learned": "|--- average_move_size <= 0.0111\n|   |--- average_move_size <= 0.0080\n|   |   |--- average_move_size <= 0.0058\n|   |   |   |--- value: [0.0051]\n|   |   |--- average_move_size >  0.0058\n|   |   |   |--- value: [0.0067]\n|   |--- average_move_size >  0.0080\n|   |   |--- value: [0.0093]\n|--- average_move_size >  0.0111\n|   |--- value: [0.0179]\n"
+    },
+    "checks": [
+     {
+      "check": "second calculation",
+      "verdict": "supported",
+      "says": "first program -14.76%, second program -14.76%"
+     },
+     {
+      "check": "own rejection rule",
+      "verdict": "rejected",
+      "says": "-14.76% better than the simple guess on unseen days; at least 1.00% was required before the test"
+     },
+     {
+      "check": "clues on the wrong days",
+      "verdict": "rejected",
+      "says": "77% of 60 versions with the clues on wrong days did as well"
+     },
+     {
+      "check": "luck",
+      "verdict": "inconclusive",
+      "says": "luck chance 98.65%, limit 0.62% because 8 ideas count"
+     },
+     {
+      "check": "overfitting",
+      "verdict": "inconclusive",
+      "says": "-3.33% on the days it learned from, -14.76% on unseen days"
+     },
+     {
+      "check": "useless clues",
+      "verdict": "inconclusive",
+      "says": "test again without average_move_size, it adds nothing (without average_move_size: -7.29%, without last_move: -14.76%, without weekday_number: -14.76%)"
+     },
+     {
+      "check": "different times",
+      "verdict": "inconclusive",
+      "says": "first half -21.32%, second half -5.68%"
+     },
+     {
+      "check": "other markets",
+      "verdict": "supported",
+      "says": "same test elsewhere: eth -13.55%, silver +1.74%"
+     }
+    ],
+    "ideas_counted": 8,
+    "data": "{\"dataset\": \"maheshmani13/nifty-50-nsei-index-price-data-2015-2023\", \"file\": \"NSEI 2015-2023.csv\", \"pick\": {}, \"provider\": \"kaggle\", \"symbol\": null}",
+    "data_sha256": "1b41fb54481f7775ae4b79b10e2ae4b5f36d56526499107d55ec8d4fdb8e9909",
+    "tool_code": {
+     "average_move_size": "\"\"\"Average size of the daily price change over the last 20 days, today included. Up and down count the same.\"\"\"\n\n\ndef tool(df):\n    return df[\"close\"].pct_change().abs().rolling(20).mean()\n",
+     "last_move": "\"\"\"Today's price change: today's close divided by yesterday's close, minus 1.\"\"\"\n\n\ndef tool(df):\n    return df[\"close\"].pct_change()\n",
+     "weekday_number": "def tool(df):\n    dates = pd.to_datetime(df['date'], errors='coerce')\n    return dates.dt.weekday.astype(float).where(dates.notna(), np.nan)"
+    },
+    "rules_say": "rejected",
+    "verdict": "rejected",
+    "opinion": {
+     "strongest_doubt": "The model is 14.76% WORSE than the simple guess on unseen days (better_by -14.76%, low -22.03%, high -3.79%), failing its own pre-set rule of +1.00% \u2014 and the learned tree never splits on weekday_number at all, so nothing in the result even touches the claimed Friday\u2192Monday effect.",
+     "other_explanation": "Pure noise and model error: luck chance is 98.65% (limit 0.62%), 77% of versions with clues on the wrong days did just as well, and the tree only bins average_move_size \u2014 which is the simple guess itself \u2014 so it just adds noisy training-mean estimates on top of the guess. Removing weekday_number or last_move changes nothing (-14.76% either way).",
+     "verdict": "reject",
+     "advice": "Test the weekend story directly: compare out-of-sample next-day move sizes after Fridays versus all other weekdays with a simple Monday-indicator test, before building any model."
+    },
+    "reason": "own rejection rule: -14.76% better than the simple guess on unseen days; at least 1.00% was required before the test; clues on the wrong days: 77% of 60 versions with the clues on wrong days did as well"
+   }
+  }
+ ]
+}

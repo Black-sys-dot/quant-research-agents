@@ -1,0 +1,181 @@
+{
+ "checks": {
+  "nifty50_kaggle": {
+   "rows": 4728,
+   "first": "2007-09-17",
+   "last": "2026-12-24",
+   "duplicate_dates": 0,
+   "empty_cells": 0,
+   "prices_not_above_zero": 0,
+   "impossible_high_or_low": 0,
+   "last_impossible": null,
+   "zero_or_missing_volume": 1333,
+   "same_close_and_volume_as_day_before": 0,
+   "weekend_rows": 1,
+   "longest_gap_days": 6,
+   "holes": 1,
+   "biggest_daily_move": 0.177,
+   "biggest_move_on": "2009-05-18"
+  },
+  "gold_kaggle": {
+   "rows": 6606,
+   "first": "2000-08-30",
+   "last": "2026-12-24",
+   "duplicate_dates": 0,
+   "empty_cells": 0,
+   "prices_not_above_zero": 0,
+   "impossible_high_or_low": 441,
+   "last_impossible": "2011-11-14",
+   "zero_or_missing_volume": 418,
+   "same_close_and_volume_as_day_before": 3,
+   "weekend_rows": 0,
+   "longest_gap_days": 5,
+   "holes": 0,
+   "biggest_daily_move": 0.108,
+   "biggest_move_on": "2026-01-30"
+  },
+  "bitcoin_kaggle": {
+   "rows": 4485,
+   "first": "2014-09-17",
+   "last": "2026-12-27",
+   "duplicate_dates": 0,
+   "empty_cells": 0,
+   "prices_not_above_zero": 0,
+   "impossible_high_or_low": 0,
+   "last_impossible": null,
+   "zero_or_missing_volume": 0,
+   "same_close_and_volume_as_day_before": 0,
+   "weekend_rows": 0,
+   "longest_gap_days": 1,
+   "holes": 0,
+   "biggest_daily_move": 0.372,
+   "biggest_move_on": "2020-03-12"
+  },
+  "nifty50_kaggle_2": {
+   "rows": 4585,
+   "first": "2007-09-17",
+   "last": "2026-05-29",
+   "duplicate_dates": 0,
+   "empty_cells": 0,
+   "prices_not_above_zero": 0,
+   "impossible_high_or_low": 0,
+   "last_impossible": null,
+   "zero_or_missing_volume": 1333,
+   "same_close_and_volume_as_day_before": 0,
+   "weekend_rows": 1,
+   "longest_gap_days": 6,
+   "holes": 1,
+   "biggest_daily_move": 0.177,
+   "biggest_move_on": "2009-05-18"
+  },
+  "gold_kaggle_2": {
+   "rows": 5531,
+   "first": "2004-06-11",
+   "last": "2026-01-30",
+   "duplicate_dates": 0,
+   "empty_cells": 0,
+   "prices_not_above_zero": 0,
+   "impossible_high_or_low": 0,
+   "last_impossible": null,
+   "zero_or_missing_volume": 0,
+   "same_close_and_volume_as_day_before": 0,
+   "weekend_rows": 0,
+   "longest_gap_days": 33,
+   "holes": 2,
+   "biggest_daily_move": 0.155,
+   "biggest_move_on": "2025-10-15"
+  },
+  "bitcoin_binance": {
+   "rows": 3421,
+   "first": "2017-08-17",
+   "last": "2026-12-28",
+   "duplicate_dates": 0,
+   "empty_cells": 0,
+   "prices_not_above_zero": 0,
+   "impossible_high_or_low": 0,
+   "last_impossible": null,
+   "zero_or_missing_volume": 0,
+   "same_close_and_volume_as_day_before": 0,
+   "weekend_rows": 0,
+   "longest_gap_days": 1,
+   "holes": 0,
+   "biggest_daily_move": 0.395,
+   "biggest_move_on": "2020-03-12"
+  },
+  "gold_binance": {
+   "rows": 2310,
+   "first": "2020-09-01",
+   "last": "2026-12-28",
+   "duplicate_dates": 0,
+   "empty_cells": 0,
+   "prices_not_above_zero": 0,
+   "impossible_high_or_low": 0,
+   "last_impossible": null,
+   "zero_or_missing_volume": 0,
+   "same_close_and_volume_as_day_before": 0,
+   "weekend_rows": 0,
+   "longest_gap_days": 1,
+   "holes": 0,
+   "biggest_daily_move": 0.101,
+   "biggest_move_on": "2026-01-30"
+  }
+ },
+ "comparisons": {
+  "nifty50_kaggle vs nifty50_kaggle_2": {
+   "shared_days": 4585,
+   "from": "2007-09-17",
+   "to": "2026-05-29",
+   "typical_difference": 0.0,
+   "days_over_1_percent": 0,
+   "biggest_difference": 0.0,
+   "on": "2008-10-27",
+   "moves_match": {
+    "same day": 1.0,
+    "second one day earlier": 0.037,
+    "second one day later": 0.037
+   }
+  },
+  "gold_kaggle vs gold_kaggle_2": {
+   "shared_days": 5393,
+   "from": "2004-06-14",
+   "to": "2026-01-30",
+   "typical_difference": 0.00175,
+   "days_over_1_percent": 255,
+   "biggest_difference": 0.055,
+   "on": "2009-03-18",
+   "moves_match": {
+    "same day": 0.899,
+    "second one day earlier": 0.121,
+    "second one day later": -0.011
+   }
+  },
+  "gold_kaggle vs gold_binance": {
+   "shared_days": 1590,
+   "from": "2020-09-01",
+   "to": "2026-12-24",
+   "typical_difference": 0.00583,
+   "days_over_1_percent": 463,
+   "biggest_difference": 0.045,
+   "on": "2026-01-28",
+   "moves_match": {
+    "same day": 0.832,
+    "second one day earlier": 0.09,
+    "second one day later": -0.006
+   }
+  },
+  "bitcoin_kaggle vs bitcoin_binance": {
+   "shared_days": 3420,
+   "from": "2017-08-17",
+   "to": "2026-12-27",
+   "typical_difference": 0.00089,
+   "days_over_1_percent": 221,
+   "biggest_difference": 0.095,
+   "on": "2017-12-23",
+   "moves_match": {
+    "same day": 0.991,
+    "second one day earlier": -0.029,
+    "second one day later": -0.035
+   }
+  }
+ }
+}

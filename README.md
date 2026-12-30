@@ -1,11 +1,12 @@
 # Quant research agents
 
-AI agents that look for patterns in market prices, and check honestly whether those patterns are real. Work in progress: more parts will be added.
+AI agents that look for patterns in market prices, and check honestly whether those patterns are real. Work in progress.
 
 | Folder | What it is |
 |---|---|
 | [`part2/problem1`](part2/problem1) | A broken AI research agent, reviewed, rebuilt and tested |
 | [`part2/problem2`](part2/problem2) | An AI detective that decides whether a trading report can be trusted |
+| [`part3`](part3) | An AI researcher that finds its own data, tests its own ideas and attacks its own results |
 
 ## Part 2, Problem 1 in short
 
@@ -86,3 +87,32 @@ All six misses are the same story. The detective says "not trustworthy" where we
 ```bash
 cd part2/problem2 && ../../.venv/bin/python -m unittest tests.test_investigator    # no AI, no key, no cost
 ```
+
+## Part 3 in short
+
+**The task.** Build an AI researcher that finds real market data by itself, comes up with ideas, writes the tools it is missing and finds out honestly whether each idea is real. It is not a trading bot.
+
+**How it works.** The AI decides what to study, where to get the data and which idea to test. Code decides what may not be argued about: which days stay hidden, the numbers, the limits and the verdict. Every result is attacked by eight fixed checks and a second AI, which can only make the verdict stricter.
+
+### Results
+
+**Real studies.** The AI picked data from Kaggle and Binance for six markets, and tested ten ideas in two studies, for 9 cents in total:
+
+| Verdict | Ideas |
+|---|---|
+| Supported | **1** |
+| Inconclusive | 1 |
+| Rejected | 8 |
+
+The one that survived: in the Nifty 50, calm days follow calm times and wild days follow wild times. The model was 1.3% better than a simple guess on unseen days, and 2.0% on the locked final days. The effect is small and well known, and it tells how big tomorrow's move may be, not in which direction. All numbers can be repeated without an AI.
+
+**Is it fooled?** On 12 made-up markets where we knew the truth, it never supported anything false. It found the real pattern in 3 of 8, so it is careful and misses weak effects.
+
+**More detail:** [design, results and known limits](part3/README.md), [study 1](part3/runs/2026-12-29_19-47-18/REPORT.md), [study 2](part3/runs/2026-12-29_20-18-48/REPORT.md), [data report](part3/DATA_REPORT.md).
+
+```bash
+.venv/bin/pip install -r part3/requirements.txt
+sh part3/run_tests.sh    # no AI, no key, no cost
+```
+
+It also runs in Docker; the steps are in its README.

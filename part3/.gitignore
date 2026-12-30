@@ -1,0 +1,6 @@
+# Downloaded prices stay on this computer. manifest.json lets anyone fetch and verify the same files.
+data/raw/
+data/clean/
+data/replay/
+# The notebook stays here; every run's records are in runs/<time>/records.json.
+runs/memory.sqlite

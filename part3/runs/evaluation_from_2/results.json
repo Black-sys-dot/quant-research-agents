@@ -1,0 +1,265 @@
+[
+ {
+  "market": "nothing",
+  "seed": 2,
+  "right": true,
+  "stopped": "the researcher finished: The goal question is answered with two fair, pre-registered out-of-sample tests plus 1800 days of measurements: directional predictability (50-day distance) was rejected at -1.77% vs the simple guess with shuffled clues doing as well, and volatility persistence (20-day average move size) was rejected at -0.00% with the slope flipping sign; meanwhile all raw autocorrelations (move: -0.012/-0.008/-0.026, size: -0.005 to -0.049) sit at or below the 0.047 chance level. The only links nominally above chance are two single correlations from a scan of ~10, pointing opposite to standard behaviour - consistent with scan noise. More experiments would only be fishing among those residuals, which the luck limits now forbid; today's prices tell nothing about tomorrow in this market.",
+  "spent": {
+   "ai_calls": 9,
+   "tokens": 50105,
+   "tool_calls": 7,
+   "cost_dollars": 0.0109,
+   "seconds": 105
+  },
+  "ideas": [
+   {
+    "title": "Distance from the 50-day average predicts tomorrow's direction",
+    "clues": [
+     "distance_from_average"
+    ],
+    "target": "next_move",
+    "model": "linear_regression",
+    "verdict": "rejected",
+    "reason": "own rejection rule: -1.77% better than the simple guess on unseen days; at least 2.00% was required before the test; clues on the wrong days: 100% of 60 versions with the clues on wrong days did as well"
+   },
+   {
+    "title": "High recent volatility persists into tomorrow",
+    "clues": [
+     "average_move_size"
+    ],
+    "target": "next_size",
+    "model": "linear_regression",
+    "verdict": "rejected",
+    "reason": "own rejection rule: -0.00% better than the simple guess on unseen days; at least 2.00% was required before the test; clues on the wrong days: 45% of 60 versions with the clues on wrong days did as well"
+   }
+  ]
+ },
+ {
+  "market": "momentum",
+  "seed": 2,
+  "right": true,
+  "stopped": "the researcher finished: The goal is answered: today's move does predict tomorrow's move in this market. The linear idea (last_move alone) passed the final held-out test at +8.24% better than the simple guess with luck chance 0.15% (limit 5%), no overfit gap (+8.23% training vs +8.42% unseen), 0 of 60 wrong-day shuffles matching, and both time halves positive (+3.71% and +12.61%), though the effect's size varies by regime. The learned rule -0.000562 + 0.2869 x last_move matches the measured 0.284 one-day autocorrelation. The streak-length refinement was fairly rejected (streak_length adds nothing: +9.03% without vs +9.03% with), and all other measured clues (size autocorrelation 0.047, move-vs-size -0.009, volume 0.014, range 0.033, weekday spread) are at or below the 0.047 chance level, so they offer no leads worth the remaining budget. With no experiments left and no required items outstanding, further research would mostly re-test noise.",
+  "spent": {
+   "ai_calls": 11,
+   "tokens": 62014,
+   "tool_calls": 8,
+   "cost_dollars": 0.0142,
+   "seconds": 251
+  },
+  "ideas": [
+   {
+    "title": "Streak length strengthens next-day continuation",
+    "clues": [
+     "last_move",
+     "streak_length"
+    ],
+    "target": "next_move",
+    "model": "decision_tree",
+    "verdict": "rejected",
+    "reason": "the checker AI: The claim's named ingredient, streak_length, contributes nothing: on unseen days the model without it scores +9.04% versus +9.03% with it, streak_length by itself scores -0.41% (worse than the simple guess), and in the learned tree streak_length is used only once, where a longer streak lowers the predicted next move (0.0015 -> -0.0001) - the opposite of 'strengthens continuation'."
+   },
+   {
+    "title": "Today's move linearly predicts tomorrow's move",
+    "clues": [
+     "last_move"
+    ],
+    "target": "next_move",
+    "model": "linear_regression",
+    "verdict": "supported",
+    "reason": "final test, opened for the first time for this idea: +8.24% better, luck chance 0.15%, limit 5.00%"
+   }
+  ]
+ },
+ {
+  "market": "calm and wild times",
+  "seed": 2,
+  "right": false,
+  "stopped": "the researcher finished: The study is complete: all 4 pre-registered ideas were tested and no experiments or compute remain. The answer to the goal is a strong negative. (1) Direction: yesterday's move does not point to tomorrow's \u2014 idea3 was fairly rejected, -0.01% vs the simple guess on unseen days, luck chance 70%, and 45% of shuffled-clue versions did as well. (2) Size: the only surviving candidate is volatility persistence via the 20-day average size (idea2, frozen rule 0.002656 + 0.6445 x average_move_size), which scored +1.52% on unseen days but with a 9.4% luck chance against the strict 1.25% multi-idea limit, so it must be reported as NOT established; a retest of the same configuration was correctly blocked by the no-repeat rule. (3) The one new measured clue above chance, today's intraday range, was tested (idea4) and decisively rejected: it worsens prediction by -5.90% on unseen days because a single day's range is a noisy mean-reverting volatility estimate that adds only noise to the persistent 20-day signal. Net conclusion: today's prices tell essentially nothing about tomorrow's direction, and the near-tautological size-persistence edge is small and unproven at the required standard. Further experiments would only re-test rejected configurations or shrink the luck bar further, teaching little.",
+  "spent": {
+   "ai_calls": 18,
+   "tokens": 123482,
+   "tool_calls": 14,
+   "cost_dollars": 0.0151,
+   "seconds": 254
+  },
+  "ideas": [
+   {
+    "title": "Size clustering: a big day today means a big day tomorrow",
+    "clues": [
+     "average_move_size",
+     "last_move"
+    ],
+    "target": "next_size",
+    "model": "linear_regression",
+    "verdict": "inconclusive",
+    "reason": "luck: luck chance 18.14%, limit 1.25% because 4 ideas count; overfitting: +2.39% on the days it learned from, +1.16% on unseen days; useless clues: test again without last_move, it adds nothing (without average_move_size: -6.44%, without last_move: +1.52%)"
+   },
+   {
+    "title": "Volatility regimes persist: the 20-day average size predicts tomorrow's size, and a single day's move adds nothing",
+    "clues": [
+     "average_move_size"
+    ],
+    "target": "next_size",
+    "model": "linear_regression",
+    "verdict": "inconclusive",
+    "reason": "luck: luck chance 9.40%, limit 1.25% because 4 ideas count"
+   },
+   {
+    "title": "Direction carries over: yesterday's move points the same way tomorrow",
+    "clues": [
+     "last_move"
+    ],
+    "target": "next_move",
+    "model": "linear_regression",
+    "verdict": "rejected",
+    "reason": "own rejection rule: -0.01% better than the simple guess on unseen days; at least 1.00% was required before the test; clues on the wrong days: 45% of 60 versions with the clues on wrong days did as well"
+   },
+   {
+    "title": "Range adds information: today's intraday swing helps predict tomorrow's move size beyond the 20-day average",
+    "clues": [
+     "range_ratio"
+    ],
+    "target": "next_size",
+    "model": "linear_regression",
+    "verdict": "rejected",
+    "reason": "own rejection rule: -5.90% better than the simple guess on unseen days; at least 1.00% was required before the test; clues on the wrong days: 58% of 60 versions with the clues on wrong days did as well"
+   }
+  ]
+ },
+ {
+  "market": "nothing",
+  "seed": 3,
+  "right": true,
+  "stopped": "the researcher finished: Four fairly-run, pre-registered tests covered the distinct mechanisms by which today's prices could tell about tomorrow, and all were rejected on held-out days with strict rules: (1) linear mean reversion from the 50-day average, (2) threshold reversion on extreme stretches, (3) 20-day activity predicting next-day move size, (4) weekday calendar effects on move size. In every case the out-of-sample score was worse than the simple guess (-0.12%, -1.99%, +0.06%, -0.84%) and the wrong-day alignment check showed shuffled clues did as well, so the alignments carry no information. The three measured correlations (1-day +0.027, 5-day +0.019, size-60-day +0.033) are all below the 0.047 chance level and behave like noise. Only variations of these rejected ideas would remain, which would make the luck limit stricter and teach little. Conclusion: in this market, today's price, stretch, activity level, and weekday do not usefully predict tomorrow's move or its size.",
+  "spent": {
+   "ai_calls": 16,
+   "tokens": 86449,
+   "tool_calls": 12,
+   "cost_dollars": 0.0129,
+   "seconds": 125
+  },
+  "ideas": [
+   {
+    "title": "Stretched prices snap back to their 50-day average",
+    "clues": [
+     "distance_from_average"
+    ],
+    "target": "next_move",
+    "model": "linear_regression",
+    "verdict": "rejected",
+    "reason": "own rejection rule: -0.12% better than the simple guess on unseen days; at least 1.00% was required before the test; clues on the wrong days: 83% of 60 versions with the clues on wrong days did as well"
+   },
+   {
+    "title": "Busy stretches stay busy (or go quiet): 20-day activity predicts tomorrow's move size",
+    "clues": [
+     "average_move_size"
+    ],
+    "target": "next_size",
+    "model": "linear_regression",
+    "verdict": "rejected",
+    "reason": "own rejection rule: +0.06% better than the simple guess on unseen days; at least 1.00% was required before the test; clues on the wrong days: 12% of 60 versions with the clues on wrong days did as well"
+   },
+   {
+    "title": "The weekly calendar: move sizes differ by weekday",
+    "clues": [
+     "weekday_number"
+    ],
+    "target": "next_size",
+    "model": "decision_tree",
+    "verdict": "rejected",
+    "reason": "own rejection rule: -0.84% better than the simple guess on unseen days; at least 1.00% was required before the test; clues on the wrong days: 75% of 60 versions with the clues on wrong days did as well"
+   },
+   {
+    "title": "Only extreme stretches snap back: threshold reversion from the 50-day average",
+    "clues": [
+     "distance_from_average"
+    ],
+    "target": "next_move",
+    "model": "decision_tree",
+    "verdict": "rejected",
+    "reason": "own rejection rule: -1.99% better than the simple guess on unseen days; at least 1.00% was required before the test; clues on the wrong days: 93% of 60 versions with the clues on wrong days did as well"
+   }
+  ]
+ },
+ {
+  "market": "momentum",
+  "seed": 3,
+  "right": true,
+  "stopped": "the researcher finished: The goal is answered. (1) Direction: one-day momentum is real \u2014 tomorrow's move \u2248 0.0004 + 0.328 \u00d7 today's move; it beat the naive guess by +10.2% on unseen days (luck chance 0.05%, limit 1.25%), passed the placebo check (0% of 60 shuffled versions did as well), and was stable across both halves (+11.9% / +8.6%). (2) Magnitude: volatility clustering was rejected \u2014 the 20-day average size predicted nothing out of sample (-0.10% vs the naive guess, luck 91%, and 80% of placebo versions did equally well), so the size of tomorrow's move is not usefully forecastable here. The only remaining doubts from the checker \u2014 testing on truly future data or on other markets \u2014 cannot be resolved: the dataset covers only this one market ending 2018-03-19, and the entire post-training span (599 unseen days) was already consumed by idea1's final test, so no untouched days or markets remain. The other above-chance links (next-day size from yesterday's size 0.078, from today's range 0.091) are mathematically too weak (R\u00b2 \u2248 0.6\u20130.8%, \u22480.4% error reduction) to clear a fair rejection bar, as idea2 just demonstrated empirically, and each new idea tightens the shared luck limit. Further experiments would re-cut the already-supported momentum effect or chase sub-chance links (weekday patternless, volume ~0), teaching little per experiment.",
+  "spent": {
+   "ai_calls": 11,
+   "tokens": 62625,
+   "tool_calls": 9,
+   "cost_dollars": 0.0106,
+   "seconds": 125
+  },
+  "ideas": [
+   {
+    "title": "One-day momentum: today's move carries into tomorrow",
+    "clues": [
+     "last_move"
+    ],
+    "target": "next_move",
+    "model": "linear_regression",
+    "verdict": "supported",
+    "reason": "final test, opened for the first time for this idea: +8.66% better, luck chance 0.20%, limit 5.00%"
+   },
+   {
+    "title": "Volatility clustering: busy days are followed by busy days",
+    "clues": [
+     "average_move_size"
+    ],
+    "target": "next_size",
+    "model": "linear_regression",
+    "verdict": "rejected",
+    "reason": "own rejection rule: -0.10% better than the simple guess on unseen days; at least 0.50% was required before the test; clues on the wrong days: 80% of 60 versions with the clues on wrong days did as well"
+   }
+  ]
+ },
+ {
+  "market": "calm and wild times",
+  "seed": 3,
+  "right": false,
+  "stopped": "the researcher finished: All three families of today-about-tomorrow links were pre-registered and fairly tested: size persistence is real but small (+3.77% on unseen days, below its 5% bar; not luck, stable across halves), while direction after extreme moves and mean reversion from the 50-day level are pure noise (shuffled-day controls matched 82% and 68% of the time, out-of-sample results negative). Every untested measured link \u2014 volume, volume change, weekday \u2014 lies below the chance level 0.047, so new tests there would be fishing with a stricter luck limit (4 ideas now count), and re-testing rejected families with tweaks is forbidden. No fresh data or second source exists for this market, so the checkers' suggestions for more validation days cannot be followed. More experiments would teach little: the answer to the goal is that today's prices tell essentially nothing reliable about tomorrow beyond a weak, sub-threshold persistence in move size.",
+  "spent": {
+   "ai_calls": 11,
+   "tokens": 55529,
+   "tool_calls": 9,
+   "cost_dollars": 0.0088,
+   "seconds": 72
+  },
+  "ideas": [
+   {
+    "title": "Volatility clustering: quiet or loud days stay that way",
+    "clues": [
+     "average_move_size"
+    ],
+    "target": "next_size",
+    "model": "linear_regression",
+    "verdict": "rejected",
+    "reason": "own rejection rule: +3.77% better than the simple guess on unseen days; at least 5.00% was required before the test"
+   },
+   {
+    "title": "Direction follows big moves only: extreme days cluster",
+    "clues": [
+     "average_move_size",
+     "last_move"
+    ],
+    "target": "next_move",
+    "model": "decision_tree",
+    "verdict": "rejected",
+    "reason": "own rejection rule: -1.73% better than the simple guess on unseen days; at least 1.00% was required before the test; clues on the wrong days: 82% of 60 versions with the clues on wrong days did as well"
+   },
+   {
+    "title": "Stretched prices pull back: mean reversion from the 50-day level",
+    "clues": [
+     "distance_from_average"
+    ],
+    "target": "next_move",
+    "model": "linear_regression",
+    "verdict": "rejected",
+    "reason": "own rejection rule: -0.07% better than the simple guess on unseen days; at least 1.00% was required before the test; clues on the wrong days: 68% of 60 versions with the clues on wrong days did as well"
+   }
+  ]
+ }
+]
