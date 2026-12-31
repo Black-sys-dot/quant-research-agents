@@ -146,3 +146,7 @@ The one that survived: in the Nifty 50, calm days follow calm times and wild day
 **Is it fooled?** On 12 made-up markets where we knew the truth, it never supported anything false. It found the real pattern in 3 of 8, so it is careful and misses weak effects.
 
 **More detail:** [design, results and known limits](part3/README.md), [study 1](part3/runs/2026-12-29_19-47-18/REPORT.md), [study 2](part3/runs/2026-12-29_20-18-48/REPORT.md), [data report](part3/DATA_REPORT.md).
+
+## AI usage
+
+I used Claude Code in Parts 2 and 3 for most of the code, tests and documentation, and for help with the design. I chose the direction, made decisions along the way and ran the agents myself. The work was checked with automated tests, made-up markets where the right answer was known, and by recalculating the Part 3 results. The agents themselves use GLM Flash through OpenRouter.
