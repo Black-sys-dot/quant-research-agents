@@ -149,4 +149,4 @@ The one that survived: in the Nifty 50, calm days follow calm times and wild day
 
 ## AI usage
 
-I used Claude Code in Parts 2 and 3 for most of the code, tests and documentation, and for help with the design. I chose the direction, made decisions along the way and ran the agents myself. The work was checked with automated tests, made-up markets where the right answer was known, and by recalculating the Part 3 results. The agents themselves use GLM Flash through OpenRouter.
+I used Claude Code in Parts 2 and 3 for most of the code, tests and documentation, and for help with the design. I chose the direction, made decisions along the way and ran the agents myself. Part 2 uses made-up market data, where the right answer is known. The Part 3 studies use real market data from Kaggle and Binance; made-up markets were used there only to test whether the agent can be fooled. The work was checked with automated tests, these made-up markets, and by recalculating the Part 3 results. The agents themselves use GLM Flash through OpenRouter.
