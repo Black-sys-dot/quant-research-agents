@@ -1,0 +1,573 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R 13 0 R] /Count 5 >>
+endobj
+4 0 obj
+<< /Length 6649 >>
+stream
+0.800 0.840 0.880 RG
+0.50 w 54.00 38.00 m 541.28 38.00 l S
+0.390 0.450 0.520 rg
+BT /F1 8.00 Tf 54.00 25.00 Td (GrainDigits AI Automation Intern Assignment - Part 1) Tj ET
+BT /F1 8.00 Tf 500.36 25.00 Td (Page 1 of 5) Tj ET
+0.060 0.460 0.430 rg
+0.00 831.89 595.28 10.00 re f
+0.060 0.460 0.430 rg
+BT /F2 8.50 Tf 54.00 777.89 Td (GRAINDIGITS  /  AI AUTOMATION INTERN ASSIGNMENT) Tj ET
+0.060 0.160 0.220 rg
+BT /F2 20.00 Tf 54.00 755.89 Td (Part 1: Concepts and Analytical Thinking) Tj ET
+0.390 0.450 0.520 rg
+BT /F1 10.00 Tf 54.00 737.89 Td (Written Answers to Questions Q1\226Q25   \225   25 Marks) Tj ET
+0.060 0.460 0.430 RG
+1.00 w 54.00 723.89 m 541.28 723.89 l S
+0.060 0.460 0.430 rg
+BT /F2 12.50 Tf 54.00 699.89 Td (Section A  \227  Agentic AI and Modern AI Engineering) Tj ET
+0.060 0.460 0.430 RG
+0.80 w 54.00 693.89 m 541.28 693.89 l S
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 677.89 Td (Q1. What fundamentally differentiates an AI agent from an LLM-powered application and a traditional) Tj ET
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 664.69 Td (automation workflow? Describe a situation where an agentic architecture would be unnecessary.) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 647.99 Td (Traditional automation follows fixed rules \(if A happens, do B\). An LLM-powered app puts a language model inside a) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 634.99 Td (fixed pipeline, such as summarizing every incoming PDF in the same way. An AI agent is different because it decides) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 621.99 Td (its own next step in a loop based on what it observes, until the goal is met or its budget runs out. For example, in our) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 608.99 Td (Part 3 system, the agent chooses which data source to inspect, whether to build a missing tool, and which hypothesis) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 595.99 Td (to test next. An agent is unnecessary whenever the steps are already known and deterministic\227like downloading a) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 582.99 Td (daily CSV, checking for missing dates, and calculating a Sharpe ratio. Using an agent there only adds cost, latency,) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 569.99 Td (and unpredictability without any real benefit.) Tj ET
+0.800 0.840 0.880 RG
+0.40 w 54.00 550.99 m 541.28 550.99 l S
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 537.99 Td (Q2. Suppose an AI agent has access to 100 analytical tools. How would you design a mechanism) Tj ET
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 524.79 Td (that enables it to select the appropriate tool without providing every tool definition in every LLM) Tj ET
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 511.59 Td (request?) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 494.89 Td (I would use two-stage retrieval instead of stuffing all 100 schemas into every prompt. Keep a lightweight index) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 481.89 Td (containing only each tool\222s name, domain category, and a one-line description \(plus embeddings if needed\). On each) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 468.89 Td (task, the agent searches this index using keyword or semantic matching, and only the top 5 to 10 relevant tool) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 455.89 Td (definitions are loaded into the prompt. Grouping tools into clear categories \(data loading, statistics, validation\) makes) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 442.89 Td (selection even cleaner. This saves tokens, avoids context clutter, and reduces the chance of the model picking the) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 429.89 Td (wrong tool.) Tj ET
+0.800 0.840 0.880 RG
+0.40 w 54.00 410.89 m 541.28 410.89 l S
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 397.89 Td (Q3. Explain the differences between MCP, A2A and traditional REST APIs. How would you use) Tj ET
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 384.69 Td (these technologies within an autonomous quantitative research system?) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 367.99 Td (REST APIs are how software fetches resources or data from external services, such as downloading historical prices) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 354.99 Td (from Binance or Kaggle. MCP \(Model Context Protocol\) standardizes how an AI agent discovers and calls tools) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 341.99 Td (safely\227for instance, in our Part 3 project, the MCP server runs in a separate process so it never sees the OpenRouter) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 328.99 Td (API key. A2A \(Agent-to-Agent\) is for communication and task delegation between independent agents. In an) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 315.99 Td (autonomous research system, I would use REST APIs for external data ingestion, MCP to expose internal analytical) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 302.99 Td (and validation tools to each agent, and A2A when a Researcher agent hands off a finished claim to an independent) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 289.99 Td (Verifier agent.) Tj ET
+0.800 0.840 0.880 RG
+0.40 w 54.00 270.99 m 541.28 270.99 l S
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 257.99 Td (Q4. An autonomous agent runs continuously for 30 days. How would you design its memory) Tj ET
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 244.79 Td (architecture to prevent context overflow, outdated information, contradictory memories and) Tj ET
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 231.59 Td (unnecessary token consumption?) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 214.89 Td (I would split memory into three layers instead of feeding the whole history into every prompt. First, keep only a small) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 201.89 Td (rolling window of the last few steps in the active context. Second, store all permanent facts\227hypotheses, verdicts,) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 188.89 Td (metrics, dataset hashes, and failed runs\227in a structured database like SQLite \(as in Part 2 and Part 3\). Third, retrieve) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 175.89 Td (only the top few relevant past notes per task. To prevent outdated or contradictory memories, every record should) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 162.89 Td (carry a timestamp, a dataset checksum, and a status flag so superseded findings are marked rather than silently) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 149.89 Td (overwritten.) Tj ET
+0.800 0.840 0.880 RG
+0.40 w 54.00 130.89 m 541.28 130.89 l S
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 6945 >>
+stream
+0.390 0.450 0.520 rg
+BT /F1 8.00 Tf 54.00 807.89 Td (Part 1  |  Concepts and Analytical Thinking) Tj ET
+0.800 0.840 0.880 RG
+0.50 w 54.00 801.89 m 541.28 801.89 l S
+0.800 0.840 0.880 RG
+0.50 w 54.00 38.00 m 541.28 38.00 l S
+0.390 0.450 0.520 rg
+BT /F1 8.00 Tf 54.00 25.00 Td (GrainDigits AI Automation Intern Assignment - Part 1) Tj ET
+BT /F1 8.00 Tf 500.36 25.00 Td (Page 2 of 5) Tj ET
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 783.89 Td (Q5. Two AI agents analyse the same financial dataset and arrive at contradictory conclusions. How) Tj ET
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 770.69 Td (would you design a system to resolve this disagreement without simply asking another LLM which) Tj ET
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 757.49 Td (answer is correct?) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 740.79 Td (Do not settle disagreements by voting with a third LLM\227settle them with reproducible evidence. Require both agents) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 727.79 Td (to submit their exact code, inputs, assumptions, and outputs. Then re-run both inside a clean sandbox using) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 714.79 Td (deterministic math, check for common errors \(look-ahead bias, missing trading costs, NaN handling, or multiple) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 701.79 Td (testing\), and test both claims on the same locked out-of-sample split. If one violates a validation rule, reject it. If both) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 688.79 Td (are valid and the evidence genuinely conflicts or lacks statistical power, return an inconclusive verdict instead of) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 675.79 Td (forcing a winner.) Tj ET
+0.800 0.840 0.880 RG
+0.40 w 54.00 656.79 m 541.28 656.79 l S
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 643.79 Td (Q6. How would you design an AI agent capable of recognising that it lacks a required analytical) Tj ET
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 630.59 Td (capability, developing a new tool and safely integrating that tool into its existing environment?) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 613.89 Td (During planning, the agent checks its available tool index; if no existing tool measures what a hypothesis needs, it) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 600.89 Td (writes a short description and a candidate Python function. Before that tool can be registered, it must pass a strict) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 587.89 Td (gate: \(1\) an AST check allowing only math libraries and blocking file, network, or shell access; \(2\) execution inside a) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 574.89 Td (locked sandbox \(like bubblewrap\) with CPU and memory limits, fed prices one day at a time so it cannot peek into the) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 561.89 Td (future; \(3\) a duplicate check against existing tools; and \(4\) an independent correctness check\227either known-answer) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 548.89 Td (tests or a second AI writing the same tool from the description alone and matching its outputs.) Tj ET
+0.800 0.840 0.880 RG
+0.40 w 54.00 529.89 m 541.28 529.89 l S
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 516.89 Td (Q7. Explain how you would design an agent that operates with a fixed computational and token) Tj ET
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 503.69 Td (budget. How should it decide whether another experiment is worth performing?) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 486.99 Td (Track hard remaining limits for LLM calls, tokens, execution time, tool calls, and dollar cost, and stop gracefully when) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 473.99 Td (any limit hits zero. Always prioritize queued ideas by expected information gain per unit cost: favor cheap, clearly) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 460.99 Td (testable, and genuinely different hypotheses over tiny parameter tweaks of ideas that already failed. Also account for) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 447.99 Td (diminishing returns\227in statistical testing, every extra experiment makes the multiple-testing luck bar stricter. If no) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 434.99 Td (remaining idea has a realistic chance of clearing that bar, stopping early is the right decision.) Tj ET
+0.800 0.840 0.880 RG
+0.40 w 54.00 415.99 m 541.28 415.99 l S
+0.060 0.460 0.430 rg
+BT /F2 12.50 Tf 54.00 394.99 Td (Section B  \227  Quantitative Finance and Statistical Thinking) Tj ET
+0.060 0.460 0.430 RG
+0.80 w 54.00 388.99 m 541.28 388.99 l S
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 372.99 Td (Q8. A trading strategy achieves 90% prediction accuracy but consistently loses money. Another) Tj ET
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 359.79 Td (strategy achieves 40% prediction accuracy but generates profits. Explain how this is possible.) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 343.09 Td (Prediction accuracy ignores payoff size. A strategy that is right 90% of the time can win $1 nine times \(+$9\) and lose) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 330.09 Td ($20 once \(-$20\), ending down $11 overall. Conversely, a 40% trend-following strategy that wins $5 four times \(+$20\)) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 317.09 Td (and loses $1 six times \(-$6\) ends up +$14. Transaction costs and slippage can make this gap even larger if the) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 304.09 Td (high-accuracy strategy trades frequently for tiny gains.) Tj ET
+0.800 0.840 0.880 RG
+0.40 w 54.00 285.09 m 541.28 285.09 l S
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 272.09 Td (Q9. You discover a strong correlation between order flow imbalance and future price movements.) Tj ET
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 258.89 Td (What experiments would you conduct before concluding that the relationship has genuine predictive) Tj ET
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 245.69 Td (value?) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 228.99 Td (First, rule out leakage and timing errors: confirm the imbalance is strictly observable before entry, accounting for) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 215.99 Td (execution latency. Next, test out of sample across separate time periods and instruments, and subtract realistic) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 202.99 Td (spreads, fees, and slippage. Run a placebo or shifted-timestamp test to confirm the specific timing matters rather than) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 189.99 Td (chance. Finally, check whether the signal stays useful after controlling for simple existing factors \(like short-term) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 176.99 Td (momentum or volatility\) and whether it holds up when trade size grows.) Tj ET
+0.800 0.840 0.880 RG
+0.40 w 54.00 157.99 m 541.28 157.99 l S
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 6704 >>
+stream
+0.390 0.450 0.520 rg
+BT /F1 8.00 Tf 54.00 807.89 Td (Part 1  |  Concepts and Analytical Thinking) Tj ET
+0.800 0.840 0.880 RG
+0.50 w 54.00 801.89 m 541.28 801.89 l S
+0.800 0.840 0.880 RG
+0.50 w 54.00 38.00 m 541.28 38.00 l S
+0.390 0.450 0.520 rg
+BT /F1 8.00 Tf 54.00 25.00 Td (GrainDigits AI Automation Intern Assignment - Part 1) Tj ET
+BT /F1 8.00 Tf 500.36 25.00 Td (Page 3 of 5) Tj ET
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 783.89 Td (Q10. Suppose you generate 10,000 mathematical features from financial market data and discover) Tj ET
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 770.69 Td (that 50 are statistically significant. How would you determine whether these features represent) Tj ET
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 757.49 Td (genuine relationships or random discoveries?) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 740.79 Td (Random noise easily produces 50 \223significant\224 hits out of 10,000 tries\227at p < 0.05 you would expect 500 false) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 727.79 Td (positives by pure luck, and even at p < 0.005 you expect 50. To separate real relationships from luck, apply) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 714.79 Td (multiple-testing corrections \(such as Bonferroni or Benjamini-Hochberg FDR\), evaluate candidates on a completely) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 701.79 Td (locked holdout period never used during search, check whether the effect keeps the same sign across time halves,) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 688.79 Td (and check whether the 50 features are just redundant variations of one underlying signal.) Tj ET
+0.800 0.840 0.880 RG
+0.40 w 54.00 669.79 m 541.28 669.79 l S
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 656.79 Td (Q11. Financial market data is non-stationary. How does this affect traditional machine learning) Tj ET
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 643.59 Td (models? How would you design an autonomous system capable of identifying when a previously) Tj ET
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 630.39 Td (successful model is no longer reliable?) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 613.69 Td (Traditional ML models assume the future looks like the past. Because markets change regimes \(calm periods turning) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 600.69 Td (into high-volatility crashes, shifting correlations\), learned patterns can quietly stop working. To detect decay) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 587.69 Td (autonomously, track rolling out-of-sample error or Sharpe ratio against a baseline, monitor input distribution shifts) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 574.69 Td (\(e.g., comparing recent spreads and volatility to training values\), check whether the first and second halves of recent) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 561.69 Td (windows agree, and automatically pause the model or flag results as inconclusive when performance crosses pre-set) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 548.69 Td (thresholds.) Tj ET
+0.800 0.840 0.880 RG
+0.40 w 54.00 529.69 m 541.28 529.69 l S
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 516.69 Td (Q12. An advanced neural network achieves better training performance than a simple linear) Tj ET
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 503.49 Td (regression model but worse performance on unseen market data. Explain the possible reasons and) Tj ET
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 490.29 Td (how you would investigate them.) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 473.59 Td (The most likely cause is overfitting: financial data has very low signal-to-noise ratio, so a high-capacity neural network) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 460.59 Td (easily memorizes random noise and outliers that never repeat. To investigate, compare training vs validation curves,) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 447.59 Td (check sensitivity to random seeds and hyperparameters, verify there is no data leakage, and inspect feature) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 434.59 Td (redundancy. Then simplify the model, add stronger regularization, use walk-forward time splits, and only keep the) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 421.59 Td (complex model if it consistently beats the simpler linear baseline out of sample.) Tj ET
+0.800 0.840 0.880 RG
+0.40 w 54.00 402.59 m 541.28 402.59 l S
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 389.59 Td (Q13. You have two financial datasets with identical mean, variance and return distributions. Can their) Tj ET
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 376.39 Td (underlying market behaviour still be fundamentally different? Explain how you would distinguish) Tj ET
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 363.19 Td (them.) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 346.49 Td (Yes. Mean, variance, and the overall return distribution completely ignore time order. One dataset could be randomly) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 333.49 Td (shuffled independent days, while the other has strong momentum \(streaks of up days\), reversal, or volatility clustering) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 320.49 Td (\(calm months followed by sudden crashes\). You can distinguish them using time-ordered diagnostics: lag) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 307.49 Td (autocorrelations of returns, autocorrelation of absolute or squared returns, runs tests, drawdown distributions, and) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 294.49 Td (comparing statistics across different time blocks.) Tj ET
+0.800 0.840 0.880 RG
+0.40 w 54.00 275.49 m 541.28 275.49 l S
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 262.49 Td (Q14. If a financial model consistently produces profitable historical results, what evidence would) Tj ET
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 249.29 Td (convince you that the model should nevertheless be rejected?) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 232.59 Td (I would reject it if it has look-ahead bias or data leakage, ignores trading costs and slippage, only looks good after) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 219.59 Td (trying thousands of versions until one got lucky \(failing a luck test or Deflated Sharpe check\), depends on a few outlier) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 206.59 Td (days for all its profit, fails to beat simple Buy & Hold on the same dates, flips sign between time halves, or relies on) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 193.59 Td (trades that cannot be executed realistically due to low liquidity.) Tj ET
+0.800 0.840 0.880 RG
+0.40 w 54.00 174.59 m 541.28 174.59 l S
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 6889 >>
+stream
+0.390 0.450 0.520 rg
+BT /F1 8.00 Tf 54.00 807.89 Td (Part 1  |  Concepts and Analytical Thinking) Tj ET
+0.800 0.840 0.880 RG
+0.50 w 54.00 801.89 m 541.28 801.89 l S
+0.800 0.840 0.880 RG
+0.50 w 54.00 38.00 m 541.28 38.00 l S
+0.390 0.450 0.520 rg
+BT /F1 8.00 Tf 54.00 25.00 Td (GrainDigits AI Automation Intern Assignment - Part 1) Tj ET
+BT /F1 8.00 Tf 500.36 25.00 Td (Page 4 of 5) Tj ET
+0.060 0.460 0.430 rg
+BT /F2 12.50 Tf 54.00 775.89 Td (Section C  \227  Independent Engineering Judgement) Tj ET
+0.060 0.460 0.430 RG
+0.80 w 54.00 769.89 m 541.28 769.89 l S
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 753.89 Td (Q15. You are given an unfamiliar financial dataset without column names or documentation. How) Tj ET
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 740.69 Td (would you design an AI system that attempts to understand the dataset\222s mathematical structure and) Tj ET
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 727.49 Td (possible meaning?) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 710.79 Td (Start with deterministic Python checks before guessing labels: count rows, check data types, missing values,) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 697.79 Td (duplicates, and monotonicity \(to spot likely timestamps\). Check sign and integer rules \(positive floats for prices,) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 684.79 Td (non-negative numbers for volume\), inequalities between columns \(e.g., one column always greater than or equal to) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 671.79 Td (another suggests high vs low\), and time-series correlations. Crucially, make the system store observed mathematical) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 658.79 Td (facts separately from its assumed column meanings, and verify guesses against external sources where possible.) Tj ET
+0.800 0.840 0.880 RG
+0.40 w 54.00 639.79 m 541.28 639.79 l S
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 626.79 Td (Q16. An AI agent successfully completes 95% of its research tasks but occasionally produces) Tj ET
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 613.59 Td (confidently incorrect financial calculations. Another agent completes only 75% of tasks but never) Tj ET
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 600.39 Td (produces an incorrect verified result in the evaluation set. Which system would you prefer and how) Tj ET
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 587.19 Td (would you improve it?) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 570.49 Td (In finance, I would strongly prefer the 75% reliable agent. One confident fabricated calculation can destroy trust and) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 557.49 Td (cause real losses, whereas an honest \223inconclusive\224 only costs a missed research lead. To improve its completion) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 544.49 Td (rate without sacrificing accuracy, move all arithmetic out of the LLM into validated Python tools, add an independent) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 531.49 Td (second calculation to catch silent bugs, allow safe retries for transient API failures, and log every failure clearly so) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 518.49 Td (debugging is straightforward.) Tj ET
+0.800 0.840 0.880 RG
+0.40 w 54.00 499.49 m 541.28 499.49 l S
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 486.49 Td (Q17. If an AI agent generates a new mathematical indicator that appears profitable, how would you) Tj ET
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 473.29 Td (determine whether the formula is genuinely useful, unnecessarily complex or mathematically) Tj ET
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 460.09 Td (redundant?) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 443.39 Td (Run three checks in order. First, check redundancy by measuring its correlation with simpler existing indicators and) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 430.39 Td (running a leave-one-out test \(does performance actually drop when you remove it?\). Second, check complexity by) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 417.39 Td (testing simplified versions with fewer terms or parameters. Third, check real usefulness: it must add statistically) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 404.39 Td (meaningful out-of-sample improvement after transaction costs and multiple-testing limits, and hold up across separate) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 391.39 Td (time windows or markets.) Tj ET
+0.800 0.840 0.880 RG
+0.40 w 54.00 372.39 m 541.28 372.39 l S
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 359.39 Td (Q18. Design a conceptual architecture for an autonomous research agent that improves its research) Tj ET
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 346.19 Td (methodology over time without modifying its underlying LLM weights.) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 329.49 Td (Maintain a persistent research notebook \(SQLite\) recording every hypothesis, dataset hash, chosen method, failure) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 316.49 Td (reason, and verifier verdict. Before each new study, retrieve relevant past lessons so the agent avoids repeated dead) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 303.49 Td (ends and builds on working patterns. Keep a growing library of validated analytical tools that can be reused across) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 290.49 Td (studies. Finally, turn newly discovered failure modes into permanent deterministic checks in code\227for example, after) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 277.49 Td (our Part 3 agent once quoted an unmeasured number, we added a code rule blocking any unmeasured decimal claim.) Tj ET
+0.800 0.840 0.880 RG
+0.40 w 54.00 258.49 m 541.28 258.49 l S
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 245.49 Td (Q19. If you had access to unlimited computational resources, would you expect to discover a) Tj ET
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 232.29 Td (consistently profitable trading strategy? Explain the limitations of computation, data and financial) Tj ET
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 219.09 Td (predictability.) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 202.39 Td (No. Historical market data is finite, noisy, and non-stationary. Unlimited compute only lets you test infinitely more) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 189.39 Td (guesses on the same limited history, which virtually guarantees discovering fake \223lucky\224 patterns that fit the past) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 176.39 Td (perfectly and break on future data. On top of that, markets are adversarial: genuine edges shrink as other participants) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 163.39 Td (discover them, and trading costs and market impact cap what can be captured.) Tj ET
+0.800 0.840 0.880 RG
+0.40 w 54.00 144.39 m 541.28 144.39 l S
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 6779 >>
+stream
+0.390 0.450 0.520 rg
+BT /F1 8.00 Tf 54.00 807.89 Td (Part 1  |  Concepts and Analytical Thinking) Tj ET
+0.800 0.840 0.880 RG
+0.50 w 54.00 801.89 m 541.28 801.89 l S
+0.800 0.840 0.880 RG
+0.50 w 54.00 38.00 m 541.28 38.00 l S
+0.390 0.450 0.520 rg
+BT /F1 8.00 Tf 54.00 25.00 Td (GrainDigits AI Automation Intern Assignment - Part 1) Tj ET
+BT /F1 8.00 Tf 500.36 25.00 Td (Page 5 of 5) Tj ET
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 783.89 Td (Q20. What is one limitation of current agentic AI systems that you consider particularly important?) Tj ET
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 770.69 Td (Propose your own technical approach to addressing it.) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 753.99 Td (The biggest weakness is confident, unverified self-reporting: an agent can sound completely convincing while) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 740.99 Td (misreading a number, peeking at future data, or declaring random luck \223verified.\224 My approach\227used across Part 2) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 727.99 Td (and Part 3\227is strict separation of proposal and verification. The LLM only proposes ideas and chooses tools;) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 714.99 Td (deterministic Python code enforces time splits, sandboxed day-by-day execution, independent recalculation, and fixed) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 701.99 Td (rejection rules, backed by a separate verifier that can only make verdicts stricter and is always allowed to return) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 688.99 Td (inconclusive.) Tj ET
+0.800 0.840 0.880 RG
+0.40 w 54.00 669.99 m 541.28 669.99 l S
+0.060 0.460 0.430 rg
+BT /F2 12.50 Tf 54.00 648.99 Td (Section D  \227  Financial Data Engineering) Tj ET
+0.060 0.460 0.430 RG
+0.80 w 54.00 642.99 m 541.28 642.99 l S
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 626.99 Td (Q21. Two providers report different closing prices for the same instrument and timestamp. How) Tj ET
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 613.79 Td (would you investigate the discrepancy?) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 597.09 Td (Start by comparing metadata and definitions: timezone, exact session close time \(regular vs settlement\), currency or) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 584.09 Td (stablecoin \(such as USD vs USDT\), split and dividend adjustments, and whether one is spot while the other is a) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 571.09 Td (futures contract \(which has rollovers\). Then inspect overlapping days to see if the difference is a tiny constant offset,) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 558.09 Td (occasional spikes, or a structural drift. Document the cause and never blindly average two conflicting price series) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 545.09 Td (together.) Tj ET
+0.800 0.840 0.880 RG
+0.40 w 54.00 526.09 m 541.28 526.09 l S
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 513.09 Td (Q22. What can and cannot be inferred about order flow from OHLCV alone?) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 496.39 Td (From OHLCV alone you can infer rough trading activity and volatility proxies: intraday price range, gaps, volume) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 483.39 Td (spikes, direction of close vs open, and simple estimates like where the close landed inside the day\222s range. You) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 470.39 Td (cannot infer true order flow\227you cannot see bid-ask spreads, aggressive buy vs sell imbalance, limit order book) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 457.39 Td (depth, cancelled or hidden orders, or who initiated each trade.) Tj ET
+0.800 0.840 0.880 RG
+0.40 w 54.00 438.39 m 541.28 438.39 l S
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 425.39 Td (Q23. How should an agent select between providers with different costs, rate limits, coverage and) Tj ET
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 412.19 Td (quality?) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 395.49 Td (Score providers against what the research question actually needs: required variables and frequency, history length,) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 382.49 Td (licensing terms \(avoiding sites that forbid automated collection\), data reliability \(such as published checksums\), rate) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 369.49 Td (limits, and cost. Whenever possible, pick two distinct providers so overlapping days can be cross-checked, cache) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 356.49 Td (downloads locally to respect rate limits, and explicitly record why rejected providers were skipped.) Tj ET
+0.800 0.840 0.880 RG
+0.40 w 54.00 337.49 m 541.28 337.49 l S
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 324.49 Td (Q24. How would you preserve reproducibility if a provider revises historical records?) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 307.79 Td (Never overwrite raw downloads. Preserve immutable snapshots \(where licensing permits\) along with the acquisition) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 294.79 Td (timestamp, source URL, dataset version, schema, units, and any transformations applied. Record a SHA-256) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 281.79 Td (checksum of the exact raw bytes used for each experiment. When replaying results later \(as in Part 3\222s replay.py\),) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 268.79 Td (verify the checksum matches\227and stop or flag if the upstream data has changed.) Tj ET
+0.800 0.840 0.880 RG
+0.40 w 54.00 249.79 m 541.28 249.79 l S
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 236.79 Td (Q25. When data is insufficient to validate a hypothesis, how should an agent decide whether to) Tj ET
+0.060 0.160 0.220 rg
+BT /F2 9.70 Tf 54.00 223.59 Td (acquire more data, change methodology or terminate research?) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 206.89 Td (First check why it is insufficient. If another clean, licensed provider has the missing history or variable within the) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 193.89 Td (budget, acquire more data. If the required data simply does not exist for your setup \(for example, intraday order book) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 180.89 Td (data when only daily OHLCV is available\), narrow or change the hypothesis and methodology to match what can) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 167.89 Td (actually be tested. Otherwise, terminate the hypothesis cleanly with an inconclusive result\227never fabricate data or) Tj ET
+0.140 0.180 0.230 rg
+BT /F1 9.30 Tf 54.00 154.89 Td (weaken validation rules just to force an answer.) Tj ET
+0.800 0.840 0.880 RG
+0.40 w 54.00 135.89 m 541.28 135.89 l S
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 12 0 R >>
+endobj
+14 0 obj
+<< /Type /Catalog /Pages 3 0 R >>
+endobj
+xref
+0 15
+0000000000 65535 f 
+0000000015 00000 n 
+0000000112 00000 n 
+0000000214 00000 n 
+0000000297 00000 n 
+0000006998 00000 n 
+0000007140 00000 n 
+0000014137 00000 n 
+0000014279 00000 n 
+0000021035 00000 n 
+0000021177 00000 n 
+0000028119 00000 n 
+0000028263 00000 n 
+0000035095 00000 n 
+0000035239 00000 n 
+trailer
+<< /Size 15 /Root 14 0 R >>
+startxref
+35289
+%%EOF

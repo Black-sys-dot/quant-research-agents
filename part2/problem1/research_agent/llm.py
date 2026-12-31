@@ -76,7 +76,8 @@ class OpenRouterLLM:
 
     @classmethod
     def from_env_file(cls, path=ENV_FILE, **options):
-        pairs = [line.split("=", 1) for line in path.read_text().splitlines() if "=" in line and line[0] != "#"]
+        text = path.read_text() if path.exists() else ""
+        pairs = [line.split("=", 1) for line in text.splitlines() if "=" in line and line[0] != "#"]
         env = {name.strip(): value.strip(" '\"") for name, value in pairs}
         if not env.get("OPENROUTER_API_KEY"):
             raise SystemExit(f"Paste your OpenRouter key into {path} first.")

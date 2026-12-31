@@ -8,6 +8,59 @@ AI agents that look for patterns in market prices, and check honestly whether th
 | [`part2/problem2`](part2/problem2) | An AI detective that decides whether a trading report can be trusted |
 | [`part3`](part3) | An AI researcher that finds its own data, tests its own ideas and attacks its own results |
 
+## How to run it
+
+You need **Linux** and **Python 3.13 or newer**. Copy and paste these steps in a terminal.
+
+**1. Install `bubblewrap` and `git`.** Run only the line for your system. `bubblewrap` is the locked box that AI-written code runs in.
+
+```bash
+sudo apt install bubblewrap git python3-venv    # Ubuntu, Debian
+sudo pacman -S bubblewrap git                   # Arch
+sudo dnf install bubblewrap git                 # Fedora
+```
+
+**2. Download the project and install its Python packages.**
+
+```bash
+git clone https://github.com/Black-sys-dot/quant-research-agents.git
+cd quant-research-agents
+python3 -m venv .venv
+.venv/bin/pip install -r part3/requirements.txt
+```
+
+**3. Run the tests.** They are free: no AI, no key. If they pass, everything is installed correctly.
+
+```bash
+sh part2/problem1/run_tests.sh
+(cd part2/problem2 && ../../.venv/bin/python -m unittest tests.test_investigator)
+sh part3/run_tests.sh
+```
+
+**4. Add your AI key.** The agents use [OpenRouter](https://openrouter.ai/keys), which costs a little money. Each agent reads the key from a file called `.env` in its own folder. This makes the three files; it never replaces one you already have:
+
+```bash
+for folder in part2/problem1 part2/problem2 part3; do [ -e $folder/.env ] || cp .env.example $folder/.env; done
+```
+
+Open the `.env` file of the agent you want to run, paste your key after `OPENROUTER_API_KEY=` and save. Git ignores these files, so a normal commit does not upload your key.
+
+**5. Run an agent.** All commands start from the main folder.
+
+| Agent | Command | What you get |
+|---|---|---|
+| Part 2, Problem 1 | `.venv/bin/python part2/problem1/run_real_llm.py pattern` | The rebuilt agent tests ideas on made-up prices that hide a real pattern: about 5 minutes and less than 1 cent |
+| Part 2, Problem 2 | `.venv/bin/python part2/problem2/run_all.py leakage_7` | The detective investigates one story; here the strategy secretly uses future prices |
+| Part 3 | `.venv/bin/python part3/agent.py "What to investigate"` | A real study: about 7 to 16 minutes and 4 to 6 cents. The report is saved in `part3/runs` |
+
+To see Part 3 without a key, repeat a finished study. It downloads the same prices and checks every number:
+
+```bash
+.venv/bin/python part3/replay.py part3/runs/2026-12-29_20-18-48/records.json
+```
+
+Part 3 also runs [in Docker](part3/README.md#in-docker).
+
 ## Part 2, Problem 1 in short
 
 **The task.** We were given an AI agent that invents trading ideas, tests them on past prices and marks the good ones "VERIFIED". It was broken. We had to find out why, rebuild it and prove that the new one works.
@@ -48,18 +101,6 @@ These are made-up prices. They show that the checking works, not that any strate
 
 **More detail:** [code review](part2/problem1/CODE_REVIEW.md), [design, results and known limits](part2/problem1/DESIGN.md), [logs](part2/problem1/logs).
 
-### Running it
-
-Needs Linux with `bubblewrap`, and Python 3.13 or newer.
-
-```bash
-python3 -m venv .venv
-.venv/bin/pip install pandas numpy
-sh part2/problem1/run_tests.sh    # no AI, no key, no cost
-```
-
-Only `run_real_llm.py` and `compare_agents.py` call a real AI. They need `part2/problem1/.env` with `OPENROUTER_API_KEY=...` and `OPENROUTER_MODEL=...`. That file is never committed.
-
 ## Part 2, Problem 2 in short
 
 **The task.** A report, QR-017, claims a trading strategy with a brilliant score. Build an agent that finds out whether to trust it, with at most 20 tool calls.
@@ -84,10 +125,6 @@ All six misses are the same story. The detective says "not trustworthy" where we
 
 **More detail:** [investigation report on QR-017](part2/problem2/INVESTIGATION_REPORT.md), [design, results and known limits](part2/problem2/README.md), [every decision it made](part2/problem2/traces).
 
-```bash
-cd part2/problem2 && ../../.venv/bin/python -m unittest tests.test_investigator    # no AI, no key, no cost
-```
-
 ## Part 3 in short
 
 **The task.** Build an AI researcher that finds real market data by itself, comes up with ideas, writes the tools it is missing and finds out honestly whether each idea is real. It is not a trading bot.
@@ -109,10 +146,3 @@ The one that survived: in the Nifty 50, calm days follow calm times and wild day
 **Is it fooled?** On 12 made-up markets where we knew the truth, it never supported anything false. It found the real pattern in 3 of 8, so it is careful and misses weak effects.
 
 **More detail:** [design, results and known limits](part3/README.md), [study 1](part3/runs/2026-12-29_19-47-18/REPORT.md), [study 2](part3/runs/2026-12-29_20-18-48/REPORT.md), [data report](part3/DATA_REPORT.md).
-
-```bash
-.venv/bin/pip install -r part3/requirements.txt
-sh part3/run_tests.sh    # no AI, no key, no cost
-```
-
-It also runs in Docker; the steps are in its README.

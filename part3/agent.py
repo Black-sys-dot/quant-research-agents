@@ -185,6 +185,7 @@ class Researcher:
 
 
 async def main(goal):
+    llm = LLM.from_settings()   # first, so a missing key stops here with a clear message
     folder = HERE / "runs" / datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
     folder.mkdir(parents=True)
     log_file = (folder / "log.jsonl").open("a")
@@ -197,7 +198,7 @@ async def main(goal):
 
     server = StdioServerParameters(command=sys.executable, args=[str(HERE / "server.py"), str(HERE / "runs" / "memory.sqlite"), goal])
     async with Client(server, read_timeout_seconds=600) as client:
-        await Researcher(goal, LLM.from_settings(), client, Config(), log).research()
+        await Researcher(goal, llm, client, Config(), log).research()
     from report import write_report
     print("report:", write_report(HERE / "runs" / "memory.sqlite", folder))
 

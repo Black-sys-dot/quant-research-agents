@@ -1,4 +1,4 @@
-"""Lets the AI detective investigate. Needs an OpenRouter key in problem1/.env.
+"""Lets the AI detective investigate. Needs an OpenRouter key in the .env file in this folder.
 
 Usage: run_all.py [rounds] [story ...]   for example: run_all.py 5   run_all.py 6-9   run_all.py genuine leakage
 A story can name its own round, like leakage_7. --model NAME gives the detective another AI (the lab keeps its own).
@@ -25,9 +25,9 @@ REAL_CAUSE = {"leakage": "delay_signal", "overfitting": "read_trial_log", "slow_
 
 def run(job, model=None):
     story, round_ = job
-    detective = OpenRouterLLM.from_env_file(system=SYSTEM, schema=SCHEMA, max_tokens=5000)
+    detective = OpenRouterLLM.from_env_file(HERE / ".env", system=SYSTEM, schema=SCHEMA, max_tokens=5000)
     detective.model = model or detective.model
-    voice = OpenRouterLLM.from_env_file(system=VOICE_SYSTEM, schema=VOICE_SCHEMA, max_tokens=5000)
+    voice = OpenRouterLLM.from_env_file(HERE / ".env", system=VOICE_SYSTEM, schema=VOICE_SCHEMA, max_tokens=5000)
     return investigate(Lab(story, seed=100 * round_ + WORLDS.index(story), voice=voice), detective)
 
 

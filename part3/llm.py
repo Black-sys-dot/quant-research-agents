@@ -1,4 +1,4 @@
-"""The connection to the AI, through OpenRouter. The key is read from a file and never logged."""
+"""The connection to the AI, through OpenRouter. The key is read from .env in this folder and never logged."""
 import json
 import os
 import time
@@ -6,8 +6,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-HERE = Path(__file__).parent
-KEY_FILES = (HERE / ".env", HERE.parent / "part2" / "problem1" / ".env")
+KEY_FILE = Path(__file__).parent / ".env"
 URL = "https://openrouter.ai/api/v1/chat/completions"
 
 
@@ -21,16 +20,13 @@ class LLM:
 
     @classmethod
     def from_settings(cls, model=None):
-        settings = {}
-        for file in KEY_FILES:
-            if file.exists():
-                pairs = [line.split("=", 1) for line in file.read_text().splitlines() if "=" in line and line[0] != "#"]
-                settings = {name.strip(): value.strip(" '\"") for name, value in pairs}
-                break
-        key = os.environ.get("OPENROUTER_API_KEY") or settings.get("OPENROUTER_API_KEY")
-        if not key:
-            raise SystemExit(f"Put OPENROUTER_API_KEY=... into {KEY_FILES[0]} first.")
-        return cls(key, model or os.environ.get("OPENROUTER_MODEL") or settings["OPENROUTER_MODEL"])
+        settings = os.environ   # in Docker, --env-file puts the lines of .env here
+        if KEY_FILE.exists():
+            pairs = [line.split("=", 1) for line in KEY_FILE.read_text().splitlines() if "=" in line and line[0] != "#"]
+            settings = {name.strip(): value.strip(" '\"") for name, value in pairs}
+        if not settings.get("OPENROUTER_API_KEY"):
+            raise SystemExit(f"Put OPENROUTER_API_KEY=... into {KEY_FILE} first.")
+        return cls(settings["OPENROUTER_API_KEY"], model or settings["OPENROUTER_MODEL"])
 
     def chat(self, messages, tools=None, schema=None):
         """Returns (the AI's message, {"tokens", "cost"}). Tries three times."""

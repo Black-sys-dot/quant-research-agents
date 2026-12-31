@@ -23,420 +23,410 @@
     "sandbox_memory_mb": 1024
   },
   "spent": {
-    "llm_calls": 10,
-    "tokens": 33226,
-    "seconds": 270.0
+    "llm_calls": 11,
+    "tokens": 42250,
+    "seconds": 368.3
   },
   "findings": [
     {
       "id": 1,
-      "title": "Next-day continuation: bet that yesterday's move repeats",
-      "reasoning": "The reported lag-1 autocorrelation of 0.342 is unusually high for daily data (liquid markets typically show near zero), so yesterday's direction appears to carry real information about today's direction. A continuation rule also leans with the sample's negative average drift (-0.074%/day), since down days keep begetting down days. Magnitude check: with typical daily size ~1.04%, expected follow-through is roughly a third of yesterday's move (~0.3%), which clears the 0.05% trading cost with room to spare \u2014 so the idea is testable net of costs, not just gross. I size the bet by how large yesterday's move was relative to recent volatility, so tiny noisy days don't trigger full-size trades and cost drag.",
-      "reject_if": "The correlation between the signal and the *following* day's return is zero or negative, or the strategy's mean daily P&L after 0.05% costs is \u2264 0. Either result would show the 0.342 autocorrelation is an artifact (e.g. driven by a few clustered wild days) rather than a stable, tradable continuation effect.",
+      "title": "Yesterday's move continues today (lag-1 momentum)",
+      "reasoning": "The standout stat is the 0.342 link between one day and the next. Typical liquid assets show daily return autocorrelation near zero or slightly negative, so 0.342 is a very strong short-term continuation signature \u2014 possibly delayed reactions to news, index/flow-driven buying and selling, or slow position adjustments in this specific instrument. If it persists, a signal scaled to yesterday's standardized return (positive return -> bet on a further rise, negative -> bet on a further fall) should earn a gross edge of roughly 0.342 \u00d7 1.04% \u2248 0.36% per aligned day, comfortably above the 0.05% cost, since the position only changes by a fraction of a unit most days. It may also simply be a sample artifact, which is exactly what makes it testable.",
+      "reject_if": "Computing net daily P&L as signal_t \u00d7 r_{t+1} minus 0.05% \u00d7 |signal_t \u2212 signal_{t\u22121}|: if the average net P&L over the sample is \u2264 0, or the lag-1 autocorrelation of returns in the second half of the sample is \u2264 0 (i.e., the continuation evaporates out of sample), the idea is wrong.",
       "verdict": "SUPPORTED",
       "reasons": [
-        "held up in training, unseen and final test data after costs (final Sharpe 4.67). This is evidence from the past, not a promise about the future"
+        "held up in training, unseen and final test data after costs (final Sharpe 4.89). This is evidence from the past, not a promise about the future"
       ],
       "metrics": {
         "train": {
-          "sharpe": 4.488798318262296,
+          "sharpe": 4.5742795356579355,
           "luck_chance": 0.0007137758743754461,
-          "max_drawdown": -0.043236092611505184,
-          "total_return": 7.983404788221453,
+          "max_drawdown": -0.04835460835753591,
+          "total_return": 20.789846211125056,
           "buy_and_hold_return": -0.6377184913021421,
           "active_days": 1440,
-          "first_half_mean": 0.0014057136707534134,
-          "second_half_mean": 0.0016752366166520162
+          "first_half_mean": 0.0019704009346114396,
+          "second_half_mean": 0.002370356015810938
         },
         "validation": {
-          "sharpe": 4.187984214682608,
+          "sharpe": 4.0474647874270175,
           "luck_chance": 0.0021691973969631237,
-          "max_drawdown": -0.036693268183605965,
-          "total_return": 0.8759396782253586,
+          "max_drawdown": -0.058886182218626515,
+          "total_return": 1.3938734429208903,
           "buy_and_hold_return": 0.05960936792051541,
           "active_days": 500,
-          "first_half_mean": 0.0012127651876878934,
-          "second_half_mean": 0.001328317585465804
+          "first_half_mean": 0.0017028761919363755,
+          "second_half_mean": 0.0018398595981402748
         },
         "test": {
-          "sharpe": 4.666190885393205,
+          "sharpe": 4.894062804771633,
           "luck_chance": 0.0021691973969631237,
-          "max_drawdown": -0.03296368585575837,
-          "total_return": 1.0763960157068935,
+          "max_drawdown": -0.04679043214175782,
+          "total_return": 2.114070025935936,
           "buy_and_hold_return": -0.032462380496892984,
           "active_days": 500,
-          "first_half_mean": 0.0010294503374301477,
-          "second_half_mean": 0.00192024770443966
+          "first_half_mean": 0.0016191231437334133,
+          "second_half_mean": 0.0029851524482100125
         }
       },
-      "code": "import numpy as np\nimport pandas as pd\n\ndef signal(df):\n    r = df['close'].pct_change()  # yesterday's move, known at today's row\n    vol = r.rolling(20, min_periods=5).std().shift(1)  # vol up to yesterday only\n    sig = r / (2.0 * vol)  # a 2-sigma day = full position\n    sig = sig.replace([np.inf, -np.inf], np.nan).clip(-1, 1).fillna(0.0)\n    return sig",
-      "code_hash": "c479cf8828e6f757cb091a3034d0bb4831c0379128705349336dba78890c4f07"
+      "code": "import numpy as np\nimport pandas as pd\n\ndef signal(df):\n    c = df[\"close\"].astype(float).to_numpy()\n    n = len(c)\n    r = np.zeros(n)\n    if n > 1:\n        r[1:] = c[1:] / c[:-1] - 1.0\n    s = pd.Series(r)\n    # volatility of the last ~60 daily returns, using only data up to row t\n    vol = s.rolling(60, min_periods=20).std().replace(0.0, np.nan)\n    # bet in the direction of the most recent standardized return, capped at +/-1\n    sig = (s / vol).clip(-1.0, 1.0).fillna(0.0)\n    return sig.to_numpy()",
+      "code_hash": "3881ec8f871a65b5cb8baf5fc0ffc5b3ce35513aaa54af5f99d41af01603b0f9"
     },
     {
       "id": 2,
-      "title": "5-day momentum trend",
-      "reasoning": "The strong day-to-day link (0.342) suggests moves persist rather than mean-revert. If that persistence extends beyond one day, a 5-day summed return (normalized by recent volatility) should capture multi-day drift and smooth out single-day noise, potentially beating the already-supported 1-day rule. The negative average drift (-0.074%/day) means the signal should mostly lean short or flat, betting against the market's slow bleed while riding multi-day uptrends.",
-      "reject_if": "On unseen data the 5-day momentum signal shows a negative after-cost Sharpe, or it clearly underperforms the simple 1-day continuation rule \u2014 indicating persistence is confined to exactly one day and multi-day smoothing dilutes rather than strengthens the signal.",
+      "title": "Multi-day momentum: last week's drift continues today",
+      "reasoning": "Lag-1 autocorrelation is strong (0.342) and yesterday's move already predicted today's move with a high unseen-data Sharpe. If that continuation reflects a persistent trend mechanism (slow information diffusion, gradual order flow) rather than a one-day echo, then the cumulative drift over the last ~5 days should add predictive power beyond yesterday alone, and averaging several days damps single-day noise. Mild volatility clustering (0.125) won't swamp a 5-day drift signal.",
+      "reject_if": "On unseen data the 5-day momentum signal earns a lower Sharpe after costs than the simple lag-1 momentum signal (or loses money outright). That would show the continuation lives only at lag 1 and that older returns merely dilute the signal.",
       "verdict": "SUPPORTED",
       "reasons": [
-        "held up in training, unseen and final test data after costs (final Sharpe 1.85). This is evidence from the past, not a promise about the future"
+        "held up in training, unseen and final test data after costs (final Sharpe 1.84). This is evidence from the past, not a promise about the future"
       ],
       "metrics": {
         "train": {
-          "sharpe": 2.4941921459453136,
+          "sharpe": 2.4955286365218607,
           "luck_chance": 0.0007137758743754461,
-          "max_drawdown": -0.15922074579437007,
-          "total_return": 5.296823283534426,
+          "max_drawdown": -0.14836235562793332,
+          "total_return": 5.136485747158138,
           "buy_and_hold_return": -0.6377184913021421,
           "active_days": 1440,
-          "first_half_mean": 0.0011695097165875816,
-          "second_half_mean": 0.0014574022520147864
+          "first_half_mean": 0.0011712340280086871,
+          "second_half_mean": 0.0014177327822826923
         },
         "validation": {
-          "sharpe": 4.223553594053763,
+          "sharpe": 4.3298535796693844,
           "luck_chance": 0.0021691973969631237,
-          "max_drawdown": -0.06446811706770128,
-          "total_return": 1.8930091456959732,
+          "max_drawdown": -0.06238620982547305,
+          "total_return": 1.894353458707572,
           "buy_and_hold_return": 0.05960936792051541,
           "active_days": 500,
-          "first_half_mean": 0.0022532925313443284,
-          "second_half_mean": 0.002065982536948323
+          "first_half_mean": 0.002285353687396096,
+          "second_half_mean": 0.0020325481992565053
         },
         "test": {
-          "sharpe": 1.845496200660306,
-          "luck_chance": 0.006507592190889371,
-          "max_drawdown": -0.1162257298477124,
-          "total_return": 0.6147988956077566,
+          "sharpe": 1.8442855698761933,
+          "luck_chance": 0.004338394793926247,
+          "max_drawdown": -0.11763171575222353,
+          "total_return": 0.603878466771733,
           "buy_and_hold_return": -0.032462380496892984,
           "active_days": 500,
-          "first_half_mean": 0.0006354368102684389,
-          "second_half_mean": 0.0013555244482852942
+          "first_half_mean": 0.0006516160011276544,
+          "second_half_mean": 0.001310162836398261
         }
       },
-      "code": "import numpy as np\nimport pandas as pd\n\ndef signal(df):\n    close = df['close'].astype(float).values\n    logp = np.log(close)\n    ret = np.diff(logp, prepend=logp[0])\n    r = pd.Series(ret)\n    # 5-day momentum: sum of last 5 daily log returns (uses only current/past rows)\n    mom5 = r.rolling(5, min_periods=1).sum()\n    # recent volatility for normalization (20-day rolling std)\n    vol20 = r.rolling(20, min_periods=2).std()\n    vol20 = vol20.replace(0.0, np.nan).ffill().fillna(0.01)\n    # position: normalized momentum, clipped to [-1, 1]\n    pos = mom5 / (vol20 * np.sqrt(5))\n    pos = pos.clip(-1, 1)\n    return pos.values",
-      "code_hash": "c73090a7a01d706dce67e667f54036c4fe58e531cda6a888042287d209a9622f"
+      "code": "import numpy as np\nimport pandas as pd\n\ndef signal(df):\n    c = df['close'].astype(float)\n    r = c.pct_change().fillna(0.0)\n    k = 5\n    m = r.rolling(k, min_periods=1).sum()\n    # typical size of a k-day cumulative return (daily typical size 1.0429%)\n    scale = 0.010429 * np.sqrt(k)\n    s = (m / scale).clip(-1, 1)\n    return s",
+      "code_hash": "b9946f63b6fe09a789eb1972585c4f65bf081db51cb8c9fe126fa94fa1c9f74a"
     },
     {
       "id": 3,
-      "title": "Big-move continuation (volatility-scaled momentum)",
-      "reasoning": "Both supported ideas show this market continues yesterday's move (autocorrelation 0.342), and wild days cluster (0.125). That suggests continuation is not uniform: a large move relative to recent volatility (e.g. +3% when typical is ~1%) should carry more information than a small drift day, because big moves tend to arrive in turbulent regimes where follow-through is stronger. So instead of betting a constant \u00b11 on yesterday's sign, scale the bet by the size of yesterday's move measured in units of recent daily volatility, capped at 1. This concentrates exposure on high-conviction days and shrinks it on noise days, which should raise Sharpe after costs relative to the plain sign rule.",
-      "reject_if": "Split past days into 'large' (|move| > ~1.04%, the typical size) and 'small'. If next-day continuation after small days is as strong as after large days, the size scaling adds nothing; likewise if the magnitude-scaled signal's unseen-data Sharpe after costs fails to beat the plain next-day continuation (~4.2), the idea is wrong.",
+      "title": "Volatility-normalized momentum (bet in sigma units)",
+      "reasoning": "Both supported ideas bet on yesterday's move repeating, but they treat a +2% day the same whether the market is calm or turbulent. Volatility clusters mildly here (wild-day correlation 0.125), so a big raw move in a high-vol regime may be mostly noise, while the same move in a quiet regime is a real trend impulse. Measuring yesterday's return in units of recent volatility (was it a 2-sigma day or a half-sigma day?) and shrinking bet size when vol is high could separate genuine continuation signals from turbulence, keep risk per trade roughly constant, and cut wasted turnover during choppy periods.",
+      "reject_if": "If vol-normalized lag-1 momentum underperforms plain lag-1 momentum on unseen data after costs (Sharpe meaningfully below ~4), or if next-day continuation is actually stronger after high-volatility days than after low-volatility days (meaning scaling down in turbulence throws away the best signals), the idea is wrong.",
       "verdict": "SUPPORTED",
       "reasons": [
-        "held up in training, unseen and final test data after costs (final Sharpe 4.74). This is evidence from the past, not a promise about the future"
+        "held up in training, unseen and final test data after costs (final Sharpe 0.86). This is evidence from the past, not a promise about the future"
       ],
       "metrics": {
         "train": {
-          "sharpe": 4.558328143977175,
+          "sharpe": 0.9873201414100309,
           "luck_chance": 0.0007137758743754461,
-          "max_drawdown": -0.04547239944780046,
-          "total_return": 14.746678273972893,
+          "max_drawdown": -0.12326746267484812,
+          "total_return": 0.5727844490599465,
           "buy_and_hold_return": -0.6377184913021421,
           "active_days": 1440,
-          "first_half_mean": 0.0017612953932204874,
-          "second_half_mean": 0.0021163597504616698
+          "first_half_mean": 0.00025260960227831483,
+          "second_half_mean": 0.0004042621134069191
         },
         "validation": {
-          "sharpe": 4.046494473575166,
+          "sharpe": 1.5664790346875817,
           "luck_chance": 0.0021691973969631237,
-          "max_drawdown": -0.054309602240767196,
-          "total_return": 1.1872150222779614,
+          "max_drawdown": -0.08755532216485329,
+          "total_return": 0.2751526580424948,
           "buy_and_hold_return": 0.05960936792051541,
           "active_days": 500,
-          "first_half_mean": 0.0014916503353635852,
-          "second_half_mean": 0.0016798387959327994
+          "first_half_mean": 0.0005810281627846503,
+          "second_half_mean": 0.00041697857176467817
         },
         "test": {
-          "sharpe": 4.740890222367851,
-          "luck_chance": 0.0021691973969631237,
-          "max_drawdown": -0.04217115466997212,
-          "total_return": 1.6386566500560833,
+          "sharpe": 0.8638062649408823,
+          "luck_chance": 0.015184381778741865,
+          "max_drawdown": -0.0660778278161056,
+          "total_return": 0.14833957877098092,
           "buy_and_hold_return": -0.032462380496892984,
           "active_days": 500,
-          "first_half_mean": 0.0014194770854010148,
-          "second_half_mean": 0.0025083676564614642
+          "first_half_mean": 2.7602349780676883e-05,
+          "second_half_mean": 0.0005542871861188434
         }
       },
-      "code": "import numpy as np\nimport pandas as pd\n\ndef signal(df):\n    close = df['close'].astype(float)\n    r = close.pct_change().fillna(0.0)\n    # rolling daily volatility from current and earlier rows only\n    vol = r.rolling(20, min_periods=10).std().replace(0.0, np.nan)\n    z = r / vol\n    z = z.replace([np.inf, -np.inf], np.nan).fillna(0.0)\n    # bet = sign of yesterday's move, weighted by its size vs recent volatility,\n    # smoothly capped so it never exceeds 1 in magnitude\n    sig = np.tanh(z)\n    return pd.Series(sig, index=df.index, name='signal')",
-      "code_hash": "b67e24821dd1e249eedf527d7f49eeb9d1b44cd5630e4b90b541de3f912cf2af"
+      "code": "import numpy as np\nimport pandas as pd\n\ndef signal(df):\n    r = df['close'].pct_change()\n    prev = r.shift(1)                                # yesterday's move only\n    vol20 = prev.rolling(20, min_periods=5).std()    # recent vol, up to yesterday\n    vol_exp = prev.expanding(min_periods=5).std()\n    vol = vol20.fillna(vol_exp).clip(lower=1e-6)\n    z = prev / (2.0 * vol)                           # 1-sigma move -> 0.5 bet\n    return z.clip(-1, 1).fillna(0.0)",
+      "code_hash": "4d180684c04245fc391e03eeb494e50219a8acc200df59e5d3c91024f21edce4"
     },
     {
       "id": 4,
-      "title": "Two-day momentum combo with vol scaling",
-      "reasoning": "Both the 1-day and 5-day momentum signals worked; combining short lags (sum of the last two daily moves) while scaling by recent volatility should blend their information and reduce noise, giving a smoother signal than either alone. Volatility scaling also downweights bets after wild days, which only weakly cluster (0.125).",
-      "reject_if": "On unseen data after costs, the combined signal's Sharpe is materially below the single-lag momentum ideas (e.g., below ~1), showing the blend adds no value over the simpler signals it reuses",
-      "verdict": "SUPPORTED",
+      "title": "Weekday drift: bet on the historically strong days of the week",
+      "reasoning": "Beyond day-to-day momentum, prices often show calendar structure: settlement and rebalancing flows, scheduled macro releases clustered on certain days, and weekend risk repricing can make particular weekdays drift systematically up or down. Since the overall drift here is negative (-0.074%/day), I isolate the seasonal part: each day's bet depends on how much that weekday's historical average return deviates from the all-days average. If, say, Thursdays systematically underperform the week's average while Tuesdays outperform, that relative pattern should repeat, and expressing it in sigma units keeps bets comparable across regimes. This is orthogonal to the lag-1 and multi-week momentum already confirmed, because it conditions on the calendar, not on yesterday's or last week's move.",
+      "reject_if": "After costs, the unseen-data Sharpe is <= 0, or the spread between the best and worst weekday average returns stays within about one standard error of zero (i.e., no weekday differs reliably from the overall mean). If weekday means are statistically indistinguishable, the seasonal pattern is absent and the idea is rejected.",
+      "verdict": "REJECTED",
       "reasons": [
-        "held up in training, unseen and final test data after costs (final Sharpe 3.45). This is evidence from the past, not a promise about the future"
+        "no clear effect even in the training data (luck chance 99.9%)"
       ],
       "metrics": {
         "train": {
-          "sharpe": 3.7245075418597797,
-          "luck_chance": 0.0007137758743754461,
-          "max_drawdown": -0.08401548215756127,
-          "total_return": 13.499954220661,
+          "sharpe": -1.9377707748536837,
+          "luck_chance": 0.9985724482512491,
+          "max_drawdown": -0.4267515383479654,
+          "total_return": -0.4202354822589929,
           "buy_and_hold_return": -0.6377184913021421,
           "active_days": 1440,
-          "first_half_mean": 0.001808806035491752,
-          "second_half_mean": 0.001973419099703474
+          "first_half_mean": -0.00033119872269039586,
+          "second_half_mean": -0.0004164052994264535
         },
         "validation": {
-          "sharpe": 3.8199507687390306,
-          "luck_chance": 0.0021691973969631237,
-          "max_drawdown": -0.09801657001278319,
-          "total_return": 1.5491530843330792,
+          "sharpe": -1.2177404382201886,
+          "luck_chance": 0.561822125813449,
+          "max_drawdown": -0.12750849072624915,
+          "total_return": -0.11195809348143049,
           "buy_and_hold_return": 0.05960936792051541,
           "active_days": 500,
-          "first_half_mean": 0.0016565439708224414,
-          "second_half_mean": 0.0021523968582324504
-        },
-        "test": {
-          "sharpe": 3.4465866201391107,
-          "luck_chance": 0.0021691973969631237,
-          "max_drawdown": -0.07712115746265724,
-          "total_return": 1.3810905540274012,
-          "buy_and_hold_return": -0.032462380496892984,
-          "active_days": 500,
-          "first_half_mean": 0.0010302138682468085,
-          "second_half_mean": 0.0025091992476203363
+          "first_half_mean": -0.0004108489161317247,
+          "second_half_mean": -5.484030196798254e-05
         }
       },
-      "code": "import pandas as pd\nimport numpy as np\n\ndef signal(df):\n    close = df['close'].astype(float)\n    ret = close.pct_change()\n    # sum of last two daily returns = two-day momentum\n    mom2 = ret + ret.shift(1)\n    # recent volatility: 10-day rolling std of returns\n    vol = ret.rolling(10, min_periods=5).std()\n    vol = vol.replace(0, np.nan)\n    raw = mom2 / vol\n    # scale to a soft signal in [-1, 1]\n    sig = np.tanh(raw)\n    sig = sig.fillna(0.0)\n    return pd.Series(sig.values, index=df.index)",
-      "code_hash": "ce650a7359cd73e0f973bfac0e8efb1f825cdd998be2c2bdc04c92696e8bba4b"
+      "code": "import numpy as np\nimport pandas as pd\n\ndef signal(df):\n    r = df['close'].pct_change()\n    wd = pd.to_datetime(df['date']).dt.dayofweek\n\n    # mean return of past occurrences of the SAME weekday (shift(1) = no lookahead)\n    grp = r.groupby(wd)\n    wd_mean = grp.transform(lambda x: x.shift(1).expanding().mean())\n    wd_count = grp.transform(lambda x: x.shift(1).expanding().count())\n\n    # overall baseline and volatility from all past returns\n    all_mean = r.shift(1).expanding().mean()\n    vol = r.shift(1).expanding().std()\n\n    # weekday seasonality = weekday mean minus overall mean, in sigma units\n    dev = (wd_mean - all_mean) / vol\n    dev = dev.replace([np.inf, -np.inf], np.nan)\n\n    sig = np.tanh(5.0 * dev)\n    sig = sig.where(wd_count >= 8, 0.0)  # need ~2 months of that weekday before betting\n    sig = sig.fillna(0.0)\n    return sig.values",
+      "code_hash": "c310711caef0bdc6b69f13f31e44f7e7b684007083ad263989e6d26550556fa6"
     },
     {
       "id": 5,
-      "title": "Streak persistence: bet that multi-day same-direction streaks continue (capped)",
-      "reasoning": "Daily moves have strong positive autocorrelation (0.342), and momentum over 1 and 5 days already worked. A distinct refinement is to condition on runs of consecutive same-sign days: if continuation is real, a day 3, 4, or 5 of a streak should still be followed by drift in the same direction, and the signal may strengthen with streak length up to a point (institutional flows and news trickle out over several days). Capping the length protects against betting on stale trends, and scaling by recent volatility keeps bet sizes comparable across calm and wild periods. If instead long streaks mark exhaustion, the signal will turn negative and be rejected.",
-      "reject_if": "On unseen data after 0.050% trading costs, the strategy's Sharpe ratio is below 0 (or clearly below the plain 1-day momentum baseline, e.g. < 2), meaning streak conditioning adds no value or long streaks actually reverse.",
-      "verdict": "SUPPORTED",
+      "title": "Asymmetric momentum: down-moves carry forward more than up-moves",
+      "reasoning": "The series has a persistent negative drift (avg -0.074%/day) plus strong day-to-day continuation (autocorr 0.342). In drifting, downside-prone series, sell-offs typically attract follow-through (slow reaction, cascading exits) while bounces are often noise that mean-reverts. So the proven lag-1 momentum effect may be mostly a short-side effect: continuation after down days should be stronger and more reliable than after up days. This keeps the supported momentum core but concentrates the bet where continuation is likely strongest, discounting long-side bets by half.",
+      "reject_if": "In unseen data the asymmetric version underperforms plain symmetric lag-1 momentum after costs (lower Sharpe), or the training data shows next-day continuation after up days is at least as strong as after down days (i.e., the short-side tilt adds nothing or hurts).",
+      "verdict": "INCONCLUSIVE",
       "reasons": [
-        "held up in training, unseen and final test data after costs (final Sharpe 4.60). This is evidence from the past, not a promise about the future"
+        "final test positive but could be luck (2.82%, limit 1.25%)"
       ],
       "metrics": {
         "train": {
-          "sharpe": 3.861270021682183,
+          "sharpe": 1.1346973788185164,
           "luck_chance": 0.0007137758743754461,
-          "max_drawdown": -0.06497308520970901,
-          "total_return": 9.528889798134733,
+          "max_drawdown": -0.13139993355576685,
+          "total_return": 0.717902076682867,
           "buy_and_hold_return": -0.6377184913021421,
           "active_days": 1440,
-          "first_half_mean": 0.001431381430945342,
-          "second_half_mean": 0.0018872429496481946
+          "first_half_mean": 0.0003932996118678828,
+          "second_half_mean": 0.0003881878786170344
         },
         "validation": {
-          "sharpe": 4.065410784546585,
+          "sharpe": 1.4874679562141022,
           "luck_chance": 0.0021691973969631237,
-          "max_drawdown": -0.062049465157017036,
-          "total_return": 1.3308397932976095,
+          "max_drawdown": -0.08073299505742626,
+          "total_return": 0.26275874649268505,
           "buy_and_hold_return": 0.05960936792051541,
           "active_days": 500,
-          "first_half_mean": 0.001749161567131168,
-          "second_half_mean": 0.0016832521530253221
+          "first_half_mean": 0.0005271803626556899,
+          "second_half_mean": 0.00043240794361841707
         },
         "test": {
-          "sharpe": 4.596110798065917,
-          "luck_chance": 0.0021691973969631237,
-          "max_drawdown": -0.053614872459868845,
-          "total_return": 1.7721851948207532,
+          "sharpe": 0.7583466647651802,
+          "luck_chance": 0.028199566160520606,
+          "max_drawdown": -0.0813603489182908,
+          "total_return": 0.1308862885549833,
           "buy_and_hold_return": -0.032462380496892984,
           "active_days": 500,
-          "first_half_mean": 0.0015509434070287563,
-          "second_half_mean": 0.002582417496467955
+          "first_half_mean": 3.906173001981404e-05,
+          "second_half_mean": 0.0004828316273070791
         }
       },
-      "code": "import numpy as np\n\ndef signal(df):\n    c = df['close'].values\n    r = np.diff(c) / c[:-1]\n    sig = np.zeros(len(c))\n    if len(r) == 0:\n        return sig\n    # streak length of same-sign daily moves\n    streak = np.zeros(len(r))\n    s = 0\n    for i, x in enumerate(r):\n        if x > 0:\n            s = s + 1 if s > 0 else 1\n        elif x < 0:\n            s = s - 1 if s < 0 else -1\n        else:\n            s = 0\n        streak[i] = s\n    # volatility estimate: rolling std of returns (20 days), floor to avoid huge scaling\n    vol = np.zeros(len(r))\n    for i in range(len(r)):\n        lo = max(0, i - 20)\n        v = r[lo:i+1].std()\n        vol[i] = max(v, 1e-5)\n    # normalized streak strength, capped at 3 consecutive days\n    strength = np.clip(np.abs(streak), 0, 3) / 3.0\n    raw = np.sign(streak) * strength\n    # scale by typical daily move relative to vol (bounded)\n    scale = np.clip(np.abs(vol) / 0.0104, 0.3, 3.0)\n    raw = raw * scale\n    sig[1:] = raw\n    return np.clip(sig, -1, 1)",
-      "code_hash": "e6cf9d967dabfcb9d35f4215657acf4304b44fd1af9107b5c5cce679c3a81f00"
+      "code": "import numpy as np\nimport pandas as pd\n\ndef signal(df):\n    close = df['close'].astype(float)\n    r = close.pct_change()                     # daily returns\n    r_prev = r.shift(1)                        # yesterday's move, known from earlier rows\n    sigma = r.rolling(60, min_periods=20).std().shift(1)  # vol up to yesterday\n    z = (r_prev / sigma).replace([np.inf, -np.inf], np.nan).fillna(0.0).clip(-3, 3)\n    a = np.tanh(z)                             # bounded continuation signal in [-1, 1]\n    # asymmetry: full weight on bets after down moves, half weight after up moves\n    w = np.where(r_prev < 0, 1.0, 0.5)\n    s = a * w\n    s = pd.Series(s, index=df.index).fillna(0.0)\n    return s.clip(-1, 1)",
+      "code_hash": "fe84f59eeb95d0e27ec7020b6e0811bc5db62d2b4d7e8454fb2231448370b403"
     },
     {
       "id": 6,
-      "title": "Turn-of-month liquidity push",
-      "reasoning": "Every idea tried so far exploits day-to-day continuation. A different family of pattern is calendar seasonality: fund rebalancing, window dressing, payroll/pension inflows and index-related flows tend to concentrate buying pressure in the last few days and first few days of each month, producing a documented 'turn-of-month' lift in many markets. This market has a persistent negative overall drift (-0.074% per day), so a calendar pocket that reliably rises against that drift would be a genuinely distinct, non-momentum effect. It is also cheap to trade: the position changes only twice per month, so the 0.050% cost is nearly irrelevant. I do not know that this exists in this series - it may well be absent - but it is testable with only the date column.",
-      "reject_if": "In unseen data, the average return on days inside the turn-of-month window (last 3 and first 3 calendar days of each month) is not higher than the average return on days outside the window (and in particular is not positive enough to survive costs), i.e. no month-boundary boost exists.",
-      "verdict": "REJECTED",
+      "title": "Noise-gated momentum: only trade after unusually large moves",
+      "reasoning": "The lag-1 autocorrelation (0.342) shows yesterday's direction carries over, but small daily moves are likely dominated by noise where continuation is weak, and every trade pays 0.05%. If momentum is concentrated in genuinely large moves, then staying flat after small moves should concentrate bets on high-signal days and cut cost drag, beating the always-on lag-1 baseline. This tests selectivity (which days to trade), which is different from the continuous sizing already tested in vol-normalized momentum.",
+      "reject_if": "On unseen data after costs, the gated signal's Sharpe is not better than the plain always-on lag-1 momentum baseline (e.g., unseen Sharpe <= 0, or improvement <= 0), showing that filtering out small-move days adds nothing beyond yesterday's sign.",
+      "verdict": "INCONCLUSIVE",
       "reasons": [
-        "no clear effect even in the training data (luck chance 98.2%)"
+        "final test positive but could be luck (3.04%, limit 1.00%)"
       ],
       "metrics": {
         "train": {
-          "sharpe": -1.563396250919352,
-          "luck_chance": 0.9821556031406139,
-          "max_drawdown": -0.49438650188355393,
-          "total_return": -0.4931730544460684,
+          "sharpe": 0.938942716014377,
+          "luck_chance": 0.0007137758743754461,
+          "max_drawdown": -0.2106818048509551,
+          "total_return": 0.9469397574810914,
           "buy_and_hold_return": -0.6377184913021421,
-          "active_days": 332,
-          "first_half_mean": -0.0004910996172531122,
-          "second_half_mean": -0.0004306001653499745
+          "active_days": 909,
+          "first_half_mean": 0.00038197479154668853,
+          "second_half_mean": 0.0006144373366866802
         },
         "validation": {
-          "sharpe": 1.2153277860409366,
-          "luck_chance": 0.25162689804772237,
-          "max_drawdown": -0.05830377231994599,
-          "total_return": 0.1953471118714898,
+          "sharpe": 1.5384144880650872,
+          "luck_chance": 0.0021691973969631237,
+          "max_drawdown": -0.13397853157672945,
+          "total_return": 0.4672668309739605,
           "buy_and_hold_return": 0.05960936792051541,
-          "active_days": 115,
-          "first_half_mean": 0.0004368748264963593,
-          "second_half_mean": 0.0003000204404797844
+          "active_days": 321,
+          "first_half_mean": 0.0006616092729535745,
+          "second_half_mean": 0.0009407143048051834
+        },
+        "test": {
+          "sharpe": 0.8675725450714458,
+          "luck_chance": 0.03036876355748373,
+          "max_drawdown": -0.12963275090335602,
+          "total_return": 0.23880874681591258,
+          "buy_and_hold_return": -0.032462380496892984,
+          "active_days": 324,
+          "first_half_mean": 0.00010988004112362962,
+          "second_half_mean": 0.0008190483078797164
         }
       },
-      "code": "import numpy as np\nimport pandas as pd\n\ndef signal(df):\n    d = pd.to_datetime(df['date'])\n    dim = d.dt.days_in_month          # calendar length of the current month (known in advance)\n    dom = d.dt.day                    # day of month (known in advance)\n    # last 3 calendar days of the month OR first 3 calendar days of the next month\n    in_window = ((dim - dom) <= 3) | (dom <= 3)\n    sig = np.where(in_window, 1.0, 0.0)\n    return np.clip(sig, -1.0, 1.0)",
-      "code_hash": "7ed9991b57333f1c8dbacda870301cc62782c041b970f642004ac4a995ae614f"
+      "code": "import numpy as np\nimport pandas as pd\n\ndef signal(df):\n    r = df['close'].pct_change()\n    # Yesterday's return (known at today's row, comes from an earlier row)\n    prev = r.shift(1)\n    # Typical daily move size estimated only from data up to yesterday\n    sigma = r.rolling(20).std().shift(1)\n    # Gate: trade only when yesterday's move exceeded half a typical day\n    gate = (prev.abs() > 0.5 * sigma)\n    s = np.sign(prev) * gate.astype(float)\n    s = s.replace([np.inf, -np.inf], np.nan).fillna(0.0)\n    return s.clip(-1, 1)",
+      "code_hash": "6605e166f3b799390d2e6124e7780017d6d521a23e6f5b5284001176844f055f"
     },
     {
       "id": 7,
-      "title": ": \"Range-edge breakout: bet on continuation when the close sits at the edge of its recent trading range\"",
-      "reasoning": "All tested winners so far use past *returns*; none use where price *is* relative to its recent range. With strong day-to-day correlation (0.342), prices that close at/near the top (bottom) of their 20-day range reflect persistent one-sided pressure, and range breakouts often continue as stop-losses trigger and latecomers chase \u2014 a level-based effect that short-horizon return momentum may not fully capture. A continuously scaled position (how close the close is to the range edge) also changes slowly, keeping trading costs low relative to a bang-bang breakout rule.",
-      "reject_if": "On unseen data, after 0.05% costs, the strategy fails to earn a clearly positive Sharpe (roughly \u2264 1): that would show that closing near a range extreme does not predict continuation here, killing the level-based breakout idea.",
+      "title": "Monthly reversal: fade the last 20-day move",
+      "reasoning": "Continuation has been confirmed at short horizons (1-day and ~1-week momentum both held up), but persistence typically decays with horizon and often flips sign: a move that accumulates over a full month tends to overshoot the asset's longer anchor and then partially retrace. This asset also has a slightly negative average drift, so long up-runs are comparatively rare stretch moves and are good candidates for overreaction. This is a genuinely different bet from the tried ideas: it opposes, rather than follows, the recent past, and it operates at a horizon (~20 days) not yet tested.",
+      "reject_if": "The reversal loses money out of sample: if betting against the vol-normalized 20-day move gives a clearly negative unseen-data Sharpe after costs \u2014 equivalently, if 20-day momentum itself is positive and significant \u2014 then the monthly trend continues rather than reverses and the idea is wrong.",
       "verdict": "REJECTED",
       "reasons": [
-        "no clear effect even in the training data (luck chance 16.8%)"
+        "no clear effect even in the training data (luck chance 96.6%)"
       ],
       "metrics": {
         "train": {
-          "sharpe": 0.6940959451206813,
-          "luck_chance": 0.16773733047822983,
-          "max_drawdown": -0.14101091913129227,
-          "total_return": 0.2278990436953794,
+          "sharpe": -1.5410085416632011,
+          "luck_chance": 0.966452533904354,
+          "max_drawdown": -0.722501185971916,
+          "total_return": -0.6667657983506439,
           "buy_and_hold_return": -0.6377184913021421,
           "active_days": 1440,
-          "first_half_mean": 0.00031663122292290366,
-          "second_half_mean": -1.9968947284789973e-05
+          "first_half_mean": -0.0009549291734313557,
+          "second_half_mean": -0.0005135450602480973
         },
         "validation": {
-          "sharpe": 0.6802267874294798,
-          "luck_chance": 0.17136659436008678,
-          "max_drawdown": -0.07920846561161887,
-          "total_return": 0.07288332431523226,
+          "sharpe": -1.6539835925773416,
+          "luck_chance": 0.9696312364425163,
+          "max_drawdown": -0.41193216401008403,
+          "total_return": -0.3439157666387874,
           "buy_and_hold_return": 0.05960936792051541,
           "active_days": 500,
-          "first_half_mean": 0.00021721102629952644,
-          "second_half_mean": 7.587176437804353e-05
+          "first_half_mean": -0.0008603395934649681,
+          "second_half_mean": -0.0007640719945450123
         }
       },
-      "code": "def signal(df):\n    import numpy as np, pandas as pd\n    close = df['close'].astype(float).reset_index(drop=True)\n    N = 20\n    prev = close.shift(1)                       # only earlier rows\n    hi = prev.rolling(N, min_periods=N // 2).max()\n    lo = prev.rolling(N, min_periods=N // 2).min()\n    mid = (hi + lo) / 2.0\n    rng = (hi - lo).replace(0.0, np.nan)\n    pos = ((close - mid) / rng).clip(-1, 1)     # -1..1 by range location\n    pos = pos.fillna(0.0)\n    pos = pos.ewm(halflife=5).mean().clip(-1, 1)  # smooth to cut turnover/cost\n    return pos.values",
-      "code_hash": "11ee7a782b1dca2de500a7464e7a1e042ff3b6b1fa2b40ee98f1479a0ad0ff32"
+      "code": "def signal(df):\n    import numpy as np\n    import pandas as pd\n    c = pd.to_numeric(df['close'], errors='coerce')\n    r = np.log(c).diff()\n    # Cumulative return of the past ~month, including the current row\n    mom = r.rolling(20).sum()\n    # Daily volatility over the last ~quarter (needs at least 20 observations)\n    vol = r.rolling(60, min_periods=20).std()\n    # t-statistic of the monthly move: how unusual is this 20-day drift?\n    z = mom / (vol * np.sqrt(20.0))\n    # Bet AGAINST the past month's move, sized by how extreme it is\n    sig = -np.tanh(z)\n    sig = sig.replace([np.inf, -np.inf], np.nan).fillna(0.0)\n    return np.asarray(sig)",
+      "code_hash": "f144799032135da68bbcc78c31e52eae0f3803edf5eef5f3fcdfffb7f4813868"
     },
     {
       "id": 8,
-      "title": "Multi-scale confirmation: fast momentum gated by slow-trend agreement",
-      "reasoning": "The data shows strong day-to-day persistence (link 0.342) and streaks that continue, which suggests trends exist on several horizons at once, not just over 5 days. A fast momentum signal alone can get chopped up when the short-term move briefly fights the dominant drift. If the drift really is multi-scale, then bets where the fast signal and a slow trend measure (e.g., 10-day vs 40-day average) point the SAME way should be more reliable, while periods where the two scales disagree are chop where momentum bleeds trading costs. This is a distinct mechanism from the raw 5-day momentum already tested: it does not ask 'is there short-term momentum?' but 'is short-term momentum aligned with the larger trend?'",
-      "reject_if": "If bets taken only when fast and slow scales agree do NOT outperform plain 5-day momentum out-of-sample after costs (i.e., the slow-trend gate adds no information and the gated signal's unseen-data Sharpe is equal to or lower than the ungated version's 4.22), the multi-scale confirmation idea is disproved.",
-      "verdict": "INCONCLUSIVE",
+      "title": "Donchian breakout: buy new 20-day highs, sell new 20-day lows",
+      "reasoning": "This market has an unusually strong day-to-day link (0.342) and multi-day drift that persists, which is exactly the condition under which price-level breakouts continue: a close above the highest close of the prior month signals that buyers are in control and the move tends to extend. Unlike the daily-rebalanced momentum already tried, a breakout position persists until the opposite extreme is broken, so it trades rarely and pays the 0.050% cost far less often, while still riding the same autocorrelation that made 5-day momentum work.",
+      "reject_if": "Unseen-data Sharpe after costs below roughly 0.5, or a training result that could easily be luck (luck chance above 5%). If breakout does no better than being flat, the level-breakout form of momentum is wrong for this series.",
+      "verdict": "REJECTED",
       "reasons": [
-        "evidence conflicts: passed the first unseen period but lost in the final test (-0.17)"
+        "no clear effect even in the training data (luck chance 11.7%)"
       ],
       "metrics": {
         "train": {
-          "sharpe": 1.4026950459480823,
-          "luck_chance": 0.006423982869379015,
-          "max_drawdown": -0.13426031826930773,
-          "total_return": 0.9292050357695998,
+          "sharpe": 0.7108700653027338,
+          "luck_chance": 0.11705924339757316,
+          "max_drawdown": -0.37932615503183165,
+          "total_return": 0.8134104740388524,
           "buy_and_hold_return": -0.6377184913021421,
           "active_days": 1440,
-          "first_half_mean": 0.0005831967553591147,
-          "second_half_mean": 0.00035797048641101546
+          "first_half_mean": 0.0009434888141373996,
+          "second_half_mean": -7.4423362333613116e-06
         },
         "validation": {
-          "sharpe": 2.5796804218339857,
-          "luck_chance": 0.0021691973969631237,
-          "max_drawdown": -0.047265040501619615,
-          "total_return": 0.5080084710861239,
+          "sharpe": 0.402730379767493,
+          "luck_chance": 0.279826464208243,
+          "max_drawdown": -0.2350223313577956,
+          "total_return": 0.11027842059094506,
           "buy_and_hold_return": 0.05960936792051541,
           "active_days": 500,
-          "first_half_mean": 0.0010234889305912474,
-          "second_half_mean": 0.0006466181373950169
-        },
-        "test": {
-          "sharpe": -0.16538425893025746,
-          "luck_chance": 0.4316702819956616,
-          "max_drawdown": -0.10508107827421198,
-          "total_return": -0.02821240664156366,
-          "buy_and_hold_return": -0.032462380496892984,
-          "active_days": 500,
-          "first_half_mean": 8.852796299122667e-05,
-          "second_half_mean": -0.00018260481815907147
+          "first_half_mean": 2.3709150206788765e-05,
+          "second_half_mean": 0.0005017845136666694
         }
       },
-      "code": "import numpy as np\nimport pandas as pd\n\ndef signal(df):\n    c = pd.to_numeric(df['close'], errors='coerce')\n    r = np.log(c).diff()\n\n    # Fast leg: 5-day momentum, volatility-normalised, squashed to [-1, 1]\n    vol20 = r.rolling(20).std().clip(lower=1e-4)\n    fast = (r.rolling(5).sum() / (vol20 * np.sqrt(5.0))).fillna(0.0)\n    fast_s = pd.Series(np.tanh(fast * 1.5), index=df.index)\n\n    # Slow leg: MA10 vs MA40 gap, scaled by recent volatility\n    ma10 = c.rolling(10).mean()\n    ma40 = c.rolling(40).mean()\n    slow = ((ma10 - ma40) / ma40).fillna(0.0)\n    slow_z = slow / (vol20 * np.sqrt(40.0))\n    slow_s = pd.Series(np.tanh(slow_z * 2.0), index=df.index).fillna(0.0)\n\n    # Soft confirmation gate: multiplier runs 0 (slow trend fully opposes)\n    # to 1 (fully agrees), 0.5 when slow trend is neutral.\n    gate = 0.5 + 0.5 * slow_s * np.sign(fast_s)\n    sig = fast_s * gate\n\n    # Light smoothing to reduce turnover and trading costs\n    sig = sig.ewm(span=3, adjust=False).mean()\n    return sig.clip(-1.0, 1.0).fillna(0.0)",
-      "code_hash": "c08dd525a798e82a9024b5a498f92cb6cdb5ebbef871613f01b8d69c60ee882b"
+      "code": "import numpy as np\nimport pandas as pd\n\ndef signal(df):\n    c = df['close'].to_numpy(dtype=float)\n    n = c.size\n    look = 20\n    # highest/lowest close of the PRIOR 'look' days (excludes today)\n    s = pd.Series(c)\n    prev_max = s.rolling(look).max().shift(1).to_numpy()\n    prev_min = s.rolling(look).min().shift(1).to_numpy()\n    sig = np.zeros(n)\n    pos = 0.0\n    for i in range(n):\n        if not np.isnan(prev_max[i]):\n            if c[i] > prev_max[i]:\n                pos = 1.0   # new 20-day closing high -> bet on rise\n            elif c[i] < prev_min[i]:\n                pos = -1.0  # new 20-day closing low -> bet on fall\n            # otherwise hold current position until opposite breakout\n        sig[i] = pos\n    return sig",
+      "code_hash": "8b1b14755a964007dbb55c38804335e53b1004fd6677648a623bf71d482a0431"
     },
     {
       "id": 9,
-      "title": "Directional breadth: bet on continuation when most of the last 10 days point the same way",
-      "reasoning": "The data shows strong day-to-day autocorrelation (0.342), and every supported idea so far is a momentum variant. This tests a different way of measuring persistence: not the size of recent moves (5-day momentum, big-move continuation) and not consecutive runs (streak persistence), but the breadth of direction \u2014 what fraction of the last 10 days closed in the same direction. A market where 8-10 of the last 10 days moved down looks like steady distribution/information diffusion, which may keep drifting, whereas a net move built from one isolated jump plus chop may carry less follow-through. Counting signs instead of magnitudes also naturally mutes single outlier days, and the noise gate keeps the strategy flat in directionless windows, limiting the 0.05% cost drag that has hurt weaker signals.",
-      "reject_if": "After costs, the unseen-data Sharpe is below 1.0, or the breadth effect shows no edge even in the training period (performance indistinguishable from random, luck chance above 50%) \u2014 that would show sign-count persistence adds nothing beyond the magnitude-based momentum already confirmed.",
+      "title": "Autocorrelation-adaptive momentum: scale yesterday's move by the recent autocorrelation regime",
+      "reasoning": "The data shows strong one-day follow-through (lag-1 autocorrelation 0.342), and vol-normalized momentum is the best confirmed idea. But 1500 days span very different regimes - the 2020 crash almost certainly turned follow-through into next-day bounces, which would dilute a fixed momentum rule. Instead of assuming continuation is constant, estimate the trailing 63-day lag-1 autocorrelation and use it to size (and, if negative, invert) yesterday's vol-normalized move. When returns have recently been persistent, bet continuation at full strength; when the market has gone choppy or mean-reverting, shrink or flip the bet, which also cuts trading costs in regimes where momentum has no edge. This adapts the proven momentum signal rather than replacing it, and is distinct from the noise-gated variant because the gate is on serial dependence, not on move size.",
+      "reject_if": "Unseen-data Sharpe after costs below 0.5, or training Sharpe no higher than plain vol-normalized momentum - i.e., letting the recent autocorrelation regime set the bet size and sign adds nothing over always continuing yesterday's move (which would prove the autocorrelation is not stable enough to exploit).",
       "verdict": "INCONCLUSIVE",
       "reasons": [
-        "final test positive but could be luck (4.99%, limit 0.71%)"
+        "final test positive but could be luck (1.95%, limit 0.83%)"
       ],
       "metrics": {
         "train": {
-          "sharpe": 1.594298301256547,
-          "luck_chance": 0.006423982869379015,
-          "max_drawdown": -0.08783931941546708,
-          "total_return": 0.7790385582620991,
+          "sharpe": 0.8064906889926797,
+          "luck_chance": 0.0007137758743754461,
+          "max_drawdown": -0.1909765080890783,
+          "total_return": 0.6385431835518363,
           "buy_and_hold_return": -0.6377184913021421,
-          "active_days": 1187,
-          "first_half_mean": 0.0005010605443920484,
-          "second_half_mean": 0.000315696902685499
+          "active_days": 1440,
+          "first_half_mean": 0.00016382528367763763,
+          "second_half_mean": 0.0005748786845749402
         },
         "validation": {
-          "sharpe": 3.0304334322870825,
+          "sharpe": 1.411539072845891,
           "luck_chance": 0.0021691973969631237,
-          "max_drawdown": -0.04298149189041989,
-          "total_return": 0.49500649237211936,
+          "max_drawdown": -0.08957470443664373,
+          "total_return": 0.32297728308666596,
           "buy_and_hold_return": 0.05960936792051541,
-          "active_days": 429,
-          "first_half_mean": 0.0007948177653603536,
-          "second_half_mean": 0.0008324289297944396
+          "active_days": 500,
+          "first_half_mean": 0.0006410588138056478,
+          "second_half_mean": 0.0005214381588536074
         },
         "test": {
-          "sharpe": 1.2187331677628237,
-          "luck_chance": 0.049891540130151846,
-          "max_drawdown": -0.073111251315361,
-          "total_return": 0.17772536138013928,
+          "sharpe": 0.8849663120948416,
+          "luck_chance": 0.019522776572668113,
+          "max_drawdown": -0.09242619813461961,
+          "total_return": 0.20665892516419082,
           "buy_and_hold_return": -0.032462380496892984,
-          "active_days": 417,
-          "first_half_mean": 0.0005899125340217144,
-          "second_half_mean": 8.376130073736593e-05
+          "active_days": 500,
+          "first_half_mean": -3.1279247568210225e-05,
+          "second_half_mean": 0.0008346851294212346
         }
       },
-      "code": "def signal(df):\n    close = df['close']\n    r = close.pct_change()\n    s = np.sign(r)\n    # Breadth of direction over last 10 days: (+1 if all up, -1 if all down)\n    cons = s.rolling(10).mean()\n    # Noise gate: suppress bets when the 10-day net move is tiny vs recent vol,\n    # so we don't pay costs on directionless chop\n    vol = r.rolling(20).std()\n    cum = r.rolling(10).sum()\n    gate = np.tanh(np.abs(cum) / vol.replace(0, np.nan))\n    sig = (cons * gate).fillna(0.0)\n    return pd.Series(sig, index=df.index).clip(-1, 1)",
-      "code_hash": "bd9f70076030085676e96f8ab2bf9665002715c65af75e4aca1b74e4fb6ea4f5"
+      "code": "import numpy as np\nimport pandas as pd\n\ndef signal(df):\n    close = pd.to_numeric(df['close'], errors='coerce')\n    r = np.log(close).diff()\n\n    # Trailing daily volatility (shifted so row t only uses info through t-1)\n    vol = r.rolling(20, min_periods=10).std()\n\n    # Trailing lag-1 autocorrelation regime: correlation of r with r lagged 1,\n    # over a 63-day window, shifted one row so it uses only pairs ending at t-1\n    lag = r.shift(1)\n    phi = r.rolling(63, min_periods=30).corr(lag).shift(1).clip(-0.6, 0.6)\n\n    # Yesterday's move in sigma units\n    z = (r / vol.where(vol > 0)).shift(1).clip(-3, 3)\n\n    # Bet: continue yesterday's move, scaled by how persistent returns have\n    # been lately; negative regime flips to fade, near-zero regime stands aside\n    raw = 3.0 * phi * z\n    sig = raw.clip(-1.0, 1.0)\n\n    return sig.fillna(0.0)",
+      "code_hash": "4a9c1ec0b7444d351aff820795c73f9797d3981bd55a0ab5dcc68a79f424896d"
     },
     {
       "id": 10,
-      "title": "Smooth-trend continuation: R-squared-weighted regression-slope momentum",
-      "reasoning": "The day-to-day link is strongly positive (0.342), so price moves persist, and every plain momentum variant tested so far held up. The refinement here is trend *quality*: estimate the slope of a linear fit of log price over the last 20 days (direction), and weight the bet by the R-squared of that fit (how smooth/coherent the path was). When the recent path is a clean trend, the persistent component should dominate noise and continuation should pay; when the same net move was achieved choppily (low R-squared), it is mostly noise and continuation is unreliable. This differs from breadth (counting up days), multi-scale gating, and streak counting: it uses the geometry of the price path, bet size is continuous, and positions change slowly, which keeps turnover and the 0.05% cost burden low.",
-      "reject_if": "In training data the R-squared weighting shows nothing: the signal's Sharpe after costs is not clearly positive, or it fails to beat the naive version that just bets the sign of the 20-day slope (which would mean smoothness adds no information). Also rejected if it passes training but loses money in the unseen/final test periods after costs.",
+      "title": "Leverage-effect short: bet on falls when volatility is expanding",
+      "reasoning": "The data drifts downward (average -0.074%/day) and shows mild volatility clustering (0.125), so turbulent spells tend to persist. In equity-like series, the classic leverage effect says falling prices raise volatility and elevated volatility coincides with continued selling pressure. Rather than using past return direction (momentum family, already tested), this idea takes direction purely from the volatility state: when recent volatility expands relative to its longer-run level, bet on a fall; when volatility is calm or contracting, stay flat. Sitting out calm periods also limits cost drag, since the drift alone is small relative to the 0.05% cost.",
+      "reject_if": "On unseen data, the average return after expanding-volatility days is non-negative (signal Sharpe at or below 0 after costs), i.e. rising volatility is not followed by continued declines and the leverage-effect timing has no edge.",
       "verdict": "REJECTED",
       "reasons": [
-        "no clear effect even in the training data (luck chance 26.7%)"
+        "no clear effect even in the training data (luck chance 87.6%)"
       ],
       "metrics": {
         "train": {
-          "sharpe": 0.3795796845334624,
-          "luck_chance": 0.2669521770164168,
-          "max_drawdown": -0.2331846507494466,
-          "total_return": 0.19622334860401924,
+          "sharpe": -0.3389041642332407,
+          "luck_chance": 0.8758029978586723,
+          "max_drawdown": -0.26970261467549517,
+          "total_return": -0.09695922925359624,
           "buy_and_hold_return": -0.6377184913021421,
-          "active_days": 1440,
-          "first_half_mean": 0.00044969516435881585,
-          "second_half_mean": -0.0001655243575736529
+          "active_days": 458,
+          "first_half_mean": 0.00011681650762448977,
+          "second_half_mean": -0.0002488962652494666
         },
         "validation": {
-          "sharpe": 0.19543171676929416,
-          "luck_chance": 0.3232104121475054,
-          "max_drawdown": -0.12884302295110983,
-          "total_return": 0.028959101458374548,
+          "sharpe": -0.07918884433648332,
+          "luck_chance": 0.3492407809110629,
+          "max_drawdown": -0.0856300095600121,
+          "total_return": -0.006722078821367661,
           "buy_and_hold_return": 0.05960936792051541,
-          "active_days": 500,
-          "first_half_mean": 4.571099502059914e-05,
-          "second_half_mean": 0.00010670413004332618
+          "active_days": 159,
+          "first_half_mean": 6.608622113259655e-05,
+          "second_half_mean": -8.81749054473971e-05
         }
       },
-      "code": "import numpy as np\nimport pandas as pd\n\ndef signal(df):\n    close = df['close'].astype(float).values\n    n = len(close)\n    lp = np.log(np.maximum(close, 1e-12))\n    w = 20\n    x = np.arange(w, dtype=float)\n    x = x - x.mean()\n    sxx = float((x * x).sum())\n    out = np.zeros(n)\n    for i in range(w - 1, n):\n        y = lp[i - w + 1:i + 1]\n        ym = y.mean()\n        yc = y - ym\n        syy = float((yc * yc).sum())\n        if syy <= 1e-16:\n            out[i] = 0.0\n            continue\n        sxy = float((x * yc).sum())\n        slope = sxy / sxx\n        r2 = (sxy * sxy) / (sxx * syy)  # = 1 - SSR/SST, in [0,1]\n        r2 = max(0.0, min(1.0, r2))\n        out[i] = np.sign(slope) * r2\n    return pd.Series(out, index=df.index)",
-      "code_hash": "8bd4394135f0fa9bd35bc277c03e5690ebb03b28779ce3aa05e2c47f987edd72"
+      "code": "import numpy as np\nimport pandas as pd\n\ndef signal(df):\n    close = df['close'].astype(float)\n    ret = np.log(close).diff()\n    # short-window vs long-window realized volatility\n    fast = ret.rolling(5, min_periods=5).std()\n    slow = ret.rolling(40, min_periods=40).std()\n    ratio = fast / slow\n    # z > 0 means volatility is expanding relative to baseline\n    z = (ratio - 1.0).fillna(0.0).clip(-1.0, 3.0)\n    # bet on falls in proportion to vol expansion; flat otherwise\n    sig = -np.tanh(2.0 * np.maximum(z, 0.0))\n    sig[(~np.isfinite(ratio))] = 0.0\n    return sig.values",
+      "code_hash": "3eff4dec186dd50603cec46bbbbafa56ac006e91e71f505a10a8ec70e019f5b0"
     }
   ],
   "model": "~z-ai/glm-flash-latest"

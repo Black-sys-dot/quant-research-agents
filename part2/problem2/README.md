@@ -130,9 +130,11 @@ The 30 cases were chosen to include every failure so far, so they are harder tha
 
 ```bash
 ../../.venv/bin/python -m unittest tests.test_investigator
-../../.venv/bin/python run_all.py 5   # five rounds of every story; needs an OpenRouter key in problem1/.env
+../../.venv/bin/python run_all.py 5   # five rounds of every story; needs an OpenRouter key in .env
 ../../.venv/bin/python run_all.py leakage_7 genuine_6 --model NAME   # chosen cases with another AI
 ```
+
+A run with a real AI needs a file `.env` in this folder with `OPENROUTER_API_KEY=...` and `OPENROUTER_MODEL=~z-ai/glm-flash-latest`. It is never committed.
 
 ## Known limits
 
